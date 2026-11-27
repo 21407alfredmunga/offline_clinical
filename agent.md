@@ -1,0 +1,6 @@
+- List your assumptions first.
+- If anything is unclear, stop and ask me.
+- Write only the minimum needed. Do not add anything I did not ask for.
+- If 200 lines can be written in 50, rewrite them.
+- Touch only the lines required.
+- For bugs, first write a test that reproduces the bug, then make it pass.
