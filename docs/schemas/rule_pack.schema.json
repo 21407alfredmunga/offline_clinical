@@ -1,0 +1,225 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/rule_pack.schema.json",
+  "title": "Offline Clinical reference rule_pack v1",
+  "description": "Structural reference only. Schema validity is not clinical approval, terminology validation, signature verification or permission to deploy.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "rule_pack_id", "rule_pack_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "title", "synthetic", "deployment_enabled", "approval_status", "approvals", "signature", "effective_date", "expires_at", "knowledge_manifest_ref", "applicability", "terminology_bindings", "sources", "inputs", "workflow_mode", "triage_decision_tree", "red_flags", "syndromic_pathways", "calculators", "allergy_rules", "source_assets", "stabilization_checklists", "handoff_templates", "supplemental_modules", "fallback_refs"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "rule_pack_id": {"$ref": "#/$defs/id"},
+    "rule_pack_version": {"$ref": "#/$defs/version"},
+    "artifact_hash": {"$ref": "#/$defs/hash"},
+    "clinical_domain": {"enum": ["emergency", "maternity", "infectious", "ncd", "pediatric", "general_primary_care"]},
+    "presentation_code": {"$ref": "#/$defs/concept"},
+    "facility_tier": {"$ref": "#/$defs/id"},
+    "title": {"$ref": "#/$defs/text"},
+    "synthetic": {"type": "boolean"},
+    "deployment_enabled": {"type": "boolean"},
+    "approval_status": {"enum": ["draft", "approved", "revoked", "expired"]},
+    "approvals": {"type": "array", "items": {"$ref": "#/$defs/approval"}},
+    "signature": {"type": ["string", "null"], "minLength": 1},
+    "effective_date": {"type": "string", "format": "date"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "knowledge_manifest_ref": {"$ref": "#/$defs/versionRef"},
+    "applicability": {
+      "type": "object", "additionalProperties": false,
+      "required": ["population", "jurisdiction", "required_capabilities", "exclusions", "cross_domain_precedence"],
+      "properties": {
+        "population": {"$ref": "#/$defs/text"}, "jurisdiction": {"$ref": "#/$defs/text"},
+        "required_capabilities": {"$ref": "#/$defs/ids"},
+        "exclusions": {"$ref": "#/$defs/strings"},
+        "cross_domain_precedence": {"$ref": "#/$defs/text"}
+      }
+    },
+    "terminology_bindings": {"$ref": "#/$defs/bindings"},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "inputs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/input"}},
+    "workflow_mode": {"const": "non_linear"},
+    "triage_decision_tree": {
+      "type": "object", "additionalProperties": false, "required": ["entry_node_id", "nodes"],
+      "properties": {"entry_node_id": {"$ref": "#/$defs/id"}, "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}}}
+    },
+    "red_flags": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/redFlag"}},
+    "syndromic_pathways": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/pathway"}},
+    "calculators": {
+      "type": "array", "minItems": 2, "items": {"$ref": "#/$defs/calculator"},
+      "allOf": [
+        {"contains": {"properties": {"calculator_kind": {"const": "dose"}}, "required": ["calculator_kind"]}},
+        {"contains": {"properties": {"calculator_kind": {"const": "fluid"}}, "required": ["calculator_kind"]}}
+      ]
+    },
+    "allergy_rules": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/allergyRule"}},
+    "source_assets": {
+      "type": "array", "minItems": 5, "items": {"$ref": "#/$defs/asset"},
+      "allOf": [
+        {"contains": {"properties": {"kind": {"const": "flowchart"}}, "required": ["kind"]}},
+        {"contains": {"properties": {"kind": {"const": "dosing_table"}}, "required": ["kind"]}},
+        {"contains": {"properties": {"kind": {"const": "reference_table"}}, "required": ["kind"]}},
+        {"contains": {"properties": {"kind": {"const": "protocol_card"}}, "required": ["kind"]}},
+        {"contains": {"properties": {"kind": {"const": "red_flag_checklist"}}, "required": ["kind"]}}
+      ]
+    },
+    "stabilization_checklists": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/template"}},
+    "handoff_templates": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/template"}},
+    "supplemental_modules": {"type": "array", "items": {"$ref": "#/$defs/module"}},
+    "fallback_refs": {"$ref": "#/$defs/fallback"}
+  },
+  "allOf": [
+    {"if": {"properties": {"synthetic": {"const": true}}}, "then": {"properties": {"deployment_enabled": {"const": false}, "approval_status": {"const": "draft"}, "approvals": {"maxItems": 0}, "signature": {"type": "null"}}}},
+    {"if": {"properties": {"deployment_enabled": {"const": true}}}, "then": {"properties": {"synthetic": {"const": false}, "approval_status": {"const": "approved"}}}},
+    {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approvals": {"minItems": 1}, "signature": {"type": "string", "minLength": 1}}}}
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
+    "text": {"type": "string", "minLength": 1},
+    "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
+    "hash": {"type": "string", "pattern": "^[a-f0-9]{64}$"},
+    "decimal": {"type": "string", "pattern": "^-?(0|[1-9][0-9]*)(\\.[0-9]+)?$", "description": "Base-10 decimal, never a binary floating-point clinical calculation."},
+    "strings": {"type": "array", "items": {"$ref": "#/$defs/text"}, "uniqueItems": true},
+    "ids": {"type": "array", "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "sourceRefs": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/id"}, "uniqueItems": true},
+    "coding": {
+      "type": "object", "additionalProperties": false, "required": ["system", "code", "display", "version"],
+      "properties": {"system": {"type": "string", "format": "uri"}, "code": {"$ref": "#/$defs/text"}, "display": {"$ref": "#/$defs/text"}, "version": {"$ref": "#/$defs/text"}}
+    },
+    "concept": {
+      "type": "object", "additionalProperties": false, "required": ["primary_system", "coding", "mapping_status"],
+      "properties": {
+        "primary_system": {"type": "string", "format": "uri"},
+        "coding": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "#/$defs/coding"}},
+        "mapping_status": {"enum": ["reviewed", "unmapped", "synthetic"]},
+        "unmapped_systems": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uri"}},
+        "mapping_provenance": {"$ref": "#/$defs/text"}
+      },
+      "description": "Open coding-system URI slots allow optional ICD-11. Parallel codings must not imply unreviewed equivalence; non-equivalent mappings are separate governed artifacts. primary_system must identify exactly one coding."
+    },
+    "binding": {
+      "type": "object", "additionalProperties": false, "required": ["system", "version", "value_set_version"],
+      "properties": {"system": {"type": "string", "format": "uri"}, "version": {"$ref": "#/$defs/text"}, "value_set_version": {"$ref": "#/$defs/text"}}
+    },
+    "bindings": {
+      "type": "object", "required": ["icd-10", "snomed_ct", "rxnorm", "loinc", "local_formulary", "ucum"],
+      "properties": {
+        "icd-10": {"allOf": [{"$ref": "#/$defs/binding"}, {"properties": {"system": {"const": "http://hl7.org/fhir/sid/icd-10"}}}]},
+        "snomed_ct": {"allOf": [{"$ref": "#/$defs/binding"}, {"properties": {"system": {"const": "http://snomed.info/sct"}}}]},
+        "rxnorm": {"allOf": [{"$ref": "#/$defs/binding"}, {"properties": {"system": {"const": "http://www.nlm.nih.gov/research/umls/rxnorm"}}}]},
+        "loinc": {"allOf": [{"$ref": "#/$defs/binding"}, {"properties": {"system": {"const": "http://loinc.org"}}}]},
+        "local_formulary": {"$ref": "#/$defs/binding"},
+        "ucum": {"allOf": [{"$ref": "#/$defs/binding"}, {"properties": {"system": {"const": "http://unitsofmeasure.org"}}}]}
+      },
+      "additionalProperties": {"$ref": "#/$defs/binding"}
+    },
+    "versionRef": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"$ref": "#/$defs/version"}}
+    },
+    "approval": {
+      "type": "object", "additionalProperties": false, "required": ["reviewer_id", "role", "approved_at", "evidence_ref"],
+      "properties": {"reviewer_id": {"$ref": "#/$defs/id"}, "role": {"enum": ["clinical", "laboratory", "pharmacy", "institutional"]}, "approved_at": {"type": "string", "format": "date-time"}, "evidence_ref": {"$ref": "#/$defs/text"}}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "required": ["source_id", "authority", "title", "guideline_version", "effective_date", "local_path", "checksum", "permission", "synthetic"],
+      "properties": {
+        "source_id": {"$ref": "#/$defs/id"}, "authority": {"$ref": "#/$defs/text"}, "title": {"$ref": "#/$defs/text"},
+        "guideline_version": {"$ref": "#/$defs/text"}, "effective_date": {"type": "string", "format": "date"},
+        "page": {"$ref": "#/$defs/text"}, "section": {"$ref": "#/$defs/text"}, "uri": {"type": "string", "format": "uri"},
+        "local_path": {"$ref": "#/$defs/text"}, "checksum": {"$ref": "#/$defs/hash"},
+        "permission": {"enum": ["internal_fixture", "licensed", "permission_granted", "public_domain"]}, "synthetic": {"type": "boolean"}
+      },
+      "anyOf": [{"required": ["page"]}, {"required": ["section"]}]
+    },
+    "input": {
+      "type": "object", "additionalProperties": false, "required": ["input_id", "value_type", "concept", "unit", "required", "max_age_seconds", "source_refs"],
+      "properties": {
+        "input_id": {"$ref": "#/$defs/id"}, "value_type": {"enum": ["decimal", "boolean", "coded"]}, "concept": {"$ref": "#/$defs/concept"},
+        "unit": {"$ref": "#/$defs/text"}, "required": {"const": true}, "max_age_seconds": {"type": "integer", "minimum": 0},
+        "minimum": {"$ref": "#/$defs/decimal"}, "maximum": {"$ref": "#/$defs/decimal"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}
+      },
+      "allOf": [{"if": {"properties": {"value_type": {"const": "decimal"}}}, "then": {"required": ["minimum", "maximum"]}}]
+    },
+    "condition": {
+      "type": "object", "additionalProperties": false, "required": ["input_id", "operator", "value"],
+      "properties": {"input_id": {"$ref": "#/$defs/id"}, "operator": {"enum": ["eq", "ne", "lt", "lte", "gt", "gte"]}, "value": {"type": ["string", "boolean"]}}
+    },
+    "node": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["node_id", "condition", "on_true", "on_false", "on_unknown", "source_refs"], "properties": {"node_id": {"$ref": "#/$defs/id"}, "condition": {"$ref": "#/$defs/condition"}, "on_true": {"$ref": "#/$defs/id"}, "on_false": {"$ref": "#/$defs/id"}, "on_unknown": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}},
+        {"type": "object", "additionalProperties": false, "required": ["node_id", "priority_band", "protocol_card_id", "source_refs"], "properties": {"node_id": {"$ref": "#/$defs/id"}, "priority_band": {"enum": ["clinical_critical", "clinical_time_sensitive", "operational", "routine"]}, "protocol_card_id": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}}
+      ]
+    },
+    "redFlag": {
+      "type": "object", "additionalProperties": false, "required": ["rule_id", "condition", "priority_band", "protocol_card_id", "source_refs"],
+      "properties": {"rule_id": {"$ref": "#/$defs/id"}, "condition": {"$ref": "#/$defs/condition"}, "priority_band": {"enum": ["clinical_critical", "clinical_time_sensitive"]}, "protocol_card_id": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+    },
+    "stage": {"enum": ["clinical_evaluation", "investigation", "intervention", "resolution_referral_reporting"]},
+    "pathway": {
+      "type": "object", "additionalProperties": false, "required": ["pathway_id", "title", "steps", "source_refs"],
+      "properties": {
+        "pathway_id": {"$ref": "#/$defs/id"}, "title": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"},
+        "steps": {"type": "array", "minItems": 1, "items": {
+          "type": "object", "additionalProperties": false, "required": ["step_id", "clinical_stage", "instruction", "prerequisites", "source_refs"],
+          "properties": {
+            "step_id": {"$ref": "#/$defs/id"}, "clinical_stage": {"$ref": "#/$defs/stage"}, "instruction": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"},
+            "prerequisites": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["step_id", "safety_reason", "source_refs"], "properties": {"step_id": {"$ref": "#/$defs/id"}, "safety_reason": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}}}
+          }
+        }}
+      }
+    },
+    "expression": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["input_id"], "properties": {"input_id": {"$ref": "#/$defs/id"}}},
+        {"type": "object", "additionalProperties": false, "required": ["constant"], "properties": {"constant": {"$ref": "#/$defs/decimal"}}},
+        {"type": "object", "additionalProperties": false, "required": ["operator", "operands"], "properties": {"operator": {"enum": ["add", "multiply", "divide", "min", "max"]}, "operands": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"$ref": "#/$defs/expression"}}}}
+      ],
+      "description": "Declarative AST, never executable code. A bounded decimal interpreter and dimensional/zero-divisor checks are still required before clinical use."
+    },
+    "adjustment": {
+      "type": "object", "additionalProperties": false, "required": ["mode", "input_ids", "reason", "source_refs"],
+      "properties": {"mode": {"enum": ["formula_input", "eligibility", "not_applicable", "unsupported"]}, "input_ids": {"$ref": "#/$defs/ids"}, "reason": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+    },
+    "calculator": {
+      "type": "object", "additionalProperties": false, "required": ["calculator_id", "calculator_kind", "supported", "source_refs"],
+      "properties": {
+        "calculator_id": {"$ref": "#/$defs/id"}, "calculator_kind": {"enum": ["dose", "fluid"]}, "supported": {"type": "boolean"}, "source_refs": {"$ref": "#/$defs/sourceRefs"},
+        "medication": {"$ref": "#/$defs/concept"}, "required_inputs": {"$ref": "#/$defs/sourceRefs"},
+        "eligibility": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/condition"}}, "formula": {"$ref": "#/$defs/expression"},
+        "adjustments": {"type": "object", "additionalProperties": false, "required": ["weight", "age", "renal", "hepatic", "pregnancy"], "properties": {"weight": {"$ref": "#/$defs/adjustment"}, "age": {"$ref": "#/$defs/adjustment"}, "renal": {"$ref": "#/$defs/adjustment"}, "hepatic": {"$ref": "#/$defs/adjustment"}, "pregnancy": {"$ref": "#/$defs/adjustment"}}},
+        "output_bounds": {"type": "object", "additionalProperties": false, "required": ["minimum", "maximum", "unit", "out_of_bounds"], "properties": {"minimum": {"$ref": "#/$defs/decimal"}, "maximum": {"$ref": "#/$defs/decimal"}, "unit": {"$ref": "#/$defs/text"}, "out_of_bounds": {"const": "block"}}},
+        "rounding": {"type": "object", "additionalProperties": false, "required": ["decimal_places", "mode"], "properties": {"decimal_places": {"type": "integer", "minimum": 0, "maximum": 6}, "mode": {"enum": ["ROUND_HALF_UP", "ROUND_HALF_EVEN", "ROUND_DOWN"]}}},
+        "missing_or_unsupported": {"const": "withhold_and_show_fallback"},
+        "exclusion_reason": {"$ref": "#/$defs/text"}, "fallback_refs": {"$ref": "#/$defs/fallback"}
+      },
+      "allOf": [
+        {"if": {"properties": {"supported": {"const": true}}}, "then": {"required": ["medication", "required_inputs", "eligibility", "formula", "adjustments", "output_bounds", "rounding", "missing_or_unsupported"], "not": {"required": ["exclusion_reason"]}}, "else": {"required": ["exclusion_reason", "fallback_refs"], "not": {"anyOf": [{"required": ["formula"]}, {"required": ["output_bounds"]}]}}}
+      ]
+    },
+    "allergyRule": {
+      "type": "object", "additionalProperties": false, "required": ["rule_id", "match_type", "from_allergen", "to_medication_or_class", "direction", "safety_action", "candidate_alternatives", "source_refs"],
+      "properties": {
+        "rule_id": {"$ref": "#/$defs/id"}, "match_type": {"enum": ["ingredient", "drug_class", "cross_reactivity"]},
+        "from_allergen": {"$ref": "#/$defs/concept"}, "to_medication_or_class": {"$ref": "#/$defs/concept"}, "direction": {"const": "from_to"},
+        "safety_action": {"enum": ["block", "review_required"]}, "source_refs": {"$ref": "#/$defs/sourceRefs"},
+        "candidate_alternatives": {"type": "array", "items": {"type": "object", "additionalProperties": false, "required": ["medication", "requires_revalidation", "source_refs"], "properties": {"medication": {"$ref": "#/$defs/concept"}, "requires_revalidation": {"const": true}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}}}
+      }
+    },
+    "asset": {
+      "type": "object", "additionalProperties": false, "required": ["asset_id", "kind", "local_path", "media_type", "checksum", "section", "source_refs"],
+      "properties": {"asset_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["protocol_card", "red_flag_checklist", "flowchart", "dosing_table", "reference_table"]}, "local_path": {"$ref": "#/$defs/text"}, "media_type": {"$ref": "#/$defs/text"}, "checksum": {"$ref": "#/$defs/hash"}, "section": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+    },
+    "template": {
+      "type": "object", "additionalProperties": false, "required": ["template_id", "fields", "unknown_allowed", "source_refs"],
+      "properties": {"template_id": {"$ref": "#/$defs/id"}, "fields": {"$ref": "#/$defs/sourceRefs"}, "unknown_allowed": {"const": true}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+    },
+    "module": {
+      "type": "object", "additionalProperties": false, "required": ["module_id", "kind", "version", "artifact_hash", "source_refs"],
+      "properties": {"module_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["order_sets", "interaction_rules", "critical_result_rules", "care_gaps", "workflow_priority", "documentation_templates"]}, "version": {"$ref": "#/$defs/version"}, "artifact_hash": {"$ref": "#/$defs/hash"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+    },
+    "fallback": {
+      "type": "object", "additionalProperties": false, "required": ["protocol_card_id", "red_flag_checklist_id", "source_asset_ids"],
+      "properties": {"protocol_card_id": {"$ref": "#/$defs/id"}, "red_flag_checklist_id": {"$ref": "#/$defs/id"}, "source_asset_ids": {"$ref": "#/$defs/sourceRefs"}}
+    }
+  }
+}

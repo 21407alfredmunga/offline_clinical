@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="260" viewBox="0 0 760 260" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic reference flowchart — not for patient care</title>
+  <desc id="desc">Known synthetic instability goes to urgent review. Missing or invalid inputs go to withhold and review. This is a schema fixture, not a medical pathway.</desc>
+  <rect width="760" height="260" fill="#fff"/>
+  <g fill="none" stroke="#334155" stroke-width="2">
+    <rect x="20" y="80" width="230" height="70" rx="8"/>
+    <rect x="480" y="35" width="255" height="70" rx="8"/>
+    <rect x="480" y="155" width="255" height="70" rx="8"/>
+    <path d="M250 100 L480 70 M250 130 L480 190"/>
+  </g>
+  <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#0f172a">
+    <text x="380" y="24">SYNTHETIC — NOT FOR PATIENT CARE</text>
+    <text x="135" y="110">Check fixture inputs</text><text x="135" y="135">and instability flag</text>
+    <text x="365" y="65">Flag true</text><text x="607" y="76">Urgent test-card review</text>
+    <text x="365" y="196">Missing / invalid</text><text x="607" y="195">Withhold and review</text>
+    <text x="380" y="247">Valid non-urgent inputs: follow the scenario's reviewed test card.</text>
+  </g>
+</svg>

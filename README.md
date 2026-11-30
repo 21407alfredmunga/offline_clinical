@@ -1,18 +1,32 @@
 # Clinic Edge
 
-Offline-first clinical decision support and TB diagnostic referral workflows for low-resource clinics in Kenyan counties such as Turkana, Wajir and Tana River.
+Offline-first clinical decision support and closed-loop care for all diseases and clinical presentations in remote clinics, including Kenyan counties such as Turkana, Wajir and Tana River.
 
-**Status: repository scaffold and planning documentation only.** There is no runnable application, dependency lockfile, database migration, model bundle or deployment configuration yet. No clinical validation or hardware benchmark has been completed. Do not use this repository for patient care.
+**Status: repository scaffold, reference specifications and runnable schema checks.** There is no runnable clinical application, application dependency lockfile, database migration, model bundle or deployment configuration yet. The [reference schemas and synthetic fixtures](docs/schemas/README.md) can be validated locally; no clinical validation or hardware/outcome benchmark has been completed. Do not use this repository for patient care.
 
 ## What we are building
 
-- Emergency and maternity protocol navigation, red-flag checklists and validated dosing calculations.
-- TB screening, approved test/specimen guidance, quality checks and rejection/recollection.
-- Specimen referral and transport milestones, laboratory results, acknowledgement and linkage-to-care follow-up.
-- Local records with asynchronous exchange and county aggregate reporting.
-- Cited AI drafts for clinician review, with deterministic rules retaining authority over dosing, triage and test selection.
+- Modular, versioned `rule_pack`/`knowledge_manifest` bundles for acute emergencies, maternity/obstetrics, infectious diseases including TB/HIV/malaria, NCDs, pediatrics and undifferentiated presentations.
+- Approved deterministic triage, syndromic pathways, bounded dosing/fluid calculations and indexed source flowcharts/tables.
+- Non-linear Clinical Evaluation, Investigation, Intervention and Resolution / Referral / Reporting, allowing emergency stabilization and referral concurrently with investigation. Versioned ICD-10, SNOMED CT, RxNorm/local-formulary and LOINC coding arrays preserve interoperability and clinical certainty.
+- A persistent Patient Profile, configurable population registries/care gaps and role-routed action queues that update longitudinal records without duplicate entry.
+- Offline follow-up scheduling/missed-visit recall, demographics/coverage metadata and longitudinal visit history across ambulatory cohorts.
+- Observation/ward movement and bed/unit tracking, discharge summaries, and point-of-care eMAR with deterministic repeat-dose review timers and optional local camera/barcode checks.
+- Offline CPOE and approved order sets, clinician-signed e-prescriptions, on-site/hub pharmacy queues and actual dispensing records with deterministic safety/interaction checks.
+- Immediate ingredient/class/cross-reactivity allergy checks through ordering and planned administration, with audited reviewable exceptions and late-hub-update reconciliation.
+- Rapid tests, laboratory panels and radiology/obstetric ultrasound reports with compressed attachments, critical-result review and source/sync provenance.
+- Structured SOAP/progress notes, longitudinal treatment plans, handoffs and discharge summaries committed atomically on the clinic node.
+- Pre-referral stabilization/handoff exports, specimen transport, laboratory results, acknowledgement and closed-loop follow-up.
+- Durable local records with asynchronous exchange, hub-boundary FHIR R4/SMART interoperability and offline-aware monitoring/aggregate reporting.
+- Formal role permissions and audited emergency record access, automatic idle lock, immutable PHI-access audit and mandatory database/media/backup encryption.
+- Returned referral consultation/discharge summaries for coordinated follow-up, plus de-identified surveillance/quality reports behind a separate county privacy boundary.
+- Five separately approved advisory AI modalities: NLP structuring, image screening aids, explanatory CDSS, calibrated forecasts and clinician-reviewed risk tiers for follow-up. Source/feature explanations, local/subgroup validation, bias controls and immutable output/override audit are required; deterministic rules retain dosing, triage and test-selection authority, and MedGemma stays text-only.
+- Typed and optional offline dictated notes become editable source-linked SOAP/observation/problem-code/plan/handoff drafts before clinician review and clinical commit; local ASR shares the serialized model budget.
+- Acuity-first role-adaptive and solo-shift workspaces, with non-intrusive lab/discharge/referral workflow alerts and unchanged RBAC boundaries.
 
-The MVP covers **three clinician-selected clinical pathways and one TB referral network**, delivered by five engineers over ten working weeks plus remaining calendar contingency. The first release uses synthetic data and demonstrates engineering behavior; clinical deployment has additional approval gates.
+Faster evidence-based decision-making is a measured acceptance objective: [benchmark gates](docs/TESTING.md#outcome-driven-decision-and-charting-benchmarks) compare protocol/dose decisions, reviewed charting and navigation time with current workflows while checking accuracy and source fidelity. No speed improvement has been demonstrated yet.
+
+The platform is disease-agnostic; each release activates only approved domain/presentation/population/facility-tier combinations. Five engineers retain a ten-working-week planning window plus contingency; the initial multi-disease demonstration matrix and feasible clinical coverage must be agreed in week one. The first release uses synthetic data and demonstrates engineering behavior; clinical deployment has additional approval gates.
 
 ## Start here
 
@@ -32,9 +46,10 @@ The [documentation index](docs/README.md) links clinical-content, AI, security, 
 | Medical text drafts | MedGemma 1.5 4B |
 | Embeddings | Qwen3-Embedding-0.6B |
 | Intent routing | Qwen3-1.7B |
+| Additional advisory models | Task-specific NLP/OCR, image and predictive artifacts remain unselected/unapproved; all share governed resource and review contracts |
 | Orchestration | Local LangGraph with restricted typed tools |
-| Retrieval | Approved document packs, SQLite FTS5 and vector similarity |
-| Packaging/exchange | Planned Docker Compose, sync gateway and FHIR R4 hub adapter |
+| Retrieval | GraphRAG over approved document packs, with SQLite FTS5 and vector similarity |
+| Packaging/interoperability | Planned Docker Compose, sync gateway and HL7 FHIR R4 hub adapter for interoperability |
 
 Exact versions, model artifacts and runtime compatibility must be frozen after the week-one benchmark. See [AI design](docs/AI.md).
 
@@ -45,7 +60,7 @@ With internet unavailable but the clinic LAN and node healthy, core workflows op
 ## Repository map
 
 ```text
-apps/web/src/             Shared, clinical, TB, laboratory and administration UI
+apps/web/src/             Shared Patient Profile, clinical, care queues, referral and lab UI
 services/api/            Clinical APIs, rules, FHIR, authorization and audit
 services/sync/           Outbox, inbox and conflicts
 services/hub/            Laboratory, referrals, reporting and FHIR adapter
@@ -60,6 +75,7 @@ evals/                  AI evaluation cases and reports
 infra/                  Deployment configuration when implemented
 runbooks/               Operational procedures and readiness checklist
 docs/                   Team documentation and decisions
+docs/schemas/           Reference JSON schemas, synthetic bundle and offline validator
 ```
 
-The existing [Clinic Edge System Design](Clinic_Edge_System_Design.docx), dated 24 November 2026, is the baseline. Changes and clarifications are recorded in [decisions](docs/DECISIONS.md). Keep patient data, credentials, model weights and private clinical documents out of Git. Redistribution permissions and repository licensing remain unresolved.
+The existing [Clinic Edge System Design](Clinic_Edge_System_Design.docx), dated 24 November 2026, is the historical baseline. The current documentation supersedes its narrow pathway/network scope as recorded in [decisions](docs/DECISIONS.md). Keep patient data, credentials, model weights and private clinical documents out of Git. Redistribution permissions and repository licensing remain unresolved.

@@ -1,0 +1,2366 @@
+{
+  "schema_version": "1.0.0",
+  "description": "Two NON-DEPLOYABLE synthetic scenario packs with matching manifests. No real dosing, cross-reactivity, clinical approvals or retrieval indexes are supplied.",
+  "rule_packs": [
+    {
+      "schema_version": "1.0.0",
+      "rule_pack_id": "fixture.mat",
+      "rule_pack_version": "1.0.0",
+      "artifact_hash": "5a61e1945322d0ee8918d98e40b85b5612a53002ee289b38ccec6d7ed37f64be",
+      "clinical_domain": "maternity",
+      "presentation_code": {
+        "primary_system": "http://hl7.org/fhir/sid/icd-10",
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "O72",
+            "display": "Postpartum haemorrhage",
+            "version": "2019"
+          },
+          {
+            "system": "https://offline-clinical.example/CodeSystem/fixture",
+            "code": "mat-presentation",
+            "display": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+            "version": "fixture-1.0.0"
+          }
+        ],
+        "mapping_status": "synthetic",
+        "unmapped_systems": [
+          "http://snomed.info/sct"
+        ],
+        "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+      },
+      "facility_tier": "fixture.remote-clinic",
+      "title": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+      "synthetic": true,
+      "deployment_enabled": false,
+      "approval_status": "draft",
+      "approvals": [],
+      "signature": null,
+      "effective_date": "2026-11-30",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "knowledge_manifest_ref": {
+        "id": "fixture.mat.knowledge",
+        "version": "1.0.0"
+      },
+      "applicability": {
+        "population": "Synthetic records only; no patient-care eligibility",
+        "jurisdiction": "Reference fixtures only; no national clinical approval",
+        "required_capabilities": [
+          "fixture.review"
+        ],
+        "exclusions": [
+          "All real patients and all real medication administration"
+        ],
+        "cross_domain_precedence": "No cross-pack blending; missing clinical coverage withholds patient-specific use."
+      },
+      "terminology_bindings": {
+        "icd-10": {
+          "system": "http://hl7.org/fhir/sid/icd-10",
+          "version": "2019",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "snomed_ct": {
+          "system": "http://snomed.info/sct",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "rxnorm": {
+          "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "loinc": {
+          "system": "http://loinc.org",
+          "version": "2.73",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "local_formulary": {
+          "system": "https://offline-clinical.example/CodeSystem/formulary",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "ucum": {
+          "system": "http://unitsofmeasure.org",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        }
+      },
+      "sources": [
+        {
+          "source_id": "scenario",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "M1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "calculator",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "C1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "allergy",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "A1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "reference",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "R1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "fallback",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "F1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "weight_kg",
+          "value_type": "decimal",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "weight_kg",
+                "display": "weight kg",
+                "version": "fixture-1.0.0"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body weight",
+                "version": "2.73"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic local alias for the LOINC coding example; no clinical validation claim."
+          },
+          "unit": "kg",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ],
+          "minimum": "1",
+          "maximum": "200"
+        },
+        {
+          "input_id": "renal_factor",
+          "value_type": "decimal",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "renal_factor",
+                "display": "renal factor",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ],
+          "minimum": "0.1",
+          "maximum": "1"
+        },
+        {
+          "input_id": "hepatic_factor",
+          "value_type": "decimal",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "hepatic_factor",
+                "display": "hepatic factor",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ],
+          "minimum": "0.1",
+          "maximum": "1"
+        },
+        {
+          "input_id": "age_eligible",
+          "value_type": "boolean",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "age_eligible",
+                "display": "age eligible",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "input_id": "pregnancy_eligible",
+          "value_type": "boolean",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "pregnancy_eligible",
+                "display": "pregnancy eligible",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "input_id": "synthetic_instability",
+          "value_type": "boolean",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "synthetic_instability",
+                "display": "synthetic instability",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "scenario"
+          ]
+        }
+      ],
+      "workflow_mode": "non_linear",
+      "triage_decision_tree": {
+        "entry_node_id": "entry",
+        "nodes": [
+          {
+            "node_id": "entry",
+            "condition": {
+              "input_id": "synthetic_instability",
+              "operator": "eq",
+              "value": true
+            },
+            "on_true": "urgent",
+            "on_false": "review",
+            "on_unknown": "unknown",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "node_id": "urgent",
+            "priority_band": "clinical_critical",
+            "protocol_card_id": "card",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "node_id": "review",
+            "priority_band": "clinical_time_sensitive",
+            "protocol_card_id": "card",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "node_id": "unknown",
+            "priority_band": "clinical_time_sensitive",
+            "protocol_card_id": "card",
+            "source_refs": [
+              "fallback"
+            ]
+          }
+        ]
+      },
+      "red_flags": [
+        {
+          "rule_id": "mat.flag",
+          "condition": {
+            "input_id": "synthetic_instability",
+            "operator": "eq",
+            "value": true
+          },
+          "priority_band": "clinical_critical",
+          "protocol_card_id": "card",
+          "source_refs": [
+            "scenario"
+          ]
+        }
+      ],
+      "syndromic_pathways": [
+        {
+          "pathway_id": "mat.pathway",
+          "title": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+          "steps": [
+            {
+              "step_id": "mat.clinical_evaluation",
+              "instruction": "Review synthetic identity, symptoms, uncertainty and safety inputs.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "clinical_evaluation"
+            },
+            {
+              "step_id": "mat.investigation",
+              "instruction": "Record independently authorized investigation status; no test is selected by this fixture.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "investigation"
+            },
+            {
+              "step_id": "mat.intervention",
+              "instruction": "Record stabilization/medication-review work already authorized by a clinician; no therapeutic regimen is supplied.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "intervention"
+            },
+            {
+              "step_id": "mat.resolution_referral_reporting",
+              "instruction": "Prepare a reviewed handoff/follow-up and preserve pending findings; do not await stage completion solely for an urgent referral.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "resolution_referral_reporting"
+            }
+          ],
+          "source_refs": [
+            "scenario"
+          ]
+        }
+      ],
+      "calculators": [
+        {
+          "calculator_id": "mat.dose",
+          "calculator_kind": "dose",
+          "supported": true,
+          "source_refs": [
+            "calculator"
+          ],
+          "medication": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-PRODUCT-A",
+                "display": "Fictitious fixture product A — never administer",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "required_inputs": [
+            "weight_kg",
+            "renal_factor",
+            "hepatic_factor",
+            "age_eligible",
+            "pregnancy_eligible"
+          ],
+          "eligibility": [
+            {
+              "input_id": "age_eligible",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "input_id": "pregnancy_eligible",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "formula": {
+            "operator": "multiply",
+            "operands": [
+              {
+                "operator": "multiply",
+                "operands": [
+                  {
+                    "operator": "multiply",
+                    "operands": [
+                      {
+                        "input_id": "weight_kg"
+                      },
+                      {
+                        "constant": "0.1"
+                      }
+                    ]
+                  },
+                  {
+                    "input_id": "renal_factor"
+                  }
+                ]
+              },
+              {
+                "input_id": "hepatic_factor"
+              }
+            ]
+          },
+          "adjustments": {
+            "weight": {
+              "mode": "formula_input",
+              "input_ids": [
+                "weight_kg"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "age": {
+              "mode": "eligibility",
+              "input_ids": [
+                "age_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "renal": {
+              "mode": "formula_input",
+              "input_ids": [
+                "renal_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "hepatic": {
+              "mode": "formula_input",
+              "input_ids": [
+                "hepatic_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "pregnancy": {
+              "mode": "eligibility",
+              "input_ids": [
+                "pregnancy_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            }
+          },
+          "output_bounds": {
+            "minimum": "1",
+            "maximum": "10",
+            "unit": "{fixture_unit}",
+            "out_of_bounds": "block"
+          },
+          "rounding": {
+            "decimal_places": 2,
+            "mode": "ROUND_HALF_UP"
+          },
+          "missing_or_unsupported": "withhold_and_show_fallback"
+        },
+        {
+          "calculator_id": "mat.fluid",
+          "calculator_kind": "fluid",
+          "supported": true,
+          "source_refs": [
+            "calculator"
+          ],
+          "medication": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-PRODUCT-A",
+                "display": "Fictitious fixture product A — never administer",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "required_inputs": [
+            "weight_kg",
+            "renal_factor",
+            "hepatic_factor",
+            "age_eligible",
+            "pregnancy_eligible"
+          ],
+          "eligibility": [
+            {
+              "input_id": "age_eligible",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "input_id": "pregnancy_eligible",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "formula": {
+            "operator": "multiply",
+            "operands": [
+              {
+                "operator": "multiply",
+                "operands": [
+                  {
+                    "operator": "multiply",
+                    "operands": [
+                      {
+                        "input_id": "weight_kg"
+                      },
+                      {
+                        "constant": "0.2"
+                      }
+                    ]
+                  },
+                  {
+                    "input_id": "renal_factor"
+                  }
+                ]
+              },
+              {
+                "input_id": "hepatic_factor"
+              }
+            ]
+          },
+          "adjustments": {
+            "weight": {
+              "mode": "formula_input",
+              "input_ids": [
+                "weight_kg"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "age": {
+              "mode": "eligibility",
+              "input_ids": [
+                "age_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "renal": {
+              "mode": "formula_input",
+              "input_ids": [
+                "renal_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "hepatic": {
+              "mode": "formula_input",
+              "input_ids": [
+                "hepatic_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "pregnancy": {
+              "mode": "eligibility",
+              "input_ids": [
+                "pregnancy_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            }
+          },
+          "output_bounds": {
+            "minimum": "1",
+            "maximum": "20",
+            "unit": "{fixture_unit}",
+            "out_of_bounds": "block"
+          },
+          "rounding": {
+            "decimal_places": 2,
+            "mode": "ROUND_HALF_UP"
+          },
+          "missing_or_unsupported": "withhold_and_show_fallback"
+        }
+      ],
+      "allergy_rules": [
+        {
+          "rule_id": "mat.allergy.ingredient",
+          "match_type": "ingredient",
+          "from_allergen": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-INGREDIENT-A",
+                "display": "Fictitious TEST-INGREDIENT-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "http://snomed.info/sct"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "to_medication_or_class": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-PRODUCT-A",
+                "display": "Fictitious TEST-PRODUCT-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "direction": "from_to",
+          "safety_action": "block",
+          "candidate_alternatives": [
+            {
+              "medication": {
+                "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+                "coding": [
+                  {
+                    "system": "https://offline-clinical.example/CodeSystem/formulary",
+                    "code": "TEST-PRODUCT-C",
+                    "display": "Fictitious candidate C — never administer",
+                    "version": "fixture-1.0.0"
+                  }
+                ],
+                "mapping_status": "synthetic",
+                "unmapped_systems": [
+                  "http://www.nlm.nih.gov/research/umls/rxnorm"
+                ],
+                "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+              },
+              "requires_revalidation": true,
+              "source_refs": [
+                "allergy"
+              ]
+            }
+          ],
+          "source_refs": [
+            "allergy"
+          ]
+        },
+        {
+          "rule_id": "mat.allergy.drug_class",
+          "match_type": "drug_class",
+          "from_allergen": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-A",
+                "display": "Fictitious TEST-CLASS-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "http://snomed.info/sct"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "to_medication_or_class": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-A",
+                "display": "Fictitious TEST-CLASS-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "direction": "from_to",
+          "safety_action": "block",
+          "candidate_alternatives": [
+            {
+              "medication": {
+                "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+                "coding": [
+                  {
+                    "system": "https://offline-clinical.example/CodeSystem/formulary",
+                    "code": "TEST-PRODUCT-C",
+                    "display": "Fictitious candidate C — never administer",
+                    "version": "fixture-1.0.0"
+                  }
+                ],
+                "mapping_status": "synthetic",
+                "unmapped_systems": [
+                  "http://www.nlm.nih.gov/research/umls/rxnorm"
+                ],
+                "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+              },
+              "requires_revalidation": true,
+              "source_refs": [
+                "allergy"
+              ]
+            }
+          ],
+          "source_refs": [
+            "allergy"
+          ]
+        },
+        {
+          "rule_id": "mat.allergy.cross_reactivity",
+          "match_type": "cross_reactivity",
+          "from_allergen": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-A",
+                "display": "Fictitious TEST-CLASS-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "http://snomed.info/sct"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "to_medication_or_class": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-B",
+                "display": "Fictitious TEST-CLASS-B",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "direction": "from_to",
+          "safety_action": "block",
+          "candidate_alternatives": [
+            {
+              "medication": {
+                "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+                "coding": [
+                  {
+                    "system": "https://offline-clinical.example/CodeSystem/formulary",
+                    "code": "TEST-PRODUCT-C",
+                    "display": "Fictitious candidate C — never administer",
+                    "version": "fixture-1.0.0"
+                  }
+                ],
+                "mapping_status": "synthetic",
+                "unmapped_systems": [
+                  "http://www.nlm.nih.gov/research/umls/rxnorm"
+                ],
+                "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+              },
+              "requires_revalidation": true,
+              "source_refs": [
+                "allergy"
+              ]
+            }
+          ],
+          "source_refs": [
+            "allergy"
+          ]
+        }
+      ],
+      "source_assets": [
+        {
+          "asset_id": "card",
+          "kind": "protocol_card",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "M1",
+          "source_refs": [
+            "scenario"
+          ]
+        },
+        {
+          "asset_id": "flags",
+          "kind": "red_flag_checklist",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "flow",
+          "kind": "flowchart",
+          "local_path": "synthetic-flowchart.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "2c735b63c1423d1b17b901b91364f3494211301a0fca83af2a2c7b6c45f62fc0",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "dose-table",
+          "kind": "dosing_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "C1",
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "asset_id": "reference-table",
+          "kind": "reference_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "R1",
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "stabilization_checklists": [
+        {
+          "template_id": "mat.stabilization",
+          "fields": [
+            "identity",
+            "red_flags",
+            "actual_actions",
+            "response",
+            "pending_care"
+          ],
+          "unknown_allowed": true,
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "handoff_templates": [
+        {
+          "template_id": "mat.handoff",
+          "fields": [
+            "patient_id",
+            "encounter_id",
+            "allergies",
+            "actual_administrations",
+            "pending_results",
+            "destination",
+            "reviewer",
+            "source_versions"
+          ],
+          "unknown_allowed": true,
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "supplemental_modules": [],
+      "fallback_refs": {
+        "protocol_card_id": "card",
+        "red_flag_checklist_id": "flags",
+        "source_asset_ids": [
+          "flow",
+          "dose-table"
+        ]
+      }
+    },
+    {
+      "schema_version": "1.0.0",
+      "rule_pack_id": "fixture.ncd",
+      "rule_pack_version": "1.0.0",
+      "artifact_hash": "da01f7cf4877f157d6a8c3743554809d2b24a538f450c12d0d12027e53d6c453",
+      "clinical_domain": "ncd",
+      "presentation_code": {
+        "primary_system": "http://hl7.org/fhir/sid/icd-10",
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I10",
+            "display": "Essential (primary) hypertension",
+            "version": "2019"
+          },
+          {
+            "system": "https://offline-clinical.example/CodeSystem/fixture",
+            "code": "ncd-presentation",
+            "display": "Chronic NCD: hypertension follow-up — SYNTHETIC",
+            "version": "fixture-1.0.0"
+          }
+        ],
+        "mapping_status": "synthetic",
+        "unmapped_systems": [
+          "http://snomed.info/sct"
+        ],
+        "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+      },
+      "facility_tier": "fixture.remote-clinic",
+      "title": "Chronic NCD: hypertension follow-up — SYNTHETIC",
+      "synthetic": true,
+      "deployment_enabled": false,
+      "approval_status": "draft",
+      "approvals": [],
+      "signature": null,
+      "effective_date": "2026-11-30",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "knowledge_manifest_ref": {
+        "id": "fixture.ncd.knowledge",
+        "version": "1.0.0"
+      },
+      "applicability": {
+        "population": "Synthetic records only; no patient-care eligibility",
+        "jurisdiction": "Reference fixtures only; no national clinical approval",
+        "required_capabilities": [
+          "fixture.review"
+        ],
+        "exclusions": [
+          "All real patients and all real medication administration"
+        ],
+        "cross_domain_precedence": "No cross-pack blending; missing clinical coverage withholds patient-specific use."
+      },
+      "terminology_bindings": {
+        "icd-10": {
+          "system": "http://hl7.org/fhir/sid/icd-10",
+          "version": "2019",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "snomed_ct": {
+          "system": "http://snomed.info/sct",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "rxnorm": {
+          "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "loinc": {
+          "system": "http://loinc.org",
+          "version": "2.73",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "local_formulary": {
+          "system": "https://offline-clinical.example/CodeSystem/formulary",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "ucum": {
+          "system": "http://unitsofmeasure.org",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        }
+      },
+      "sources": [
+        {
+          "source_id": "scenario",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "N1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "calculator",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "C1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "allergy",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "A1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "reference",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "R1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "fallback",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "F1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        }
+      ],
+      "inputs": [
+        {
+          "input_id": "weight_kg",
+          "value_type": "decimal",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "weight_kg",
+                "display": "weight kg",
+                "version": "fixture-1.0.0"
+              },
+              {
+                "system": "http://loinc.org",
+                "code": "29463-7",
+                "display": "Body weight",
+                "version": "2.73"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic local alias for the LOINC coding example; no clinical validation claim."
+          },
+          "unit": "kg",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ],
+          "minimum": "1",
+          "maximum": "200"
+        },
+        {
+          "input_id": "renal_factor",
+          "value_type": "decimal",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "renal_factor",
+                "display": "renal factor",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ],
+          "minimum": "0.1",
+          "maximum": "1"
+        },
+        {
+          "input_id": "hepatic_factor",
+          "value_type": "decimal",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "hepatic_factor",
+                "display": "hepatic factor",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ],
+          "minimum": "0.1",
+          "maximum": "1"
+        },
+        {
+          "input_id": "age_eligible",
+          "value_type": "boolean",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "age_eligible",
+                "display": "age eligible",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "input_id": "pregnancy_eligible",
+          "value_type": "boolean",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "pregnancy_eligible",
+                "display": "pregnancy eligible",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "input_id": "synthetic_instability",
+          "value_type": "boolean",
+          "concept": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/fixture",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/fixture",
+                "code": "synthetic_instability",
+                "display": "synthetic instability",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "unit": "1",
+          "required": true,
+          "max_age_seconds": 60,
+          "source_refs": [
+            "scenario"
+          ]
+        }
+      ],
+      "workflow_mode": "non_linear",
+      "triage_decision_tree": {
+        "entry_node_id": "entry",
+        "nodes": [
+          {
+            "node_id": "entry",
+            "condition": {
+              "input_id": "synthetic_instability",
+              "operator": "eq",
+              "value": true
+            },
+            "on_true": "urgent",
+            "on_false": "review",
+            "on_unknown": "unknown",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "node_id": "urgent",
+            "priority_band": "clinical_critical",
+            "protocol_card_id": "card",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "node_id": "review",
+            "priority_band": "routine",
+            "protocol_card_id": "card",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "node_id": "unknown",
+            "priority_band": "clinical_time_sensitive",
+            "protocol_card_id": "card",
+            "source_refs": [
+              "fallback"
+            ]
+          }
+        ]
+      },
+      "red_flags": [
+        {
+          "rule_id": "ncd.flag",
+          "condition": {
+            "input_id": "synthetic_instability",
+            "operator": "eq",
+            "value": true
+          },
+          "priority_band": "clinical_critical",
+          "protocol_card_id": "card",
+          "source_refs": [
+            "scenario"
+          ]
+        }
+      ],
+      "syndromic_pathways": [
+        {
+          "pathway_id": "ncd.pathway",
+          "title": "Chronic NCD: hypertension follow-up — SYNTHETIC",
+          "steps": [
+            {
+              "step_id": "ncd.clinical_evaluation",
+              "instruction": "Review synthetic identity, symptoms, uncertainty and safety inputs.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "clinical_evaluation"
+            },
+            {
+              "step_id": "ncd.investigation",
+              "instruction": "Record independently authorized investigation status; no test is selected by this fixture.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "investigation"
+            },
+            {
+              "step_id": "ncd.intervention",
+              "instruction": "Record stabilization/medication-review work already authorized by a clinician; no therapeutic regimen is supplied.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "intervention"
+            },
+            {
+              "step_id": "ncd.resolution_referral_reporting",
+              "instruction": "Prepare a reviewed handoff/follow-up and preserve pending findings; do not await stage completion solely for an urgent referral.",
+              "prerequisites": [],
+              "source_refs": [
+                "scenario"
+              ],
+              "clinical_stage": "resolution_referral_reporting"
+            }
+          ],
+          "source_refs": [
+            "scenario"
+          ]
+        }
+      ],
+      "calculators": [
+        {
+          "calculator_id": "ncd.dose",
+          "calculator_kind": "dose",
+          "supported": true,
+          "source_refs": [
+            "calculator"
+          ],
+          "medication": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-PRODUCT-A",
+                "display": "Fictitious fixture product A — never administer",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "required_inputs": [
+            "weight_kg",
+            "renal_factor",
+            "hepatic_factor",
+            "age_eligible",
+            "pregnancy_eligible"
+          ],
+          "eligibility": [
+            {
+              "input_id": "age_eligible",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "input_id": "pregnancy_eligible",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "formula": {
+            "operator": "multiply",
+            "operands": [
+              {
+                "operator": "multiply",
+                "operands": [
+                  {
+                    "operator": "multiply",
+                    "operands": [
+                      {
+                        "input_id": "weight_kg"
+                      },
+                      {
+                        "constant": "0.1"
+                      }
+                    ]
+                  },
+                  {
+                    "input_id": "renal_factor"
+                  }
+                ]
+              },
+              {
+                "input_id": "hepatic_factor"
+              }
+            ]
+          },
+          "adjustments": {
+            "weight": {
+              "mode": "formula_input",
+              "input_ids": [
+                "weight_kg"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "age": {
+              "mode": "eligibility",
+              "input_ids": [
+                "age_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "renal": {
+              "mode": "formula_input",
+              "input_ids": [
+                "renal_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "hepatic": {
+              "mode": "formula_input",
+              "input_ids": [
+                "hepatic_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "pregnancy": {
+              "mode": "eligibility",
+              "input_ids": [
+                "pregnancy_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            }
+          },
+          "output_bounds": {
+            "minimum": "1",
+            "maximum": "10",
+            "unit": "{fixture_unit}",
+            "out_of_bounds": "block"
+          },
+          "rounding": {
+            "decimal_places": 2,
+            "mode": "ROUND_HALF_UP"
+          },
+          "missing_or_unsupported": "withhold_and_show_fallback"
+        },
+        {
+          "calculator_id": "ncd.fluid",
+          "calculator_kind": "fluid",
+          "supported": true,
+          "source_refs": [
+            "calculator"
+          ],
+          "medication": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-PRODUCT-A",
+                "display": "Fictitious fixture product A — never administer",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "required_inputs": [
+            "weight_kg",
+            "renal_factor",
+            "hepatic_factor",
+            "age_eligible",
+            "pregnancy_eligible"
+          ],
+          "eligibility": [
+            {
+              "input_id": "age_eligible",
+              "operator": "eq",
+              "value": true
+            },
+            {
+              "input_id": "pregnancy_eligible",
+              "operator": "eq",
+              "value": true
+            }
+          ],
+          "formula": {
+            "operator": "multiply",
+            "operands": [
+              {
+                "operator": "multiply",
+                "operands": [
+                  {
+                    "operator": "multiply",
+                    "operands": [
+                      {
+                        "input_id": "weight_kg"
+                      },
+                      {
+                        "constant": "0.2"
+                      }
+                    ]
+                  },
+                  {
+                    "input_id": "renal_factor"
+                  }
+                ]
+              },
+              {
+                "input_id": "hepatic_factor"
+              }
+            ]
+          },
+          "adjustments": {
+            "weight": {
+              "mode": "formula_input",
+              "input_ids": [
+                "weight_kg"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "age": {
+              "mode": "eligibility",
+              "input_ids": [
+                "age_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "renal": {
+              "mode": "formula_input",
+              "input_ids": [
+                "renal_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "hepatic": {
+              "mode": "formula_input",
+              "input_ids": [
+                "hepatic_factor"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            },
+            "pregnancy": {
+              "mode": "eligibility",
+              "input_ids": [
+                "pregnancy_eligible"
+              ],
+              "reason": "Synthetic adjustment demonstration only; no clinical cutoffs or factors.",
+              "source_refs": [
+                "calculator"
+              ]
+            }
+          },
+          "output_bounds": {
+            "minimum": "1",
+            "maximum": "20",
+            "unit": "{fixture_unit}",
+            "out_of_bounds": "block"
+          },
+          "rounding": {
+            "decimal_places": 2,
+            "mode": "ROUND_HALF_UP"
+          },
+          "missing_or_unsupported": "withhold_and_show_fallback"
+        }
+      ],
+      "allergy_rules": [
+        {
+          "rule_id": "ncd.allergy.ingredient",
+          "match_type": "ingredient",
+          "from_allergen": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-INGREDIENT-A",
+                "display": "Fictitious TEST-INGREDIENT-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "http://snomed.info/sct"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "to_medication_or_class": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-PRODUCT-A",
+                "display": "Fictitious TEST-PRODUCT-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "direction": "from_to",
+          "safety_action": "block",
+          "candidate_alternatives": [
+            {
+              "medication": {
+                "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+                "coding": [
+                  {
+                    "system": "https://offline-clinical.example/CodeSystem/formulary",
+                    "code": "TEST-PRODUCT-C",
+                    "display": "Fictitious candidate C — never administer",
+                    "version": "fixture-1.0.0"
+                  }
+                ],
+                "mapping_status": "synthetic",
+                "unmapped_systems": [
+                  "http://www.nlm.nih.gov/research/umls/rxnorm"
+                ],
+                "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+              },
+              "requires_revalidation": true,
+              "source_refs": [
+                "allergy"
+              ]
+            }
+          ],
+          "source_refs": [
+            "allergy"
+          ]
+        },
+        {
+          "rule_id": "ncd.allergy.drug_class",
+          "match_type": "drug_class",
+          "from_allergen": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-A",
+                "display": "Fictitious TEST-CLASS-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "http://snomed.info/sct"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "to_medication_or_class": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-A",
+                "display": "Fictitious TEST-CLASS-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "direction": "from_to",
+          "safety_action": "block",
+          "candidate_alternatives": [
+            {
+              "medication": {
+                "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+                "coding": [
+                  {
+                    "system": "https://offline-clinical.example/CodeSystem/formulary",
+                    "code": "TEST-PRODUCT-C",
+                    "display": "Fictitious candidate C — never administer",
+                    "version": "fixture-1.0.0"
+                  }
+                ],
+                "mapping_status": "synthetic",
+                "unmapped_systems": [
+                  "http://www.nlm.nih.gov/research/umls/rxnorm"
+                ],
+                "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+              },
+              "requires_revalidation": true,
+              "source_refs": [
+                "allergy"
+              ]
+            }
+          ],
+          "source_refs": [
+            "allergy"
+          ]
+        },
+        {
+          "rule_id": "ncd.allergy.cross_reactivity",
+          "match_type": "cross_reactivity",
+          "from_allergen": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-A",
+                "display": "Fictitious TEST-CLASS-A",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm",
+              "http://snomed.info/sct"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "to_medication_or_class": {
+            "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+            "coding": [
+              {
+                "system": "https://offline-clinical.example/CodeSystem/formulary",
+                "code": "TEST-CLASS-B",
+                "display": "Fictitious TEST-CLASS-B",
+                "version": "fixture-1.0.0"
+              }
+            ],
+            "mapping_status": "synthetic",
+            "unmapped_systems": [
+              "http://www.nlm.nih.gov/research/umls/rxnorm"
+            ],
+            "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+          },
+          "direction": "from_to",
+          "safety_action": "block",
+          "candidate_alternatives": [
+            {
+              "medication": {
+                "primary_system": "https://offline-clinical.example/CodeSystem/formulary",
+                "coding": [
+                  {
+                    "system": "https://offline-clinical.example/CodeSystem/formulary",
+                    "code": "TEST-PRODUCT-C",
+                    "display": "Fictitious candidate C — never administer",
+                    "version": "fixture-1.0.0"
+                  }
+                ],
+                "mapping_status": "synthetic",
+                "unmapped_systems": [
+                  "http://www.nlm.nih.gov/research/umls/rxnorm"
+                ],
+                "mapping_provenance": "Synthetic fixture only; not approved clinical equivalence."
+              },
+              "requires_revalidation": true,
+              "source_refs": [
+                "allergy"
+              ]
+            }
+          ],
+          "source_refs": [
+            "allergy"
+          ]
+        }
+      ],
+      "source_assets": [
+        {
+          "asset_id": "card",
+          "kind": "protocol_card",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "N1",
+          "source_refs": [
+            "scenario"
+          ]
+        },
+        {
+          "asset_id": "flags",
+          "kind": "red_flag_checklist",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "flow",
+          "kind": "flowchart",
+          "local_path": "synthetic-flowchart.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "2c735b63c1423d1b17b901b91364f3494211301a0fca83af2a2c7b6c45f62fc0",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "dose-table",
+          "kind": "dosing_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "C1",
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "asset_id": "reference-table",
+          "kind": "reference_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "R1",
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "stabilization_checklists": [
+        {
+          "template_id": "ncd.stabilization",
+          "fields": [
+            "identity",
+            "red_flags",
+            "actual_actions",
+            "response",
+            "pending_care"
+          ],
+          "unknown_allowed": true,
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "handoff_templates": [
+        {
+          "template_id": "ncd.handoff",
+          "fields": [
+            "patient_id",
+            "encounter_id",
+            "allergies",
+            "actual_administrations",
+            "pending_results",
+            "destination",
+            "reviewer",
+            "source_versions"
+          ],
+          "unknown_allowed": true,
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "supplemental_modules": [],
+      "fallback_refs": {
+        "protocol_card_id": "card",
+        "red_flag_checklist_id": "flags",
+        "source_asset_ids": [
+          "flow",
+          "dose-table"
+        ]
+      }
+    }
+  ],
+  "knowledge_manifests": [
+    {
+      "schema_version": "1.0.0",
+      "knowledge_manifest_id": "fixture.mat.knowledge",
+      "knowledge_manifest_version": "1.0.0",
+      "artifact_hash": "db5925b037aa94a2d05f32af0303a1955d633d3335ff437da5a72d4ca3af106c",
+      "clinical_domain": "maternity",
+      "presentation_code": {
+        "primary_system": "http://hl7.org/fhir/sid/icd-10",
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "O72",
+            "display": "Postpartum haemorrhage",
+            "version": "2019"
+          },
+          {
+            "system": "https://offline-clinical.example/CodeSystem/fixture",
+            "code": "mat-presentation",
+            "display": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+            "version": "fixture-1.0.0"
+          }
+        ],
+        "mapping_status": "synthetic",
+        "unmapped_systems": [
+          "http://snomed.info/sct"
+        ],
+        "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+      },
+      "facility_tier": "fixture.remote-clinic",
+      "synthetic": true,
+      "deployment_enabled": false,
+      "approval_status": "draft",
+      "rule_pack_ref": {
+        "id": "fixture.mat",
+        "version": "1.0.0",
+        "artifact_hash": "5a61e1945322d0ee8918d98e40b85b5612a53002ee289b38ccec6d7ed37f64be"
+      },
+      "terminology_bindings": {
+        "icd-10": {
+          "system": "http://hl7.org/fhir/sid/icd-10",
+          "version": "2019",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "snomed_ct": {
+          "system": "http://snomed.info/sct",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "rxnorm": {
+          "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "loinc": {
+          "system": "http://loinc.org",
+          "version": "2.73",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "local_formulary": {
+          "system": "https://offline-clinical.example/CodeSystem/formulary",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "ucum": {
+          "system": "http://unitsofmeasure.org",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        }
+      },
+      "sources": [
+        {
+          "source_id": "scenario",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "M1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "calculator",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "C1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "allergy",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "A1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "reference",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "R1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "fallback",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "F1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        }
+      ],
+      "indexed_assets": [
+        {
+          "asset_id": "card",
+          "kind": "protocol_card",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "M1",
+          "source_refs": [
+            "scenario"
+          ]
+        },
+        {
+          "asset_id": "flags",
+          "kind": "red_flag_checklist",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "flow",
+          "kind": "flowchart",
+          "local_path": "synthetic-flowchart.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "2c735b63c1423d1b17b901b91364f3494211301a0fca83af2a2c7b6c45f62fc0",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "dose-table",
+          "kind": "dosing_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "C1",
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "asset_id": "reference-table",
+          "kind": "reference_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "R1",
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "retrieval": {
+        "exact_asset_lookup": true,
+        "lexical_index_version": null,
+        "vector_index_version": null,
+        "graph_version": null
+      },
+      "approvals": [],
+      "signature": null,
+      "effective_date": "2026-11-30",
+      "expires_at": "2026-12-31T23:59:59Z"
+    },
+    {
+      "schema_version": "1.0.0",
+      "knowledge_manifest_id": "fixture.ncd.knowledge",
+      "knowledge_manifest_version": "1.0.0",
+      "artifact_hash": "9b9a94ca9803c29bb488e38f18c1ec8c7f8bf9711b6a9547eb3281f66917b20d",
+      "clinical_domain": "ncd",
+      "presentation_code": {
+        "primary_system": "http://hl7.org/fhir/sid/icd-10",
+        "coding": [
+          {
+            "system": "http://hl7.org/fhir/sid/icd-10",
+            "code": "I10",
+            "display": "Essential (primary) hypertension",
+            "version": "2019"
+          },
+          {
+            "system": "https://offline-clinical.example/CodeSystem/fixture",
+            "code": "ncd-presentation",
+            "display": "Chronic NCD: hypertension follow-up — SYNTHETIC",
+            "version": "fixture-1.0.0"
+          }
+        ],
+        "mapping_status": "synthetic",
+        "unmapped_systems": [
+          "http://snomed.info/sct"
+        ],
+        "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+      },
+      "facility_tier": "fixture.remote-clinic",
+      "synthetic": true,
+      "deployment_enabled": false,
+      "approval_status": "draft",
+      "rule_pack_ref": {
+        "id": "fixture.ncd",
+        "version": "1.0.0",
+        "artifact_hash": "da01f7cf4877f157d6a8c3743554809d2b24a538f450c12d0d12027e53d6c453"
+      },
+      "terminology_bindings": {
+        "icd-10": {
+          "system": "http://hl7.org/fhir/sid/icd-10",
+          "version": "2019",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "snomed_ct": {
+          "system": "http://snomed.info/sct",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "rxnorm": {
+          "system": "http://www.nlm.nih.gov/research/umls/rxnorm",
+          "version": "unprovisioned-fixture",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "loinc": {
+          "system": "http://loinc.org",
+          "version": "2.73",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "local_formulary": {
+          "system": "https://offline-clinical.example/CodeSystem/formulary",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        },
+        "ucum": {
+          "system": "http://unitsofmeasure.org",
+          "version": "fixture-1.0.0",
+          "value_set_version": "fixture-1.0.0"
+        }
+      },
+      "sources": [
+        {
+          "source_id": "scenario",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "N1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "calculator",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "C1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "allergy",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "A1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "reference",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "R1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "fallback",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-1.0.0",
+          "effective_date": "2026-11-30",
+          "section": "F1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "permission": "internal_fixture",
+          "synthetic": true
+        }
+      ],
+      "indexed_assets": [
+        {
+          "asset_id": "card",
+          "kind": "protocol_card",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "N1",
+          "source_refs": [
+            "scenario"
+          ]
+        },
+        {
+          "asset_id": "flags",
+          "kind": "red_flag_checklist",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "flow",
+          "kind": "flowchart",
+          "local_path": "synthetic-flowchart.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "2c735b63c1423d1b17b901b91364f3494211301a0fca83af2a2c7b6c45f62fc0",
+          "section": "F1",
+          "source_refs": [
+            "fallback"
+          ]
+        },
+        {
+          "asset_id": "dose-table",
+          "kind": "dosing_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "C1",
+          "source_refs": [
+            "calculator"
+          ]
+        },
+        {
+          "asset_id": "reference-table",
+          "kind": "reference_table",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "section": "R1",
+          "source_refs": [
+            "reference"
+          ]
+        }
+      ],
+      "retrieval": {
+        "exact_asset_lookup": true,
+        "lexical_index_version": null,
+        "vector_index_version": null,
+        "graph_version": null
+      },
+      "approvals": [],
+      "signature": null,
+      "effective_date": "2026-11-30",
+      "expires_at": "2026-12-31T23:59:59Z"
+    }
+  ]
+}

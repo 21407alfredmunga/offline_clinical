@@ -2,7 +2,7 @@
 
 ## Current state
 
-The folder structure and documentation exist. Application code, package manifests, lockfiles, test runners, environment templates and container definitions have not been created. There is currently no supported install, start, migration or test command. Do not assume that `npm install`, `pytest` or `docker compose up` can run this project yet.
+The folder structure, documentation and [reference schema/fixture validator](schemas/README.md#validate-locally) exist. Clinical application code, application package manifests/lockfiles/test runners, environment templates and container definitions have not been created. Only the documented schema validation command is currently supported; there is no application install, start, migration or test command. Do not assume that `npm install`, `pytest` or `docker compose up` can run this project yet.
 
 ## First session
 

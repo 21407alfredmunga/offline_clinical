@@ -1,6 +1,6 @@
 # Contributing
 
-This repository currently contains planning documents and directories. These conventions guide implementation; CI and branch protection are not configured yet.
+This repository contains planning/reference documents, synthetic schema fixtures and a local validator. These conventions guide implementation; CI and branch protection are not configured yet.
 
 ## Before starting
 
@@ -18,7 +18,7 @@ This repository currently contains planning documents and directories. These con
 5. Obtain review from another engineer; use a consuming module's owner for cross-module changes. R3 and R4 jointly review persistence, sync and FHIR contract changes.
 6. Record breaking changes, compatibility strategy and migration/rollback implications before merge.
 
-Do not claim a check passed unless it ran. Documentation-only changes need link and consistency checks, not application tests that do not exist.
+Do not claim a check passed unless it ran. Documentation changes need link and consistency checks. Changes to clinical artifact schemas/fixtures also run the [reference validator and negative cases](docs/schemas/README.md#validate-locally); these do not replace independent clinical or application tests.
 
 ## Definition of done
 

@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/knowledge_manifest.schema.json",
+  "title": "Offline Clinical reference knowledge_manifest v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "knowledge_manifest_id", "knowledge_manifest_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "synthetic", "deployment_enabled", "approval_status", "rule_pack_ref", "terminology_bindings", "sources", "indexed_assets", "retrieval", "approvals", "signature", "effective_date", "expires_at"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "knowledge_manifest_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+    "knowledge_manifest_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
+    "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+    "clinical_domain": {"$ref": "rule_pack.schema.json#/properties/clinical_domain"},
+    "presentation_code": {"$ref": "rule_pack.schema.json#/$defs/concept"},
+    "facility_tier": {"$ref": "rule_pack.schema.json#/$defs/id"},
+    "synthetic": {"type": "boolean"},
+    "deployment_enabled": {"type": "boolean"},
+    "approval_status": {"enum": ["draft", "approved", "revoked", "expired"]},
+    "effective_date": {"type": "string", "format": "date"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "rule_pack_ref": {"type": "object", "additionalProperties": false, "required": ["id", "version", "artifact_hash"], "properties": {"id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "version": {"$ref": "rule_pack.schema.json#/$defs/version"}, "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"}}},
+    "terminology_bindings": {"$ref": "rule_pack.schema.json#/$defs/bindings"},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "rule_pack.schema.json#/$defs/source"}},
+    "indexed_assets": {"$ref": "rule_pack.schema.json#/properties/source_assets"},
+    "retrieval": {"type": "object", "additionalProperties": false, "required": ["exact_asset_lookup", "lexical_index_version", "vector_index_version", "graph_version"], "properties": {"exact_asset_lookup": {"const": true}, "lexical_index_version": {"type": ["string", "null"]}, "vector_index_version": {"type": ["string", "null"]}, "graph_version": {"type": ["string", "null"]}}},
+    "approvals": {"$ref": "rule_pack.schema.json#/properties/approvals"},
+    "signature": {"$ref": "rule_pack.schema.json#/properties/signature"}
+  },
+  "allOf": [
+    {"if": {"properties": {"synthetic": {"const": true}}}, "then": {"properties": {"deployment_enabled": {"const": false}, "approval_status": {"const": "draft"}, "approvals": {"maxItems": 0}, "signature": {"type": "null"}}}},
+    {"if": {"properties": {"deployment_enabled": {"const": true}}}, "then": {"properties": {"synthetic": {"const": false}, "approval_status": {"const": "approved"}}}},
+    {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approvals": {"minItems": 1}, "signature": {"type": "string", "minLength": 1}}}}
+  ]
+}

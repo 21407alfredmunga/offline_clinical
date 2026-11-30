@@ -1,26 +1,33 @@
 # Ten-week delivery roadmap
 
-All items are planned, not completed. Calendar dates and individual names must be assigned at kickoff. Remaining time in the 2½-month window is contingency for defects and reviewer availability.
+Application delivery items below are planned, not completed; [reference schemas and synthetic fixture checks](schemas/README.md) already exist as engineering scaffolding. Calendar dates and individual names must be assigned at kickoff. Remaining time in the 2½-month window is contingency for defects and reviewer availability. The all-condition architecture is independent of approved release coverage; agree a feasible multi-disease matrix in week one and withhold unapproved packs.
 
 | Week | Deliverable | Acceptance checkpoint |
 | --- | --- | --- |
-| 1 | Scope/reviewers, initial contracts, hardware/runtime spike | Three pathways and network named; measured model compatibility or explicit blocker; API/event fixtures agreed |
-| 2 | Local HTTPS/accounts, PWA shell, first persistence slice | Create/reopen synthetic encounter without WAN; restart preserves record/outbox |
-| 3 | Observations, rule framework, TB order/specimen and sync skeleton | Atomic save/audit/outbox; invalid units and duplicate requests handled |
-| 4 | Approved pathways/calculators and specimen quality | Every rule branch reviewed; missing inputs blocked; works with AI stopped |
-| 5 | Dispatch/receipt/rejection/recollection and retrieval | New ID for recollection; illegal transitions blocked; retrieval benchmark captured |
-| 6 | Results/corrections/acknowledgement and complete exchange | Duplicate-safe result; correction requires acknowledgement; linkage remains separate |
-| 7 | Bounded AI, conflict UI, aggregates | Prohibited tools blocked; stale draft acceptance rejected; aggregate corrections do not double-count |
-| 8 | Security, performance, fault/recovery hardening | 72-hour isolation, 10,000-event sync test, spare-node restore and FHIR validation evidence |
+| 1 | Domain/population/tier matrix and reviewers, pack/profile/task contracts, hardware/runtime spike | All six domains represented in planned drills; coverage gaps explicit; model compatibility/serialization measured or blocker; API/event fixtures agreed |
+| 2 | Encrypted storage/local HTTPS/accounts, RBAC/idle lock, shared Patient Profile and persistence slice | Offline access obeys six-role matrix; durable read/edit/login audit; restart preserves record/outbox; patient switch/lock purges context; unknown coverage does not block care |
+| 3 | Observations, CPOE/draft/sign and structured-note/plan contracts, scheduling/ADT/eMAR and sync skeleton | Atomic save/audit/outbox; no partial document/plan updates; versioned bookings/occupancy; explicit signed orders distinct from drafts/actual doses |
+| 4 | Approved order sets/safety/interactions, calculators/repeat policies, eMAR/timers and source assets | Synchronous hard bounds and cross-item safety reviewed; one-click drafts require explicit atomic signing; actual-dose anchors/label checks verified with AI stopped |
+| 5 | Dispensing/execution/recall queues, overnight unit/bed workflow, dispatch/receipt/recollection and retrieval | On-site supply works offline; hub/external pharmacy has separate destination receipts/partial fills; reschedule/late arrival reconciles recall; per-pack fidelity evidence |
+| 6 | Rapid/panel/imaging reports, critical ingestion, compressed attachments, notes/plans and discharge/handoff exchange | Critical review precedes blob download; provenance/corrections/partial files truthful; atomic documentation and signed exports retain actual care, receipt and follow-up distinctions |
+| 7 | Bounded AI and typed modality-review fixtures, returned referral summaries, exception dashboards and de-identified surveillance/quality views | No AI authority escalation; candidate/risk review and audit with deterministic queue floors; returned summary reviewed before local adoption; county isolation/suppression/coverage verified; duplicate/corrected events do not double-count |
+| 8 | Emergency access/audit integrity, encryption, 16 GB performance, UPS/WAL/disk and recovery hardening | Solo-clinician offline grant/expiry/independent review; immutable audit/locked-media restore; 72-hour isolation, 10,000-event sync, model pressure, brownout and FHIR/SMART evidence |
 | 9 | Domain usability and release assessment | Critical defects closed or features withheld; clinical/governance approval gaps recorded |
 | 10 | Installer, runbooks, evidence and demonstration | Another engineer reproduces installation and full offline-to-hub journey |
 
+Before collecting benefit evidence, freeze the [decision/charting benchmark](TESTING.md#outcome-driven-decision-and-charting-benchmarks) comparator, task definitions, quality gates, proposed targets and sample design in week one. Extend weeks 3–4 with synchronous ingredient/class/cross-reactivity allergy checks and late-update concurrency contracts; weeks 5–7 with acuity/operational alert policies, role/solo-shift layouts and optional typed/dictated review fixtures; weeks 8–9 with actual-node ASR serialization and comparative navigation/charting/decision trials. These are sequencing dependencies, not evidence of completed work; re-estimate capacity with the five owners and external reviewers before claiming this scope fits ten weeks.
+
 ## Critical dependencies
 
+- Extend the reference schemas into runtime contracts and complete semantic/signature validation. R3/R5 and external reviewers must approve ICD-10/SNOMED CT/RxNorm/local-formulary/LOINC editions and mappings, real protocol sources and independent expected cases. R1/R2 must demonstrate concurrent four-stage acute care without dropping action-level safety gates; a passing synthetic schema fixture is not clinical acceptance.
 - R3/R4 contract agreement enables R1/R2 integration.
-- Clinical/lab review enables rule-pack activation, independently of AI work.
+- Clinical/lab review enables compatible `rule_pack`/`knowledge_manifest` activation, including required fallback content, independently of AI work.
 - R5 hardware gate enables generative assistance; failure must not block deterministic workflows.
+- Pharmacy/local clinical reviewers approve allergy mappings/alternatives/overrides and workload/readiness thresholds; local users/privacy reviewers approve optional ASR language/device/capture/retention and solo-shift grants. Failure of dictation or any AI benchmark preserves manual typed charting and deterministic care; no faster-care claim follows without passing prespecified quality and end-to-end timing gates.
+- R3/R5 define `model_manifest`, feature/candidate/review contracts and a feasible five-modality demonstration matrix in week one. Separate task/model/data permissions, local/subgroup validation, calibration/bias thresholds and clinician-review approval gate each activation; no new image/predictor is approved by a text-model benchmark. R4 must measure shared node limits and any explicit hub budgets. Re-estimate modality/governance work with all five owners and external reviewers; the ten-week plan is not a promise to clinically activate all five modalities.
 - Partner endpoint and profile agreement enable interoperability claims.
 - Institutional approvals enable patient-data use and clinical deployment.
+- Institutional privacy/security/public-health owners approve role privileges, emergency scope/review, key/audit retention, return-summary sharing and surveillance disclosure policy; no HIPAA certification or statutory notification coverage is implied by the engineering demo.
+- R1–R4 must re-estimate scheduling/ADT/eMAR, CPOE/dispensing, diagnostic attachments and notes/plans against the ten-week plan; external nursing/pharmacy/diagnostic review, partner connectors and offline/fault evidence are release dependencies, not tasks to waive to fit the schedule.
 
-If dependencies slip, reduce pathways/features or deliver a simulation-only release. Do not use contingency as a substitute for clinical approval. Review progress weekly against [testing gates](TESTING.md), not feature counts alone.
+If dependencies slip, reduce activated packs/features or deliver a simulation-only release. Do not use contingency as a substitute for clinical approval. Run [weekly multi-disease offline and handoff drills](TESTING.md#weekly-multi-disease-drills); report unsupported coverage rather than silently narrowing the platform contract.
