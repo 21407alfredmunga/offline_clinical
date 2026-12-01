@@ -1,0 +1,56 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/rag_policy.schema.json",
+  "title": "RAG fairness policy v1",
+  "description": "Manifest-bound requirements for evidence grounding, consistency and transparency. Declaring a policy does not prove runtime enforcement, fairness or clinical validation.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "policy_id", "policy_version", "evidence_grounding", "consistency", "transparency"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "policy_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+    "policy_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
+    "evidence_grounding": {
+      "type": "object", "additionalProperties": false,
+      "required": ["approved_pair_only", "claim_citations_required", "all_hops_supported", "abstain_on_gap_or_conflict", "deterministic_fallback_required"],
+      "properties": {
+        "approved_pair_only": {"const": true},
+        "claim_citations_required": {"const": true},
+        "all_hops_supported": {"const": true},
+        "abstain_on_gap_or_conflict": {"const": true},
+        "deterministic_fallback_required": {"const": true}
+      }
+    },
+    "consistency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["terminology_source", "configuration", "stable_tie_break", "repeat_and_paraphrase_checks_required", "safety_fields_source"],
+      "properties": {
+        "terminology_source": {"const": "paired_manifest"},
+        "configuration": {
+          "type": "object", "additionalProperties": false,
+          "required": ["normalization_version", "ranking_version", "prompt_template_version", "generation_config_version"],
+          "properties": {
+            "normalization_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+            "ranking_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+            "prompt_template_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+            "generation_config_version": {"$ref": "rule_pack.schema.json#/$defs/text"}
+          },
+          "description": "Version identifiers resolve to immutable approved configuration in the release bundle; the runtime logs resolved hashes. Fixture identifiers are deliberately unprovisioned."
+        },
+        "stable_tie_break": {"const": "qualified_source_id_content_id"},
+        "repeat_and_paraphrase_checks_required": {"const": true},
+        "safety_fields_source": {"const": "deterministic_rules"}
+      }
+    },
+    "transparency": {
+      "type": "object", "additionalProperties": false,
+      "required": ["exact_locators_required", "freshness_and_missingness_visible", "confidence_mode", "clinician_review_required", "immutable_audit_required"],
+      "properties": {
+        "exact_locators_required": {"const": true},
+        "freshness_and_missingness_visible": {"const": true},
+        "confidence_mode": {"const": "evidence_status_not_probability"},
+        "clinician_review_required": {"const": true},
+        "immutable_audit_required": {"const": true}
+      }
+    }
+  }
+}

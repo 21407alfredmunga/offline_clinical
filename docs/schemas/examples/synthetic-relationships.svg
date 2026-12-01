@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="150" viewBox="0 0 760 150" role="img" aria-labelledby="title desc">
+  <title id="title">Synthetic retrieval relationships — not for patient care</title>
+  <desc id="desc">Fixture product A links to adjustment review, then to source table C1. These are retrieval links, not treatment instructions.</desc>
+  <rect width="760" height="150" fill="white"/>
+  <g fill="none" stroke="#334155" stroke-width="2">
+    <rect x="20" y="50" width="190" height="50" rx="6"/><rect x="280" y="50" width="200" height="50" rx="6"/><rect x="550" y="50" width="190" height="50" rx="6"/>
+    <path d="M210 75H270l-10-6m10 6-10 6M480 75H540l-10-6m10 6-10 6"/>
+  </g>
+  <g font-family="sans-serif" font-size="16" text-anchor="middle" fill="#0f172a">
+    <text x="380" y="25">SYNTHETIC — NOT FOR PATIENT CARE</text>
+    <text x="115" y="81">Fixture product A</text><text x="380" y="81">Adjustment review</text><text x="645" y="81">Source table C1</text>
+    <text x="380" y="132">Synthetic product → adjustment → table; retrieval only.</text>
+  </g>
+</svg>

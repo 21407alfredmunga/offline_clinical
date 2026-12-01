@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/guideline_index.schema.json",
+  "title": "Off-node multimodal guideline and relationship index v1",
+  "description": "Reference payload for reviewed retrieval evidence, not an executable clinical graph or permission to deploy.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "index_id", "index_version", "artifact_hash", "synthetic", "build", "lookup_limits", "sections", "content_items", "nodes", "edges"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "index_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+    "index_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
+    "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+    "synthetic": {"type": "boolean"},
+    "build": {
+      "type": "object", "additionalProperties": false,
+      "required": ["execution_location", "pipeline_version", "parser_version", "graph_builder_version", "embedding_version", "extraction_review_ref"],
+      "properties": {
+        "execution_location": {"const": "off_node"},
+        "pipeline_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "parser_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "graph_builder_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "embedding_version": {"type": ["string", "null"], "minLength": 1},
+        "extraction_review_ref": {"$ref": "rule_pack.schema.json#/$defs/text"}
+      }
+    },
+    "lookup_limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_hops", "max_nodes", "max_edges", "max_content_items", "max_context_tokens", "max_lookup_ms"],
+      "properties": {
+        "max_hops": {"type": "integer", "minimum": 1, "maximum": 3},
+        "max_nodes": {"type": "integer", "minimum": 1, "maximum": 64},
+        "max_edges": {"type": "integer", "minimum": 1, "maximum": 128},
+        "max_content_items": {"type": "integer", "minimum": 1, "maximum": 8},
+        "max_context_tokens": {"type": "integer", "minimum": 1, "maximum": 4096},
+        "max_lookup_ms": {"type": "integer", "minimum": 1, "maximum": 1000}
+      },
+      "description": "Reference admission ceilings, not measured latency or clinical performance claims; lower deployment limits may apply."
+    },
+    "sections": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["section_id", "source_refs"], "properties": {"section_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "source_refs": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}}}},
+    "content_items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/content"}},
+    "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
+    "edges": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edge"}}
+  },
+  "$defs": {
+    "content": {
+      "type": "object", "additionalProperties": false,
+      "required": ["content_id", "kind", "parent_section_id", "asset_id", "source_refs", "caption", "caption_of"],
+      "properties": {
+        "content_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+        "kind": {"$ref": "platform_contract.schema.json#/$defs/guideline_content_kind"},
+        "parent_section_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+        "asset_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+        "source_refs": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"},
+        "caption": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "caption_of": {"type": ["string", "null"], "minLength": 1},
+        "text": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "table": {"$ref": "#/$defs/table"},
+        "branches": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["branch_id", "condition_text", "target_text"], "properties": {"branch_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "condition_text": {"$ref": "rule_pack.schema.json#/$defs/text"}, "target_text": {"$ref": "rule_pack.schema.json#/$defs/text"}}}}
+      },
+      "allOf": [
+        {"if": {"properties": {"kind": {"const": "table"}}}, "then": {"required": ["table"]}, "else": {"not": {"required": ["table"]}}},
+        {"if": {"properties": {"kind": {"const": "flowchart"}}}, "then": {"required": ["branches"]}, "else": {"not": {"required": ["branches"]}}},
+        {"if": {"properties": {"kind": {"enum": ["passage", "caption"]}}}, "then": {"required": ["text"]}},
+        {"if": {"properties": {"kind": {"const": "caption"}}}, "then": {"properties": {"caption_of": {"type": "string", "minLength": 1}}}, "else": {"properties": {"caption_of": {"type": "null"}}}}
+      ]
+    },
+    "table": {
+      "type": "object", "additionalProperties": false, "required": ["columns", "rows", "units", "footnotes"],
+      "properties": {
+        "columns": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["column_id", "label"], "properties": {"column_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "label": {"$ref": "rule_pack.schema.json#/$defs/text"}}}},
+        "rows": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["row_id", "cells"], "properties": {"row_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "cells": {"type": "object", "minProperties": 1, "additionalProperties": {"$ref": "rule_pack.schema.json#/$defs/text"}}}}},
+        "units": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "footnotes": {"$ref": "rule_pack.schema.json#/$defs/strings"}
+      }
+    },
+    "node": {
+      "type": "object", "additionalProperties": false, "required": ["node_id", "kind", "label", "source_refs", "content_ids"],
+      "properties": {
+        "node_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "kind": {"$ref": "platform_contract.schema.json#/$defs/guideline_node_kind"},
+        "label": {"$ref": "rule_pack.schema.json#/$defs/text"}, "concept": {"$ref": "rule_pack.schema.json#/$defs/concept"},
+        "source_refs": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}, "content_ids": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}
+      }
+    },
+    "edge": {
+      "type": "object", "additionalProperties": false,
+      "required": ["edge_id", "from_node_id", "to_node_id", "relation", "polarity", "applicability", "source_refs", "content_ids"],
+      "properties": {
+        "edge_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "from_node_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "to_node_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+        "relation": {"$ref": "platform_contract.schema.json#/$defs/guideline_relation"}, "polarity": {"enum": ["positive", "negative"]},
+        "applicability": {"$ref": "rule_pack.schema.json#/$defs/text"}, "source_refs": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}, "content_ids": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}
+      },
+      "description": "Directed, cited relationship with preserved qualification; paths never imply uncited transitive clinical conclusions."
+    }
+  }
+}

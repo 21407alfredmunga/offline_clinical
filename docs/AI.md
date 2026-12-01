@@ -29,7 +29,7 @@ Follow the [16 GB node budget](ARCHITECTURE.md#resource-assumptions--not-benchma
 
 ## Five advisory modalities
 
-The canonical `ai_modality` enum is separate from the seven text-assistant intents. All five capabilities are reference scope, disabled for patient use until their exact artifact/task/population passes the approval gates. Models have no clinical database credentials. Authorized application services retain protected candidate outputs in `ai_job`; only a separate clinician-confirmed application transaction may create or amend clinical resources.
+The canonical `ai_modality` enum is separate from the seven text-assistant intents; both come from the [shared vocabulary](CONTRACTS.md#canonical-vocabulary) and their tables below are checked against it. All five capabilities follow **AI Intake / Synthesizer → Clinician Review (Human-in-the-Loop)**: licensed clinicians make final diagnoses and clinical decisions within their credentials. All five capabilities are reference scope, disabled for patient use until their exact artifact/task/population passes the approval gates. Models have no clinical database credentials. Authorized application services retain protected candidate outputs in `ai_job`; only a separate clinician-confirmed application transaction may create or amend clinical resources.
 
 | `ai_modality` | Permitted capability | Required boundary and review |
 | --- | --- | --- |
@@ -57,6 +57,8 @@ Pin ASR model/runtime, vocabulary/preprocessing, language/accent/noise/device sc
 
 ## Model governance and bias controls
 
+Schema v3 exposes `model_manifest_refs: [{id, version, artifact_hash, ai_modality}]` on each `knowledge_manifest`. Empty references disable that manifest's AI capabilities while retaining deterministic rules, exact source lookup and manual charting. A reference validates identity/shape only: the release verifier must resolve and independently approve the model payload, compatibility, runtime and memory limits before admission. Referenced models cannot load in parallel with ASR or other AI workers, even when multiple modalities are approved.
+
 Register a signed, versioned `model_manifest` artifact through `knowledge_manifest` references; it is not a new database table or a replacement for `rule_pack`. Record intended task/domain/population/tier and exclusions, model/runtime/preprocessing/feature/calibration hashes, training-data provenance and permissions, approved source/feature explanations, missingness/quality rules, validation evidence, resource limits, clinical/privacy approvers and expiry/revocation/rollback policy. Pack approval does not approve a model, and model approval does not enlarge clinical pack coverage. No automatic retraining, online learning or self-activation is permitted.
 
 - Validate locally with independent clinical labels and patient-, facility- and time-separated training/tuning/evaluation data. Use temporal/external validation and prospective shadow evaluation appropriate to the intended task before clinical activation; assess the clinician-plus-model workflow, not just standalone accuracy.
@@ -69,7 +71,7 @@ These are project approval requirements, not a claim of regulatory clearance. WH
 
 ## Retrieval
 
-Use GraphRAG (graph-based retrieval-augmented generation) to retrieve related concepts and supporting passages from approved `rule_pack`/`knowledge_manifest` bundles. The knowledge graph supports evidence retrieval; LangGraph orchestrates the workflow. Neither graph relationships nor generated summaries authorize a clinical action.
+Use GraphRAG (graph-based retrieval-augmented generation) to retrieve related concepts and supporting passages from approved `rule_pack`/`knowledge_manifest` bundles. The knowledge graph supports evidence retrieval; LangGraph orchestrates the workflow. Neither graph relationships nor generated summaries authorize a clinical action. GraphRAG's reference indexing pipeline extracts entities/relationships and prepares retrieval artifacts; RAG-Anything describes multimodal content and cross-modal relationships. We adopt these patterns with clinical review and an off-node build boundary; no framework runtime, automated extraction or medical effectiveness is validated here. [GraphRAG indexing](https://microsoft.github.io/graphrag/index/overview/), [RAG-Anything paper](https://arxiv.org/abs/2510.12323), [official implementation](https://github.com/HKUDS/RAG-Anything).
 
 - Ingest only approved documents using the [clinical-content process](CLINICAL_CONTENT.md); pin the active artifact pair and filter by `(clinical_domain, presentation_code, facility_tier)`, population, jurisdiction and effective/approval status before graph traversal or ranking.
 - Build the knowledge graph during pack creation; preserve versioned terminology and exact guideline version, page/section and effective date for every concept, relationship and passage. Traverse only approved in-scope dependencies; never expand into an unapproved disease pack.
@@ -79,6 +81,64 @@ Use GraphRAG (graph-based retrieval-augmented generation) to retrieve related co
 - Use the prescribed query instruction and consistent pooling/normalization. A model revision requires reindexing.
 - A 10,000 × 1,024 float32 matrix occupies about 39 MiB before metadata; benchmark exact search before adding a vector database.
 - Keep exact protocol-card, red-flag and source-asset lookup independent of models, graph/vector availability and similarity scores. Bundle indexes and assets for offline use; no remote fetch may be required to render a fallback.
+
+### GraphRAG and RAG-Anything pack build
+
+Heavy PDF/document parsing, OCR, visual captioning, table/diagram extraction, document embedding and graph construction run **off-node at pack-build/ingestion time**. Any parser or vision-language model is a pinned build dependency with reviewed permissions; it is not a resident bedside service. RAG-Anything is an indexing pattern here, not permission to copy its concurrent/model/cloud defaults onto the clinic. Only approved guideline material enters this pipeline; patient notes, reports and images stay out of the distributed guideline index.
+
+The pipeline preserves parent guideline sections and exact source edition/effective date/page/section, then creates linked prose, tables/dosing charts, captions, flowcharts and diagrams. Retain row/column IDs, headers, units, footnotes, warnings and branch conditions plus original hashed visual assets. Generated captions and extracted relationships are review candidates until R5 and clinical/pharmacy/lab reviewers verify them against source material. Compile eligible dependency sources into the pack's scoped index; source approval, scope and cross-domain precedence must hold for every included relationship.
+
+Clinical graph nodes represent findings, red flags, conditions/syndromes, medications/classes, contraindications, adjustments, labs, referral criteria and source evidence. Directed edges retain relation, polarity, applicability and supporting content/citations. `protocol_search` and `explain_evidence` can follow reviewed multi-hop paths—for example a fixture product → adjustment → cited table—while showing each supporting edge. A path does not establish an uncited transitive, causal or therapeutic conclusion. Opposing, missing, out-of-scope or expired support causes abstention/fallback; shared codes or captions never justify silently merging packs.
+
+Ship compact read-only graph/section/content records, lexical/vector artifacts and originals as one verified manifest bundle. At the node, apply scope/validity filters before **and at every hop**, use visited sets and enforced hop/node/edge/content/time caps, and record the path plus exact table cell/flowchart branch locators in the evidence envelope. Schema ceilings are three hops, 64 nodes, 128 edges, eight content items and 4,096 total context tokens; deployment may lower them after benchmarking. The fixture's 250 ms lookup budget is a proposed admission limit, not measured performance. A cutoff is incomplete retrieval, not proof no evidence exists; stop generation and retain immediate deterministic lookup.
+
+MedGemma remains text-only. It receives verified text/relationship evidence with locators within the same context budget; the UI renders original tables/visuals alongside explanations. Dosing cells remain deterministic structured displays and redirects, never a license to generate a dose. No raw-image guideline query, bedside caption model, graph rebuild or heavy vision-language residency is required. The [index contract](CONTRACTS.md#multimodal-guideline-index-and-evidence-paths) and synthetic fixtures demonstrate links, not an executed RAG-Anything deployment.
+
+## RAG fairness pillars
+
+The local retrieval + MedGemma pipeline must satisfy **evidence grounding, consistency and transparency** together. These are release requirements, not evidence that retrieval eliminates bias. Each `knowledge_manifest` embeds a versioned `rag_policy` covered by its artifact hash; the policy applies to every authorized role, shift and supported condition. It adds no assistant intent, AI modality or clinical authority. [Policy contract](CONTRACTS.md#rag-fairness-policy-and-response-provenance).
+
+| Pillar | Required behavior |
+| --- | --- |
+| Evidence grounding | Condition clinical explanations strictly on the active approved `rule_pack`/`knowledge_manifest` evidence and authorized patient facts. Verify every clinical claim, every graph hop and the whole relationship against passages, table cells or flowchart branches. Missing, conflicting, expired or out-of-scope evidence, incomplete traversal and model abstention trigger immediate deterministic fallback. A model's prior knowledge cannot fill evidence gaps |
+| Consistency | Pin terminology, source editions, normalization, ranking/tie-break policy, prompt and generation configuration. Equivalent clinical facts and authorized evidence must preserve protocol scope, safety fields, warnings and abstention across paraphrases, repeated runs and shift/role changes. Clinically relevant differences such as age, pregnancy or renal function must retain their approved distinctions; role permissions still restrict disclosure. Wording may vary; deterministic safety decisions may not |
+| Transparency | Show verifiable guideline/version/effective-date/section and passage/table/graph/branch locators, original assets, patient-data age/missingness, last hub sync and artifact/retrieval versions. Display evidence status and limitations as the confidence indicator, never an LLM self-rating or retrieval score presented as a clinical probability. Clinicians verify sources before adopting drafts; output, fallback and accept/amend/reject/override remain traceable in immutable `audit_event` |
+
+Use the same scoped source and terminology policy across shifts; cache keys include artifact/configuration hashes and authorization/context versions. A version change invalidates reuse rather than silently changing historical explanations. Semantic consistency is evaluated, not guaranteed by a fixed seed. Clinical content review must also examine omissions and population relevance in the approved evidence itself.
+
+Evaluate all three pillars across domains, ages/pediatrics, sex, pregnancy, comorbidities, facility tiers, supported languages and locally relevant populations with lawful subgroup data. Include sparse records, atypical/undifferentiated presentations, conflicting guidance, stale sync, multimorbidity and unsupported groups. Report evidence coverage, unsupported claims, abstention, clinically material disagreement, verification time and subgroup uncertainty; differences need clinical adjudication, not a presumption that equal outputs are fair. [Fairness acceptance gates](TESTING.md#rag-fairness-pillar-gates) block unsafe or inadequately validated scope and feed ongoing drift/feedback review.
+
+## Bounded component coordination and clinical authority
+
+“Multi-agent” means specialized, bounded components under application-controlled orchestration. It introduces neither autonomous clinicians nor extra assistant routes/modalities. Share versioned structured state through `ai_job` and existing resource/`Task` references; there is no separate agent-owned chart or shared cross-patient conversation.
+
+| Capability | Inputs and permitted output | Authority |
+| --- | --- | --- |
+| Intake/structuring | Typed/dictated source spans → editable `nlp_structuring` fields | Clinician verifies facts/codes; ASR unloads before NLP |
+| Image/report review | Verified `DiagnosticReport` attachment → `image_recognition` advisory flag | Clinician interprets; no autonomous diagnosis, triage or report release |
+| Evidence assistance | Scoped approved graph/table/passage evidence → `assisted_cdss` explanation/draft | Deterministic rules own allergy, dosing and red-flag decisions |
+| Scheduling/follow-up | Committed `CarePlan`/`Appointment`/care-gap evidence → deterministic role-routed `Task` projections | Application policy maintains derived queues; staff authorize bookings, messages and clinical completion; no scheduling AI modality |
+| Risk/progress monitoring | Versioned longitudinal features → `predictive_analytics`/`risk_stratification` candidates | Clinician reviews adoption; deterministic priorities retain urgent safety floors |
+
+Use an explicit finite step plan with source versions, purpose, context, deadline and per-step input/output hashes. One node-wide AI lease permits one active AI job/resident model across all components, including speech; at most three AI jobs wait. Limit a plan to eight declared steps and one schema repair; prohibit recursive delegation, self-created tools and open-ended agent discussion. Independent clinical APIs, safety checks, timers and deterministic task evaluation continue while models are queued/unloaded. A crashed/expired lease requires worker termination and verified reclamation before admission; stale attempts cannot publish into a newer context. See [coordination contract](CONTRACTS.md#bounded-component-coordination).
+
+AI outputs remain drafts or risk signals. Licensed clinicians confirm diagnoses, approve treatment plans and resolve complex/contradictory cases within their credentials. Review revalidates current facts, artifact versions and output hashes; dedicated clinical transactions retain signing and safety gates. Models cannot mutate records, place/sign orders, administer drugs, book visits, send recalls or mark care complete, including through another component. Resource/deadline/quality failure exposes deterministic protocols or typed entry immediately.
+
+## Data quality and ongoing monitoring
+
+Stewardship covers clinical inputs, guideline extraction, datasets and models with immutable versions, permitted purpose/retention, accountable owners and review lineage. Each enabled task needs a signed/versioned monitoring policy: metrics, denominators, supported subgroups, baseline, minimum evidence, review cadence, stop thresholds, reviewer and revalidation criteria. This supplements HIPAA-aligned/Kenya safeguards; it does not establish regulatory compliance.
+
+| Quality dimension | Required evidence and failure behavior |
+| --- | --- |
+| Completeness | Required facts, source coverage and missingness masks; missing/unassessed is distinct from negative; withhold unsupported calculations/predictions |
+| Accuracy | Independently adjudicated labels, numeric/unit fidelity, exact table/branch/edge support; reject incorrect or ungrounded output |
+| Consistency | Identity, coding/units, chronology, contradictory sources and cross-resource checks; preserve conflicts and request reconciliation |
+| Timeliness | Measurement/source cutoff, commit/sync age, artifact expiry and clock uncertainty; stale inputs do not become current through retrieval |
+| Representativeness | Domain/population/facility/device/language subgroup counts, uncertainty and validation coverage; unsupported or underrepresented groups remain explicitly unvalidated |
+
+Collect bounded local operational/quality counters and clinician accept/amend/reject/override feedback without blocking bedside care. Preserve model/pack/index/dataset versions and distinguish input drift from **clinical drift** in outcomes, practice or guideline applicability. Monitor latency/timeouts, retrieval/path/cell fidelity, missingness, calibration and outcome-linked error rates when labels mature, subgroup disparities and workload/benefit regressions. Missing follow-up labels and disconnected-facility coverage are unknown, never successful outcomes. Feedback is a review signal; it is not automatically a training label or proof the clinician/model was correct.
+
+Proposed oversight cadence: daily local health/quality checks, weekly steward review of feedback/incidents, monthly clinical/fairness/drift review, and renewed audits on every material model/dataset/pack change. The institution must approve task-specific intervals and thresholds before activation. Local stop rules work offline; overdue required reviews expire the affected advisory permission without extending approval. Audit breaches, reviewers' findings and actions; suspend the affected capability, retain deterministic care and prior evidence, and require independent adjudication/revalidation before reactivation. No automatic retraining, threshold tuning or clinical rule change follows monitoring. Patient-level evidence remains restricted; only disclosure-approved aggregates leave that boundary. [Monitoring contract](CONTRACTS.md#quality-and-monitoring-evidence).
 
 ## Restricted graph
 

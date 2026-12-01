@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://offline-clinical.invalid/schemas/knowledge_manifest.schema.json",
-  "title": "Offline Clinical reference knowledge_manifest v1",
+  "title": "Offline Clinical reference knowledge_manifest v3",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "knowledge_manifest_id", "knowledge_manifest_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "synthetic", "deployment_enabled", "approval_status", "rule_pack_ref", "terminology_bindings", "sources", "indexed_assets", "retrieval", "approvals", "signature", "effective_date", "expires_at"],
+  "required": ["schema_version", "knowledge_manifest_id", "knowledge_manifest_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "synthetic", "deployment_enabled", "approval_status", "rule_pack_ref", "terminology_bindings", "sources", "indexed_assets", "retrieval", "approvals", "signature", "effective_date", "expires_at", "model_manifest_refs", "guideline_index", "rag_policy"],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
+    "schema_version": {"const": "3.0.0"},
     "knowledge_manifest_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
     "knowledge_manifest_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
     "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
@@ -22,6 +22,9 @@
     "terminology_bindings": {"$ref": "rule_pack.schema.json#/$defs/bindings"},
     "sources": {"type": "array", "minItems": 1, "items": {"$ref": "rule_pack.schema.json#/$defs/source"}},
     "indexed_assets": {"$ref": "rule_pack.schema.json#/properties/source_assets"},
+    "guideline_index": {"$ref": "guideline_index.schema.json"},
+    "rag_policy": {"$ref": "rag_policy.schema.json"},
+    "model_manifest_refs": {"type": "array", "uniqueItems": true, "items": {"type": "object", "additionalProperties": false, "required": ["id", "version", "artifact_hash", "ai_modality"], "properties": {"id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "version": {"$ref": "rule_pack.schema.json#/$defs/version"}, "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"}, "ai_modality": {"$ref": "platform_contract.schema.json#/$defs/ai_modality"}}}, "description": "Optional AI artifact references, never model approval or executable authority. Empty disables AI for this manifest; deterministic content remains usable."},
     "retrieval": {"type": "object", "additionalProperties": false, "required": ["exact_asset_lookup", "lexical_index_version", "vector_index_version", "graph_version"], "properties": {"exact_asset_lookup": {"const": true}, "lexical_index_version": {"type": ["string", "null"]}, "vector_index_version": {"type": ["string", "null"]}, "graph_version": {"type": ["string", "null"]}}},
     "approvals": {"$ref": "rule_pack.schema.json#/properties/approvals"},
     "signature": {"$ref": "rule_pack.schema.json#/properties/signature"}

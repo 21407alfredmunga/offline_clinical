@@ -1,12 +1,12 @@
 {
-  "schema_version": "1.0.0",
-  "description": "Two NON-DEPLOYABLE synthetic scenario packs with matching manifests. No real dosing, cross-reactivity, clinical approvals or retrieval indexes are supplied.",
+  "schema_version": "3.0.0",
+  "description": "Two NON-DEPLOYABLE synthetic maternity/emergency and chronic NCD packs with matching manifests and off-node multimodal/graph reference indexes. No real dosing, cross-reactivity, clinical approvals, model runs or compiled search indexes are supplied.",
   "rule_packs": [
     {
-      "schema_version": "1.0.0",
+      "schema_version": "3.0.0",
       "rule_pack_id": "fixture.mat",
-      "rule_pack_version": "1.0.0",
-      "artifact_hash": "5a61e1945322d0ee8918d98e40b85b5612a53002ee289b38ccec6d7ed37f64be",
+      "rule_pack_version": "3.0.0",
+      "artifact_hash": "aba4d100c20be246879da5b8f6770711ff43e5365ef410ed29283f4fd580572d",
       "clinical_domain": "maternity",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -37,11 +37,11 @@
       "approval_status": "draft",
       "approvals": [],
       "signature": null,
-      "effective_date": "2026-11-30",
+      "effective_date": "2026-12-01",
       "expires_at": "2026-12-31T23:59:59Z",
       "knowledge_manifest_ref": {
         "id": "fixture.mat.knowledge",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "applicability": {
         "population": "Synthetic records only; no patient-care eligibility",
@@ -91,11 +91,11 @@
           "source_id": "scenario",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "M1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -103,11 +103,11 @@
           "source_id": "calculator",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "C1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -115,11 +115,11 @@
           "source_id": "allergy",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "A1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -127,11 +127,11 @@
           "source_id": "reference",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "R1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -139,11 +139,23 @@
           "source_id": "fallback",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "F1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "graph",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
+          "section": "G1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         }
@@ -886,7 +898,7 @@
           "kind": "protocol_card",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "M1",
           "source_refs": [
             "scenario"
@@ -897,7 +909,7 @@
           "kind": "red_flag_checklist",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "F1",
           "source_refs": [
             "fallback"
@@ -919,7 +931,7 @@
           "kind": "dosing_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "C1",
           "source_refs": [
             "calculator"
@@ -930,10 +942,32 @@
           "kind": "reference_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "R1",
           "source_refs": [
             "reference"
+          ]
+        },
+        {
+          "asset_id": "graph-text",
+          "kind": "text_excerpt",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "section": "G1",
+          "source_refs": [
+            "graph"
+          ]
+        },
+        {
+          "asset_id": "relationships",
+          "kind": "diagram",
+          "local_path": "synthetic-relationships.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "0d249fd2630972129a2d689ef4dd05a85b5edf99749795e4ed21ab5fe2cf0ea2",
+          "section": "G1",
+          "source_refs": [
+            "graph"
           ]
         }
       ],
@@ -980,13 +1014,74 @@
           "flow",
           "dose-table"
         ]
-      }
+      },
+      "dependencies": [],
+      "guideline_index_ref": {
+        "id": "fixture.mat.index",
+        "version": "1.0.0"
+      },
+      "guideline_links": [
+        {
+          "rule_id": "mat.flag",
+          "content_ids": [
+            "relations",
+            "flowchart"
+          ],
+          "graph_node_ids": [
+            "finding",
+            "flag",
+            "referral"
+          ],
+          "graph_edge_ids": [
+            "finding-flag",
+            "flag-referral"
+          ]
+        },
+        {
+          "rule_id": "mat.dose",
+          "content_ids": [
+            "bounds",
+            "relations",
+            "diagram"
+          ],
+          "graph_node_ids": [
+            "condition",
+            "product",
+            "adjust",
+            "table-source"
+          ],
+          "graph_edge_ids": [
+            "condition-product",
+            "product-adjust",
+            "adjust-table"
+          ]
+        },
+        {
+          "rule_id": "mat.fluid",
+          "content_ids": [
+            "bounds",
+            "relations",
+            "diagram"
+          ],
+          "graph_node_ids": [
+            "condition",
+            "product",
+            "adjust",
+            "table-source"
+          ],
+          "graph_edge_ids": [
+            "condition-product",
+            "product-adjust",
+            "adjust-table"
+          ]
+        }
+      ]
     },
     {
-      "schema_version": "1.0.0",
+      "schema_version": "3.0.0",
       "rule_pack_id": "fixture.ncd",
-      "rule_pack_version": "1.0.0",
-      "artifact_hash": "da01f7cf4877f157d6a8c3743554809d2b24a538f450c12d0d12027e53d6c453",
+      "rule_pack_version": "3.0.0",
+      "artifact_hash": "f5e7445c0aaf6ea3b50b461e8faac16a91e333cbd03bf08912c211e6b11c56a5",
       "clinical_domain": "ncd",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -1017,11 +1112,11 @@
       "approval_status": "draft",
       "approvals": [],
       "signature": null,
-      "effective_date": "2026-11-30",
+      "effective_date": "2026-12-01",
       "expires_at": "2026-12-31T23:59:59Z",
       "knowledge_manifest_ref": {
         "id": "fixture.ncd.knowledge",
-        "version": "1.0.0"
+        "version": "3.0.0"
       },
       "applicability": {
         "population": "Synthetic records only; no patient-care eligibility",
@@ -1071,11 +1166,11 @@
           "source_id": "scenario",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "N1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -1083,11 +1178,11 @@
           "source_id": "calculator",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "C1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -1095,11 +1190,11 @@
           "source_id": "allergy",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "A1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -1107,11 +1202,11 @@
           "source_id": "reference",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "R1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -1119,11 +1214,23 @@
           "source_id": "fallback",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "F1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "graph",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
+          "section": "G1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         }
@@ -1866,7 +1973,7 @@
           "kind": "protocol_card",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "N1",
           "source_refs": [
             "scenario"
@@ -1877,7 +1984,7 @@
           "kind": "red_flag_checklist",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "F1",
           "source_refs": [
             "fallback"
@@ -1899,7 +2006,7 @@
           "kind": "dosing_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "C1",
           "source_refs": [
             "calculator"
@@ -1910,10 +2017,32 @@
           "kind": "reference_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "R1",
           "source_refs": [
             "reference"
+          ]
+        },
+        {
+          "asset_id": "graph-text",
+          "kind": "text_excerpt",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "section": "G1",
+          "source_refs": [
+            "graph"
+          ]
+        },
+        {
+          "asset_id": "relationships",
+          "kind": "diagram",
+          "local_path": "synthetic-relationships.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "0d249fd2630972129a2d689ef4dd05a85b5edf99749795e4ed21ab5fe2cf0ea2",
+          "section": "G1",
+          "source_refs": [
+            "graph"
           ]
         }
       ],
@@ -1960,15 +2089,76 @@
           "flow",
           "dose-table"
         ]
-      }
+      },
+      "dependencies": [],
+      "guideline_index_ref": {
+        "id": "fixture.ncd.index",
+        "version": "1.0.0"
+      },
+      "guideline_links": [
+        {
+          "rule_id": "ncd.flag",
+          "content_ids": [
+            "relations",
+            "flowchart"
+          ],
+          "graph_node_ids": [
+            "finding",
+            "flag",
+            "referral"
+          ],
+          "graph_edge_ids": [
+            "finding-flag",
+            "flag-referral"
+          ]
+        },
+        {
+          "rule_id": "ncd.dose",
+          "content_ids": [
+            "bounds",
+            "relations",
+            "diagram"
+          ],
+          "graph_node_ids": [
+            "condition",
+            "product",
+            "adjust",
+            "table-source"
+          ],
+          "graph_edge_ids": [
+            "condition-product",
+            "product-adjust",
+            "adjust-table"
+          ]
+        },
+        {
+          "rule_id": "ncd.fluid",
+          "content_ids": [
+            "bounds",
+            "relations",
+            "diagram"
+          ],
+          "graph_node_ids": [
+            "condition",
+            "product",
+            "adjust",
+            "table-source"
+          ],
+          "graph_edge_ids": [
+            "condition-product",
+            "product-adjust",
+            "adjust-table"
+          ]
+        }
+      ]
     }
   ],
   "knowledge_manifests": [
     {
-      "schema_version": "1.0.0",
+      "schema_version": "3.0.0",
       "knowledge_manifest_id": "fixture.mat.knowledge",
-      "knowledge_manifest_version": "1.0.0",
-      "artifact_hash": "db5925b037aa94a2d05f32af0303a1955d633d3335ff437da5a72d4ca3af106c",
+      "knowledge_manifest_version": "3.0.0",
+      "artifact_hash": "febc753a52ef851b07f7435fdef06560b8d482d8c0c51e666569751e7e2d1aed",
       "clinical_domain": "maternity",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -1998,8 +2188,8 @@
       "approval_status": "draft",
       "rule_pack_ref": {
         "id": "fixture.mat",
-        "version": "1.0.0",
-        "artifact_hash": "5a61e1945322d0ee8918d98e40b85b5612a53002ee289b38ccec6d7ed37f64be"
+        "version": "3.0.0",
+        "artifact_hash": "aba4d100c20be246879da5b8f6770711ff43e5365ef410ed29283f4fd580572d"
       },
       "terminology_bindings": {
         "icd-10": {
@@ -2038,11 +2228,11 @@
           "source_id": "scenario",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "M1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2050,11 +2240,11 @@
           "source_id": "calculator",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "C1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2062,11 +2252,11 @@
           "source_id": "allergy",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "A1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2074,11 +2264,11 @@
           "source_id": "reference",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "R1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2086,11 +2276,23 @@
           "source_id": "fallback",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "F1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "graph",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
+          "section": "G1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         }
@@ -2101,7 +2303,7 @@
           "kind": "protocol_card",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "M1",
           "source_refs": [
             "scenario"
@@ -2112,7 +2314,7 @@
           "kind": "red_flag_checklist",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "F1",
           "source_refs": [
             "fallback"
@@ -2134,7 +2336,7 @@
           "kind": "dosing_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "C1",
           "source_refs": [
             "calculator"
@@ -2145,10 +2347,32 @@
           "kind": "reference_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "R1",
           "source_refs": [
             "reference"
+          ]
+        },
+        {
+          "asset_id": "graph-text",
+          "kind": "text_excerpt",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "section": "G1",
+          "source_refs": [
+            "graph"
+          ]
+        },
+        {
+          "asset_id": "relationships",
+          "kind": "diagram",
+          "local_path": "synthetic-relationships.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "0d249fd2630972129a2d689ef4dd05a85b5edf99749795e4ed21ab5fe2cf0ea2",
+          "section": "G1",
+          "source_refs": [
+            "graph"
           ]
         }
       ],
@@ -2156,18 +2380,516 @@
         "exact_asset_lookup": true,
         "lexical_index_version": null,
         "vector_index_version": null,
-        "graph_version": null
+        "graph_version": "1.0.0"
       },
       "approvals": [],
       "signature": null,
-      "effective_date": "2026-11-30",
-      "expires_at": "2026-12-31T23:59:59Z"
+      "effective_date": "2026-12-01",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "model_manifest_refs": [],
+      "guideline_index": {
+        "schema_version": "1.0.0",
+        "index_id": "fixture.mat.index",
+        "index_version": "1.0.0",
+        "artifact_hash": "9f6f58d55e510f486c055f9168ee0704d20ce25b150c64712f83b1b77d596ac7",
+        "synthetic": true,
+        "build": {
+          "execution_location": "off_node",
+          "pipeline_version": "manual-fixture-1.0.0",
+          "parser_version": "manual-transcription-1.0.0",
+          "graph_builder_version": "manual-fixture-1.0.0",
+          "embedding_version": null,
+          "extraction_review_ref": "synthetic-guideline.md#G1"
+        },
+        "lookup_limits": {
+          "max_hops": 3,
+          "max_nodes": 64,
+          "max_edges": 128,
+          "max_content_items": 8,
+          "max_context_tokens": 4096,
+          "max_lookup_ms": 250
+        },
+        "sections": [
+          {
+            "section_id": "scenario",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "section_id": "calculator",
+            "source_refs": [
+              "calculator"
+            ]
+          },
+          {
+            "section_id": "allergy",
+            "source_refs": [
+              "allergy"
+            ]
+          },
+          {
+            "section_id": "reference",
+            "source_refs": [
+              "reference"
+            ]
+          },
+          {
+            "section_id": "fallback",
+            "source_refs": [
+              "fallback"
+            ]
+          },
+          {
+            "section_id": "graph",
+            "source_refs": [
+              "graph"
+            ]
+          }
+        ],
+        "content_items": [
+          {
+            "content_id": "scenario-text",
+            "kind": "passage",
+            "parent_section_id": "scenario",
+            "asset_id": "card",
+            "source_refs": [
+              "scenario"
+            ],
+            "caption": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+            "caption_of": null,
+            "text": "Synthetic scenario only; actual patient care is excluded."
+          },
+          {
+            "content_id": "bounds",
+            "kind": "table",
+            "parent_section_id": "calculator",
+            "asset_id": "dose-table",
+            "source_refs": [
+              "calculator"
+            ],
+            "caption": "Synthetic bounds in C1",
+            "caption_of": null,
+            "table": {
+              "columns": [
+                {
+                  "column_id": "calculator",
+                  "label": "Calculator"
+                },
+                {
+                  "column_id": "minimum",
+                  "label": "Minimum"
+                },
+                {
+                  "column_id": "maximum",
+                  "label": "Maximum"
+                },
+                {
+                  "column_id": "unit",
+                  "label": "Unit"
+                }
+              ],
+              "rows": [
+                {
+                  "row_id": "dose",
+                  "cells": {
+                    "calculator": "Synthetic dose",
+                    "minimum": "1",
+                    "maximum": "10",
+                    "unit": "{fixture_unit}"
+                  }
+                },
+                {
+                  "row_id": "fluid",
+                  "cells": {
+                    "calculator": "Synthetic fluid",
+                    "minimum": "1",
+                    "maximum": "20",
+                    "unit": "{fixture_unit}"
+                  }
+                }
+              ],
+              "units": "{fixture_unit}",
+              "footnotes": [
+                "Check unrounded and rounded values against hard bounds.",
+                "Withhold outside bounds; never clamp a result silently."
+              ]
+            }
+          },
+          {
+            "content_id": "flowchart",
+            "kind": "flowchart",
+            "parent_section_id": "fallback",
+            "asset_id": "flow",
+            "source_refs": [
+              "fallback"
+            ],
+            "caption": "Synthetic read-only fallback flowchart",
+            "caption_of": null,
+            "branches": [
+              {
+                "branch_id": "flag-true",
+                "condition_text": "Flag true",
+                "target_text": "Urgent test-card review"
+              },
+              {
+                "branch_id": "missing-invalid",
+                "condition_text": "Missing / invalid",
+                "target_text": "Withhold and review"
+              }
+            ]
+          },
+          {
+            "content_id": "relations",
+            "kind": "passage",
+            "parent_section_id": "graph",
+            "asset_id": "graph-text",
+            "source_refs": [
+              "graph"
+            ],
+            "caption": "Synthetic retrieval relationships in G1",
+            "caption_of": null,
+            "text": "Directed fixture relationships only; no clinical causality or authority to act."
+          },
+          {
+            "content_id": "diagram",
+            "kind": "diagram",
+            "parent_section_id": "graph",
+            "asset_id": "relationships",
+            "source_refs": [
+              "graph"
+            ],
+            "caption": "Synthetic product → adjustment → table; retrieval only.",
+            "caption_of": null
+          },
+          {
+            "content_id": "diagram-caption",
+            "kind": "caption",
+            "parent_section_id": "graph",
+            "asset_id": "relationships",
+            "source_refs": [
+              "graph"
+            ],
+            "caption": "Caption for the relationship diagram",
+            "caption_of": "diagram",
+            "text": "Synthetic product → adjustment → table; retrieval only."
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "finding",
+            "kind": "finding",
+            "label": "Fixture finding",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "flag",
+            "kind": "red_flag",
+            "label": "Fixture red flag",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "condition",
+            "kind": "condition",
+            "label": "Fixture condition",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ],
+            "concept": {
+              "primary_system": "http://hl7.org/fhir/sid/icd-10",
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10",
+                  "code": "O72",
+                  "display": "Postpartum haemorrhage",
+                  "version": "2019"
+                },
+                {
+                  "system": "https://offline-clinical.example/CodeSystem/fixture",
+                  "code": "mat-presentation",
+                  "display": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+                  "version": "fixture-1.0.0"
+                }
+              ],
+              "mapping_status": "synthetic",
+              "unmapped_systems": [
+                "http://snomed.info/sct"
+              ],
+              "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+            }
+          },
+          {
+            "node_id": "product",
+            "kind": "medication",
+            "label": "Fixture product A",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "class",
+            "kind": "drug_class",
+            "label": "Fixture class A",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "contra",
+            "kind": "contraindication",
+            "label": "Fixture contraindication review",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "adjust",
+            "kind": "adjustment",
+            "label": "Fixture adjustment review",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "lab",
+            "kind": "lab",
+            "label": "Fixture lab concept",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "referral",
+            "kind": "referral_criterion",
+            "label": "Fixture referral review",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "table-source",
+            "kind": "source",
+            "label": "C1 source table",
+            "source_refs": [
+              "calculator"
+            ],
+            "content_ids": [
+              "bounds"
+            ]
+          },
+          {
+            "node_id": "flow-source",
+            "kind": "source",
+            "label": "F1 source flowchart",
+            "source_refs": [
+              "fallback"
+            ],
+            "content_ids": [
+              "flowchart"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "finding-flag",
+            "from_node_id": "finding",
+            "to_node_id": "flag",
+            "relation": "raises_red_flag",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "flag-referral",
+            "from_node_id": "flag",
+            "to_node_id": "referral",
+            "relation": "meets_referral_criterion",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "condition-product",
+            "from_node_id": "condition",
+            "to_node_id": "product",
+            "relation": "associated_with",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "product-class",
+            "from_node_id": "product",
+            "to_node_id": "class",
+            "relation": "member_of_class",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "product-adjust",
+            "from_node_id": "product",
+            "to_node_id": "adjust",
+            "relation": "requires_adjustment",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "product-contra",
+            "from_node_id": "product",
+            "to_node_id": "contra",
+            "relation": "has_contraindication",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "condition-lab",
+            "from_node_id": "condition",
+            "to_node_id": "lab",
+            "relation": "investigated_by",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "adjust-table",
+            "from_node_id": "adjust",
+            "to_node_id": "table-source",
+            "relation": "supported_by",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph",
+              "calculator"
+            ],
+            "content_ids": [
+              "relations",
+              "bounds"
+            ]
+          },
+          {
+            "edge_id": "referral-flow",
+            "from_node_id": "referral",
+            "to_node_id": "flow-source",
+            "relation": "supported_by",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph",
+              "fallback"
+            ],
+            "content_ids": [
+              "relations",
+              "flowchart"
+            ]
+          }
+        ]
+      },
+      "rag_policy": {
+        "schema_version": "1.0.0",
+        "policy_id": "fixture.rag-fairness",
+        "policy_version": "1.0.0",
+        "evidence_grounding": {
+          "approved_pair_only": true,
+          "claim_citations_required": true,
+          "all_hops_supported": true,
+          "abstain_on_gap_or_conflict": true,
+          "deterministic_fallback_required": true
+        },
+        "consistency": {
+          "terminology_source": "paired_manifest",
+          "configuration": {
+            "normalization_version": "unprovisioned-fixture-1.0.0",
+            "ranking_version": "unprovisioned-fixture-1.0.0",
+            "prompt_template_version": "unprovisioned-fixture-1.0.0",
+            "generation_config_version": "unprovisioned-fixture-1.0.0"
+          },
+          "stable_tie_break": "qualified_source_id_content_id",
+          "repeat_and_paraphrase_checks_required": true,
+          "safety_fields_source": "deterministic_rules"
+        },
+        "transparency": {
+          "exact_locators_required": true,
+          "freshness_and_missingness_visible": true,
+          "confidence_mode": "evidence_status_not_probability",
+          "clinician_review_required": true,
+          "immutable_audit_required": true
+        }
+      }
     },
     {
-      "schema_version": "1.0.0",
+      "schema_version": "3.0.0",
       "knowledge_manifest_id": "fixture.ncd.knowledge",
-      "knowledge_manifest_version": "1.0.0",
-      "artifact_hash": "9b9a94ca9803c29bb488e38f18c1ec8c7f8bf9711b6a9547eb3281f66917b20d",
+      "knowledge_manifest_version": "3.0.0",
+      "artifact_hash": "60fc9eac439096206ea436608d0ad26dccc96897419c198dcd792037d6868532",
       "clinical_domain": "ncd",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -2197,8 +2919,8 @@
       "approval_status": "draft",
       "rule_pack_ref": {
         "id": "fixture.ncd",
-        "version": "1.0.0",
-        "artifact_hash": "da01f7cf4877f157d6a8c3743554809d2b24a538f450c12d0d12027e53d6c453"
+        "version": "3.0.0",
+        "artifact_hash": "f5e7445c0aaf6ea3b50b461e8faac16a91e333cbd03bf08912c211e6b11c56a5"
       },
       "terminology_bindings": {
         "icd-10": {
@@ -2237,11 +2959,11 @@
           "source_id": "scenario",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "N1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2249,11 +2971,11 @@
           "source_id": "calculator",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "C1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2261,11 +2983,11 @@
           "source_id": "allergy",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "A1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2273,11 +2995,11 @@
           "source_id": "reference",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "R1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         },
@@ -2285,11 +3007,23 @@
           "source_id": "fallback",
           "authority": "Repository fixture authors; not a clinical authority",
           "title": "Synthetic fixture source — not a clinical guideline",
-          "guideline_version": "fixture-1.0.0",
-          "effective_date": "2026-11-30",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
           "section": "F1",
           "local_path": "synthetic-guideline.md",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "permission": "internal_fixture",
+          "synthetic": true
+        },
+        {
+          "source_id": "graph",
+          "authority": "Repository fixture authors; not a clinical authority",
+          "title": "Synthetic fixture source — not a clinical guideline",
+          "guideline_version": "fixture-2.0.0",
+          "effective_date": "2026-12-01",
+          "section": "G1",
+          "local_path": "synthetic-guideline.md",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "permission": "internal_fixture",
           "synthetic": true
         }
@@ -2300,7 +3034,7 @@
           "kind": "protocol_card",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "N1",
           "source_refs": [
             "scenario"
@@ -2311,7 +3045,7 @@
           "kind": "red_flag_checklist",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "F1",
           "source_refs": [
             "fallback"
@@ -2333,7 +3067,7 @@
           "kind": "dosing_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "C1",
           "source_refs": [
             "calculator"
@@ -2344,10 +3078,32 @@
           "kind": "reference_table",
           "local_path": "synthetic-guideline.md",
           "media_type": "text/markdown",
-          "checksum": "273bb1c2c2b5621e1e5861a12b07e3fc6d199c334660e48ab75472ec685044bc",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
           "section": "R1",
           "source_refs": [
             "reference"
+          ]
+        },
+        {
+          "asset_id": "graph-text",
+          "kind": "text_excerpt",
+          "local_path": "synthetic-guideline.md",
+          "media_type": "text/markdown",
+          "checksum": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+          "section": "G1",
+          "source_refs": [
+            "graph"
+          ]
+        },
+        {
+          "asset_id": "relationships",
+          "kind": "diagram",
+          "local_path": "synthetic-relationships.svg",
+          "media_type": "image/svg+xml",
+          "checksum": "0d249fd2630972129a2d689ef4dd05a85b5edf99749795e4ed21ab5fe2cf0ea2",
+          "section": "G1",
+          "source_refs": [
+            "graph"
           ]
         }
       ],
@@ -2355,12 +3111,510 @@
         "exact_asset_lookup": true,
         "lexical_index_version": null,
         "vector_index_version": null,
-        "graph_version": null
+        "graph_version": "1.0.0"
       },
       "approvals": [],
       "signature": null,
-      "effective_date": "2026-11-30",
-      "expires_at": "2026-12-31T23:59:59Z"
+      "effective_date": "2026-12-01",
+      "expires_at": "2026-12-31T23:59:59Z",
+      "model_manifest_refs": [],
+      "guideline_index": {
+        "schema_version": "1.0.0",
+        "index_id": "fixture.ncd.index",
+        "index_version": "1.0.0",
+        "artifact_hash": "5c9ed3a51067b0aaef160fcc1764bd6255e0cba589dd2079c538db6b618d4b13",
+        "synthetic": true,
+        "build": {
+          "execution_location": "off_node",
+          "pipeline_version": "manual-fixture-1.0.0",
+          "parser_version": "manual-transcription-1.0.0",
+          "graph_builder_version": "manual-fixture-1.0.0",
+          "embedding_version": null,
+          "extraction_review_ref": "synthetic-guideline.md#G1"
+        },
+        "lookup_limits": {
+          "max_hops": 3,
+          "max_nodes": 64,
+          "max_edges": 128,
+          "max_content_items": 8,
+          "max_context_tokens": 4096,
+          "max_lookup_ms": 250
+        },
+        "sections": [
+          {
+            "section_id": "scenario",
+            "source_refs": [
+              "scenario"
+            ]
+          },
+          {
+            "section_id": "calculator",
+            "source_refs": [
+              "calculator"
+            ]
+          },
+          {
+            "section_id": "allergy",
+            "source_refs": [
+              "allergy"
+            ]
+          },
+          {
+            "section_id": "reference",
+            "source_refs": [
+              "reference"
+            ]
+          },
+          {
+            "section_id": "fallback",
+            "source_refs": [
+              "fallback"
+            ]
+          },
+          {
+            "section_id": "graph",
+            "source_refs": [
+              "graph"
+            ]
+          }
+        ],
+        "content_items": [
+          {
+            "content_id": "scenario-text",
+            "kind": "passage",
+            "parent_section_id": "scenario",
+            "asset_id": "card",
+            "source_refs": [
+              "scenario"
+            ],
+            "caption": "Chronic NCD: hypertension follow-up — SYNTHETIC",
+            "caption_of": null,
+            "text": "Synthetic scenario only; actual patient care is excluded."
+          },
+          {
+            "content_id": "bounds",
+            "kind": "table",
+            "parent_section_id": "calculator",
+            "asset_id": "dose-table",
+            "source_refs": [
+              "calculator"
+            ],
+            "caption": "Synthetic bounds in C1",
+            "caption_of": null,
+            "table": {
+              "columns": [
+                {
+                  "column_id": "calculator",
+                  "label": "Calculator"
+                },
+                {
+                  "column_id": "minimum",
+                  "label": "Minimum"
+                },
+                {
+                  "column_id": "maximum",
+                  "label": "Maximum"
+                },
+                {
+                  "column_id": "unit",
+                  "label": "Unit"
+                }
+              ],
+              "rows": [
+                {
+                  "row_id": "dose",
+                  "cells": {
+                    "calculator": "Synthetic dose",
+                    "minimum": "1",
+                    "maximum": "10",
+                    "unit": "{fixture_unit}"
+                  }
+                },
+                {
+                  "row_id": "fluid",
+                  "cells": {
+                    "calculator": "Synthetic fluid",
+                    "minimum": "1",
+                    "maximum": "20",
+                    "unit": "{fixture_unit}"
+                  }
+                }
+              ],
+              "units": "{fixture_unit}",
+              "footnotes": [
+                "Check unrounded and rounded values against hard bounds.",
+                "Withhold outside bounds; never clamp a result silently."
+              ]
+            }
+          },
+          {
+            "content_id": "flowchart",
+            "kind": "flowchart",
+            "parent_section_id": "fallback",
+            "asset_id": "flow",
+            "source_refs": [
+              "fallback"
+            ],
+            "caption": "Synthetic read-only fallback flowchart",
+            "caption_of": null,
+            "branches": [
+              {
+                "branch_id": "flag-true",
+                "condition_text": "Flag true",
+                "target_text": "Urgent test-card review"
+              },
+              {
+                "branch_id": "missing-invalid",
+                "condition_text": "Missing / invalid",
+                "target_text": "Withhold and review"
+              }
+            ]
+          },
+          {
+            "content_id": "relations",
+            "kind": "passage",
+            "parent_section_id": "graph",
+            "asset_id": "graph-text",
+            "source_refs": [
+              "graph"
+            ],
+            "caption": "Synthetic retrieval relationships in G1",
+            "caption_of": null,
+            "text": "Directed fixture relationships only; no clinical causality or authority to act."
+          },
+          {
+            "content_id": "diagram",
+            "kind": "diagram",
+            "parent_section_id": "graph",
+            "asset_id": "relationships",
+            "source_refs": [
+              "graph"
+            ],
+            "caption": "Synthetic product → adjustment → table; retrieval only.",
+            "caption_of": null
+          },
+          {
+            "content_id": "diagram-caption",
+            "kind": "caption",
+            "parent_section_id": "graph",
+            "asset_id": "relationships",
+            "source_refs": [
+              "graph"
+            ],
+            "caption": "Caption for the relationship diagram",
+            "caption_of": "diagram",
+            "text": "Synthetic product → adjustment → table; retrieval only."
+          }
+        ],
+        "nodes": [
+          {
+            "node_id": "finding",
+            "kind": "finding",
+            "label": "Fixture finding",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "flag",
+            "kind": "red_flag",
+            "label": "Fixture red flag",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "condition",
+            "kind": "condition",
+            "label": "Fixture condition",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ],
+            "concept": {
+              "primary_system": "http://hl7.org/fhir/sid/icd-10",
+              "coding": [
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10",
+                  "code": "I10",
+                  "display": "Essential (primary) hypertension",
+                  "version": "2019"
+                },
+                {
+                  "system": "https://offline-clinical.example/CodeSystem/fixture",
+                  "code": "ncd-presentation",
+                  "display": "Chronic NCD: hypertension follow-up — SYNTHETIC",
+                  "version": "fixture-1.0.0"
+                }
+              ],
+              "mapping_status": "synthetic",
+              "unmapped_systems": [
+                "http://snomed.info/sct"
+              ],
+              "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+            }
+          },
+          {
+            "node_id": "product",
+            "kind": "medication",
+            "label": "Fixture product A",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "class",
+            "kind": "drug_class",
+            "label": "Fixture class A",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "contra",
+            "kind": "contraindication",
+            "label": "Fixture contraindication review",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "adjust",
+            "kind": "adjustment",
+            "label": "Fixture adjustment review",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "lab",
+            "kind": "lab",
+            "label": "Fixture lab concept",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "referral",
+            "kind": "referral_criterion",
+            "label": "Fixture referral review",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "node_id": "table-source",
+            "kind": "source",
+            "label": "C1 source table",
+            "source_refs": [
+              "calculator"
+            ],
+            "content_ids": [
+              "bounds"
+            ]
+          },
+          {
+            "node_id": "flow-source",
+            "kind": "source",
+            "label": "F1 source flowchart",
+            "source_refs": [
+              "fallback"
+            ],
+            "content_ids": [
+              "flowchart"
+            ]
+          }
+        ],
+        "edges": [
+          {
+            "edge_id": "finding-flag",
+            "from_node_id": "finding",
+            "to_node_id": "flag",
+            "relation": "raises_red_flag",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "flag-referral",
+            "from_node_id": "flag",
+            "to_node_id": "referral",
+            "relation": "meets_referral_criterion",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "condition-product",
+            "from_node_id": "condition",
+            "to_node_id": "product",
+            "relation": "associated_with",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "product-class",
+            "from_node_id": "product",
+            "to_node_id": "class",
+            "relation": "member_of_class",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "product-adjust",
+            "from_node_id": "product",
+            "to_node_id": "adjust",
+            "relation": "requires_adjustment",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "product-contra",
+            "from_node_id": "product",
+            "to_node_id": "contra",
+            "relation": "has_contraindication",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "condition-lab",
+            "from_node_id": "condition",
+            "to_node_id": "lab",
+            "relation": "investigated_by",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph"
+            ],
+            "content_ids": [
+              "relations"
+            ]
+          },
+          {
+            "edge_id": "adjust-table",
+            "from_node_id": "adjust",
+            "to_node_id": "table-source",
+            "relation": "supported_by",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph",
+              "calculator"
+            ],
+            "content_ids": [
+              "relations",
+              "bounds"
+            ]
+          },
+          {
+            "edge_id": "referral-flow",
+            "from_node_id": "referral",
+            "to_node_id": "flow-source",
+            "relation": "supported_by",
+            "polarity": "positive",
+            "applicability": "Synthetic entities only; not clinical advice or patient-care eligibility.",
+            "source_refs": [
+              "graph",
+              "fallback"
+            ],
+            "content_ids": [
+              "relations",
+              "flowchart"
+            ]
+          }
+        ]
+      },
+      "rag_policy": {
+        "schema_version": "1.0.0",
+        "policy_id": "fixture.rag-fairness",
+        "policy_version": "1.0.0",
+        "evidence_grounding": {
+          "approved_pair_only": true,
+          "claim_citations_required": true,
+          "all_hops_supported": true,
+          "abstain_on_gap_or_conflict": true,
+          "deterministic_fallback_required": true
+        },
+        "consistency": {
+          "terminology_source": "paired_manifest",
+          "configuration": {
+            "normalization_version": "unprovisioned-fixture-1.0.0",
+            "ranking_version": "unprovisioned-fixture-1.0.0",
+            "prompt_template_version": "unprovisioned-fixture-1.0.0",
+            "generation_config_version": "unprovisioned-fixture-1.0.0"
+          },
+          "stable_tie_break": "qualified_source_id_content_id",
+          "repeat_and_paraphrase_checks_required": true,
+          "safety_fields_source": "deterministic_rules"
+        },
+        "transparency": {
+          "exact_locators_required": true,
+          "freshness_and_missingness_visible": true,
+          "confidence_mode": "evidence_status_not_probability",
+          "clinician_review_required": true,
+          "immutable_audit_required": true
+        }
+      }
     }
   ]
 }

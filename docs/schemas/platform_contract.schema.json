@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/platform_contract.schema.json",
+  "title": "Shared platform vocabulary",
+  "description": "Canonical reference definitions; consumers reference individual $defs. These enums do not grant authority or implement endpoints.",
+  "$defs": {
+    "guideline_content_kind": {"enum": ["passage", "table", "flowchart", "diagram", "caption"]},
+    "guideline_node_kind": {"enum": ["finding", "red_flag", "condition", "medication", "drug_class", "contraindication", "adjustment", "lab", "referral_criterion", "source"]},
+    "guideline_relation": {"enum": ["associated_with", "raises_red_flag", "member_of_class", "has_contraindication", "requires_adjustment", "investigated_by", "meets_referral_criterion", "supported_by"]},
+    "clinical_domain": {"enum": ["emergency", "maternity", "infectious", "ncd", "pediatric", "general_primary_care"]},
+    "clinical_stage": {"enum": ["clinical_evaluation", "investigation", "intervention", "resolution_referral_reporting"]},
+    "assistant_intent": {"enum": ["protocol_search", "dosing_lookup_redirect", "explain_evidence", "summarize_encounter", "condition_status", "referral_handoff_draft", "unsupported"]},
+    "ai_modality": {"enum": ["nlp_structuring", "image_recognition", "assisted_cdss", "predictive_analytics", "risk_stratification"]},
+    "evidence_status": {"enum": ["supported", "insufficient", "conflicting", "not_evaluated"]},
+    "core_role": {"enum": ["nurse", "clinical_officer", "pharmacist", "lab_tech", "clinic_admin", "county_viewer"]},
+    "queue_role_extension": {"enum": ["care_manager", "coordinator"]},
+    "workspace_mode": {"enum": ["role", "solo_shift"]},
+    "care_state": {"enum": ["triage", "observation/stabilization", "maternity/ward", "discharged", "referred_out"]},
+    "execution_route": {"enum": ["on_site", "referral_hub"]},
+    "medication_destination": {"enum": ["on_site_dispensary", "hub_pharmacy", "external_pharmacy"]},
+    "prescription_state": {"enum": ["draft", "signed", "queued_offline", "transmitted", "dispensed"]},
+    "priority_band": {"enum": ["clinical_critical", "clinical_time_sensitive", "operational", "routine"]},
+    "clinical_priority_band": {"enum": ["clinical_critical", "clinical_time_sensitive"]},
+    "workflow_alert_kind": {"enum": ["lab_result_delay", "discharge_readiness", "referral_delay"]},
+    "allergy_check_state": {"enum": ["conflict", "no_known_conflict", "not_evaluated"]},
+    "readiness_state": {"enum": ["ready_for_review", "not_ready", "unknown"]},
+    "risk_tier": {"enum": ["low", "moderate", "high", "unscored"]},
+    "persistence_table": {"enum": ["resource_current", "resource_history", "clinical_event", "identity_alias", "outbox", "inbox", "sync_cursor", "sync_conflict", "audit_event", "rule_pack", "knowledge_manifest", "ai_job", "local_user"]},
+    "local_resource_type": {"enum": ["Patient", "Coverage", "Appointment", "Encounter", "Location", "Observation", "Condition", "AllergyIntolerance", "MedicationRequest", "MedicationDispense", "MedicationAdministration", "DiagnosticReport", "ServiceRequest", "Procedure", "Specimen", "Composition", "CarePlan", "Goal", "RiskAssessment", "DocumentReference", "Task"]}
+  }
+}

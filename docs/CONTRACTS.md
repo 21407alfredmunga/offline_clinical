@@ -2,6 +2,38 @@
 
 **Status: design contracts, not implemented endpoints.** [Reference JSON Schemas and synthetic fixtures](schemas/README.md) now live in `docs/schemas/`; R3/R4 and clinical approvers must review them before implementation or activation. Generated runtime OpenAPI clients/contracts will live in `packages/contracts/`.
 
+## Canonical vocabulary
+
+[platform_contract.schema.json](schemas/platform_contract.schema.json) owns the closed enum definitions below. R1–R5 share these values; condition codes are parameters, never new assistant routes or tables. The reference checker compares this table and the normative AI/UI/security declarations with the schema. These are local contract values, not FHIR status codes. `physician` is a verified credential/display label under `clinical_officer`; queue extensions grant only their separately approved task scope. `local_resource_type` lists clinic projections; hub-only exchange resources are listed in the FHIR mapping.
+
+<!-- BEGIN CHECKED VOCABULARY -->
+| Definition | Exact values |
+| --- | --- |
+| `guideline_content_kind` | `passage`, `table`, `flowchart`, `diagram`, `caption` |
+| `guideline_node_kind` | `finding`, `red_flag`, `condition`, `medication`, `drug_class`, `contraindication`, `adjustment`, `lab`, `referral_criterion`, `source` |
+| `guideline_relation` | `associated_with`, `raises_red_flag`, `member_of_class`, `has_contraindication`, `requires_adjustment`, `investigated_by`, `meets_referral_criterion`, `supported_by` |
+| `clinical_domain` | `emergency`, `maternity`, `infectious`, `ncd`, `pediatric`, `general_primary_care` |
+| `clinical_stage` | `clinical_evaluation`, `investigation`, `intervention`, `resolution_referral_reporting` |
+| `assistant_intent` | `protocol_search`, `dosing_lookup_redirect`, `explain_evidence`, `summarize_encounter`, `condition_status`, `referral_handoff_draft`, `unsupported` |
+| `ai_modality` | `nlp_structuring`, `image_recognition`, `assisted_cdss`, `predictive_analytics`, `risk_stratification` |
+| `evidence_status` | `supported`, `insufficient`, `conflicting`, `not_evaluated` |
+| `core_role` | `nurse`, `clinical_officer`, `pharmacist`, `lab_tech`, `clinic_admin`, `county_viewer` |
+| `queue_role_extension` | `care_manager`, `coordinator` |
+| `workspace_mode` | `role`, `solo_shift` |
+| `care_state` | `triage`, `observation/stabilization`, `maternity/ward`, `discharged`, `referred_out` |
+| `execution_route` | `on_site`, `referral_hub` |
+| `medication_destination` | `on_site_dispensary`, `hub_pharmacy`, `external_pharmacy` |
+| `prescription_state` | `draft`, `signed`, `queued_offline`, `transmitted`, `dispensed` |
+| `priority_band` | `clinical_critical`, `clinical_time_sensitive`, `operational`, `routine` |
+| `clinical_priority_band` | `clinical_critical`, `clinical_time_sensitive` |
+| `workflow_alert_kind` | `lab_result_delay`, `discharge_readiness`, `referral_delay` |
+| `allergy_check_state` | `conflict`, `no_known_conflict`, `not_evaluated` |
+| `readiness_state` | `ready_for_review`, `not_ready`, `unknown` |
+| `risk_tier` | `low`, `moderate`, `high`, `unscored` |
+| `persistence_table` | `resource_current`, `resource_history`, `clinical_event`, `identity_alias`, `outbox`, `inbox`, `sync_cursor`, `sync_conflict`, `audit_event`, `rule_pack`, `knowledge_manifest`, `ai_job`, `local_user` |
+| `local_resource_type` | `Patient`, `Coverage`, `Appointment`, `Encounter`, `Location`, `Observation`, `Condition`, `AllergyIntolerance`, `MedicationRequest`, `MedicationDispense`, `MedicationAdministration`, `DiagnosticReport`, `ServiceRequest`, `Procedure`, `Specimen`, `Composition`, `CarePlan`, `Goal`, `RiskAssessment`, `DocumentReference`, `Task` |
+<!-- END CHECKED VOCABULARY -->
+
 ## Application API conventions
 
 - Clinical prefix: `/api/v1`; authenticated local sessions with role and resource checks.
@@ -91,14 +123,46 @@ These contracts and the [rule_pack](schemas/rule_pack.schema.json), [knowledge_m
 | Calculator contract | Required inputs/freshness, applicable weight/age/renal/hepatic/pregnancy adjustments, input ranges, contraindications, units/concentrations/routes, formula/rounding trace and hard min/max bounds for each applicable dose/fluid output; explicit unsupported behavior |
 | Knowledge payload | Compatible rule references; passages, graph nodes/edges, visual flowcharts/reference/dosing tables and lexical/vector indexes; source/terminology links, asset hashes, extraction verification and model/index versions |
 | Optional model references | Hash-pinned `model_manifest` artifacts with distinct task/population approval and compatible pack/feature/tier-policy versions; absence disables the optional modality without disabling deterministic content |
+| RAG fairness policy | Manifest-embedded versioned `rag_policy` enforcing evidence grounding, consistency and transparency; covered by the manifest hash, independently evaluated before AI activation |
 
 All required components must resolve within the offline bundle, directly or through approved hash-pinned dependencies. A component with no safe application in a scope declares an approved exclusion and fallback; an empty calculator slot does not authorize extrapolation. Hard-bound violations block output and require clinical review; only an explicitly approved formula may cap a result. Missing mappings block the affected coded rule/publication, not unrelated local documentation. A syndrome or screening result must not become a confirmed diagnosis through mapping.
 
-The reference schema v1 uses `triage_decision_tree`, `red_flags`, `syndromic_pathways`, `calculators`, `allergy_rules`, `source_assets`, `stabilization_checklists`, `handoff_templates` and hash-pinned `supplemental_modules`. It requires dose and fluid coverage or a declared exclusion/fallback, all five adjustment slots and hard minimum/maximum bounds for supported calculators. `knowledge_manifest` repeats the scope/terminology/source identities and indexes exact assets; it pins the compatible pack hash, while the pack references manifest ID/version to avoid circular hashes. Semantic checks must also resolve IDs/assets/dependencies, validate bounds/units and decision graphs, verify clinical approvals/signatures, and enforce resource limits. The bundled checker covers only its documented structural/reference subset.
+The reference schema v3 (`schema_version: 3.0.0`) uses `triage_decision_tree`, `red_flags`, `syndromic_pathways`, `calculators`, `allergy_rules`, `source_assets`, `stabilization_checklists`, `handoff_templates` and hash-pinned `supplemental_modules`. It requires dose and fluid coverage or a declared exclusion/fallback, all five adjustment slots and hard minimum/maximum bounds for supported calculators. `knowledge_manifest` repeats the scope/terminology/source identities and indexes exact assets; it pins the compatible pack hash, while the pack references manifest ID/version to avoid circular hashes. Semantic checks must also resolve IDs/assets/dependencies, validate bounds/units and decision graphs, verify clinical approvals/signatures, and enforce resource limits. The bundled checker covers only its documented structural/reference subset.
 
 Evaluations record `evaluation_time`, clock uncertainty, normalized inputs/units, `source_versions`, selected artifact hashes and rule IDs/versions. Age, freshness, effective-date and due-window checks use that explicit time input; replay never substitutes the current clock. Stable precedence/order and prescribed numeric precision/rounding must reproduce the same trace and output without network/model calls.
 
+Schema v3 retains explicit `dependencies` on every pack and `model_manifest_refs` on every manifest, including empty arrays, and requires the multimodal/graph links below. Pack dependencies are `{id, version, artifact_hash}` references to other `rule_pack` entries in the same complete offline bundle, with one version per ID, no cycles, exact hashes and compatible approval/applicability; dependency inclusion never expands clinical scope. Model references add `ai_modality` to that reference shape; they do not contain weights or authorize inference. Empty model references disable AI for that manifest without disabling rules or sources. Model payload/signature/clinical validation remains a separate activation gate. V1/v2 bundles must be explicitly migrated and rehashed/reviewed; changing a version label cannot provide missing evidence or approvals.
+
 `fallback_refs` identifies `protocol_card_id`, `red_flag_checklist_id` and `source_asset_ids` under an applicable approved artifact pair. Resolution uses structured presentation/population/tier facts and approved precedence, never generated text or similarity rank. If a specific match is absent/conflicting, resolve the separately approved general emergency/undifferentiated fallback, identify its scope limitation and withhold unsupported calculations. No eligible fallback means a deployment/content gate failure; show the provisioned downtime reference and escalation route without inventing guidance.
+
+## Multimodal guideline index and evidence paths
+
+The RAG-Anything indexing pattern produces a reviewed `guideline_index` inside each `knowledge_manifest`, validated by [guideline_index.schema.json](schemas/guideline_index.schema.json). The nested index has its own `schema_version: 1.0.0`, ID/version/hash; the enclosing bundle/pack/manifest format is v3. It inherits the manifest's scope, source editions/locators, terminology, approval and validity. It is a distributed content artifact, not a new table, clinical decision engine or AI modality.
+
+| Field | Contract |
+| --- | --- |
+| `build` | `execution_location = off_node`; parser/pipeline/graph-builder/embedding versions and extraction-review evidence. Null embedding version means no compiled vector index, not successful model execution |
+| `sections` | Stable section IDs resolving exact source records with guideline version, effective date, page/section and source checksum |
+| `content_items` | `passage`, `table`, `flowchart`, `diagram`, `caption`; parent section, original hashed asset, source references and caption. Tables preserve row/column IDs, cells, units and footnotes; flowcharts preserve branch IDs/conditions/targets; captions explicitly name their visual/table target |
+| `nodes`, `edges` | Versioned finding/red-flag/condition/medication/class/contraindication/adjustment/lab/referral/source concepts and directed relationships using the shared enums; every node/edge has supporting content/source references; edges preserve polarity/applicability |
+| `lookup_limits` | Mandatory caps on hops, visited nodes/edges, content count, total context tokens and elapsed lookup time; enforce before allocation/expansion and terminate on exhaustion |
+| Pack `guideline_index_ref`, `guideline_links` | Matching index ID/version, plus deterministic `rule_id` → content/node/edge IDs. The manifest hashes both the compatible pack and embedded index; missing/stale links fail bundle validation |
+
+Build eligible dependency evidence into a scoped index under explicit clinical approval; never union graphs at runtime merely because codes/text match. IDs are qualified by pack ID/version and index ID/version when multiple packs are searched. Scope/approval/expiry filters apply to every edge, source and content item; visited sets bound graph cycles (clinical triage dependency graphs remain acyclic). Direction/polarity cannot be reversed or discarded. Traversal retrieves evidence; it cannot derive a new clinical rule, complete a task or authorize a dose.
+
+Each clinician-visible claim carries an evidence reference with `claim_id`, pack/manifest/index hashes, source IDs, ordered path edge IDs and content locators. A table citation identifies `content_id`, `row_id`, `column_id`; a visual citation identifies `content_id` and `branch_id` where applicable, with parent section and original asset. Review must establish support for each edge and the whole claim, not merely endpoint existence. Render originals alongside prose; contradictory/missing/expired evidence or a traversal cutoff returns an explicit incomplete/abstained result with existing `fallback_refs`. Doses remain deterministic fields. The new artifact fields do not change the seven assistant intents or five modalities.
+
+## RAG fairness policy and response provenance
+
+Every `knowledge_manifest` includes `rag_policy`, validated by [rag_policy.schema.json](schemas/rag_policy.schema.json), with its own format version `1.0.0`, `policy_id` and `policy_version`. This completes the unreleased v3 reference format; earlier draft v3 files without it must be updated and rehashed, never silently defaulted. The enclosing manifest hash protects the embedded policy. The same policy ID/version must denote identical content throughout the offline bundle. No new table or runtime agent is introduced.
+
+- `evidence_grounding` requires approved-pair filtering, claim-level citations, support for all graph hops and the complete claim, abstention on evidence gaps/conflicts and deterministic fallback.
+- `consistency` binds terminology to the paired manifest, pins normalization/ranking/prompt/generation configuration versions, fixes tie-breaking by qualified source/content IDs, requires repeated/paraphrased evaluation and reserves safety fields to deterministic rules. Resolve configuration versions to immutable approved artifacts and record their hashes at runtime; fixture configuration names resolve to no executable runtime. Changes require a new policy version and dependent manifest review.
+- `transparency` requires exact locators, visible freshness/missingness, `confidence_mode = evidence_status_not_probability`, clinician verification and immutable audit. Retrieval rank/similarity and LLM self-confidence are not calibrated clinical certainty. The [pillars](AI.md#rag-fairness-pillars) and [tests](TESTING.md#rag-fairness-pillar-gates) define runtime acceptance; policy declarations alone cannot pass those gates.
+
+Assistant evidence envelopes add `rag_policy_ref` (ID/version and enclosing manifest hash), resolved configuration hashes, `evidence_status`, `evidence_reason`, retrieval time, guideline effective/review/expiry dates, patient source/commit/sync times, missingness and clock uncertainty, plus a protected `audit_event` reference. `evidence_status` is exactly `supported`, `insufficient`, `conflicting` or `not_evaluated`; supported means evidence checks passed, not clinical approval. Insufficient/conflicting/not-evaluated support withholds the affected generative explanation and exposes `fallback_refs`; deterministic cards and status/redirect responses remain available. Authorized encounter facts cite resource/version/text-span references; guideline claims use the path/cell/branch locators above.
+
+Record output/abstention and clinician accept/amend/reject/override with source/output/configuration hashes and reviewer/time/reason. Source viewing does not imply verification or acceptance. Cached patient-bound results additionally require matching actor authorization, patient/encounter/`context_epoch`, source versions, evaluation time/freshness and artifact hashes; never reuse a prior shift's or patient's assistant context. Application validation enforces these fields before display/adoption; this reference schema validates the policy, not the unimplemented response API or semantic entailment.
 
 ## Non-linear clinical-stage contract
 
@@ -171,6 +235,22 @@ Review rechecks the authenticated clinician's privilege, current patient/context
 Explicitly accepted forecasts/tiers become attributable `RiskAssessment` projections with method/model/version, outcome/horizon, probability, basis/source references, reviewer and local validity metadata; predicted outcomes are not `Condition` or measured `Observation` facts. Clinician amendments/overrides preserve the original model estimate and distinguish the clinician assessment; a material input change needs a fresh run. Local tier/validity fields map through reviewed profiles/extensions, never invented FHIR status codes. [FHIR R4 RiskAssessment](https://hl7.org/fhir/R4/riskassessment.html).
 
 An approved scheduled cohort run uses a narrowly scoped service identity, facility/cohort/purpose and per-patient version snapshots, not a borrowed interactive session or emergency grant. Record parent-run/per-patient job lineage; authorize each input and keep candidates in restricted review queues. Such jobs cannot change clinical state or queue priority before authorized clinician review. Interactive reads/review require a current patient context. Hub jobs obey explicit hub budgets; exchange authorized candidate envelopes through `outbox`/`inbox`, with identity/hash/version verification and duplicate suppression, never automatic clinical adoption. Offline clinics continue locally without awaiting hub forecasts; county credentials cannot access patient features/jobs.
+
+## Bounded component coordination
+
+Application-owned plans coordinate intake/NLP, image/report review, evidence assistance, deterministic scheduling/follow-up and risk/progress monitoring. Reuse `ai_job` plus typed resource/`Task` references. Plan metadata includes `workflow_run_id`, approved plan/version, ordered step IDs/dependencies, authenticated purpose, patient/encounter/`context_epoch`, `source_versions`, pack/model/index hashes, monotonic execution budget and expiry, input/output hashes, and step attempt/lease generation. It is protected job metadata, not a new persistence table or permission grant.
+
+Admit at most eight declared steps, one active AI job/resident model node-wide and three queued AI jobs; share the existing one-schema-repair allowance rather than resetting it per component. No recursive delegation, free-text tool dispatch, unsolicited agent message loop or child-plan creation is allowed. Dependencies must be acyclic; step failure/expiry cancels dependent AI work and surfaces deterministic/typed fallback. Capture and buffers count against the same 6 GiB AI cap; core APIs/rules/timers remain protected. Persist checkpoints through the application service, never worker database credentials.
+
+On restart, terminate/reconcile any previous worker, verify memory reclamation, acquire a new lease generation and recheck authorization/context/source/artifact freshness before resuming. Reject stale/duplicate completions by job/step/attempt/output hash. Patient switch/sign-out invalidates interactive plans, microphone capture and pending results; background cohort plans use separately scoped service identities and cannot borrow that context. Scheduling services may maintain approved derived tasks deterministically; AI cannot book appointments, send recalls, close gaps or mutate clinical records through them. Only explicit authorized clinician review and ordinary atomic clinical APIs adopt candidates. Plans cannot sign orders, approve treatment or confirm diagnoses on behalf of clinicians.
+
+## Quality and monitoring evidence
+
+`quality_report`, `dataset_manifest` and `monitoring_policy` are versioned evidence artifacts/references, not new clinical tables or approved datasets by their names alone. Retain exact data/label/extraction/model/pack/index versions, purpose/permissions, owner, review and hashes under restricted storage. Link input quality and monitoring/review/override evidence from `ai_job` and immutable `audit_event`; keep PHI outside general telemetry and guideline indexes.
+
+Quality reports cover completeness/missingness, independently checked accuracy, identity/unit/coding/source consistency, clinical/source/sync timeliness and subgroup representativeness. Record denominators, sampling/label provenance, exclusions, unknowns, freshness/clock uncertainty and affected scope. Averages cannot conceal critical failures or unsupported populations. Dataset changes require leakage/permissions checks and external adjudication; model-generated labels and clinician acceptance alone are not ground truth.
+
+Monitoring policies pin metrics/baselines, supported subgroups, minimum counts/uncertainty, data/clinical-drift thresholds, review cadence, stop conditions, owners and revalidation criteria. Local counters and review `Task`s continue offline with bounded work and visible coverage/backlog. Monitor latency, failures, source/path/table fidelity, calibration/outcome errors when labels mature, cohort/clinical practice drift, clinician corrections and subgroup fairness. Missing delayed outcomes remain unknown. Audits and feedback resolution append attributable findings/actions; overdue mandatory review or a stop condition suspends affected advisory use locally without disabling deterministic safety. Re-enable only after independent clinical/ethical/privacy review of revalidation; no automatic retraining, rule edits or threshold adaptation. See [cadence and authority](AI.md#data-quality-and-ongoing-monitoring).
 
 ## Closed-loop care and handoffs
 
@@ -376,6 +456,22 @@ Delivery receipt, originating-clinician acknowledgement, local plan reconciliati
 | Returned provider summary | Receiving facility owns its authored version; origin clinician owns local adoption/follow-up; preserve both and quarantine ambiguous patient/referral mappings |
 | Reordered transport events | Hold dependencies; reject illegal regressions |
 | Conflicting payload under one event ID | Quarantine and investigate; never silently replace |
+
+## Directed and query-based exchange
+
+The hub supports directed care transitions and query-based search/pull, while clinics use the existing `outbox`/`inbox` boundary. No new persistence table, assistant intent or clinical signing route is introduced.
+
+| Pattern | Request and result contract | Offline and reconciliation behavior |
+| --- | --- | --- |
+| Directed | Authorized destination, referral/patient aliases, signed handoff/return snapshot, stable event ID and source versions | Existing durable dispatch/receipt/acknowledgement rules; receipt never implies clinical adoption or follow-up completion |
+| Query-based | Hub-authorized patient identity/purpose, allowed resource types/search parameters, bounded time window/page count/bytes/deadline, partner endpoint and request correlation ID; validated FHIR R4 search `Bundle` and source references | Expire stale urgent requests; expose incomplete/unavailable/no-match separately; an outage must not stall any local clinical action or imply no allergies/history |
+| Unified record | Correlated provider records with original authorship, source system/ID/version, clinical effective/issued times, hub retrieval/receipt time, node receipt/commit time and per-provider coverage | Deduplicate exact source versions, append corrections, quarantine ambiguous identity and keep disagreement visible; no last-writer-wins overwrite or automatic local plan/order activation |
+
+Partners' CapabilityStatements determine supported filters and paging. Restrict searches to approved partner endpoints/resource types; validate paging links against that same endpoint and enforce bounds without logging PHI search parameters in ordinary logs. Recheck patient/facility/purpose and SMART grants on every request/page; audited urgent/EMS access uses its own approved hub policy. A clinic break-the-glass grant does not transfer to another provider. Search/read access and returned-resource disclosures append `audit_event`. No-match means no accessible match in the queried sources/time window, not an absence of disease or treatment. [FHIR R4 search](https://hl7.org/fhir/R4/search.html), [SMART scope semantics](https://hl7.org/fhir/smart-app-launch/STU2.2/scopes-and-launch-context.html).
+
+Pulled records enter the same validated `inbox` path as directed events: verify identity and provenance, preserve source history, atomically create critical-result/allergy-reconciliation tasks and acknowledge only after commit. Missing/corrupt attachments cannot delay critical metadata. New allergies invalidate current safety evaluations and flag prior offline orders; newer remote records do not erase what was known when those orders were signed. Show retrieval coverage and sync timestamps beside the unified record; incomplete pagination never labels it complete. Exported stabilization handoffs, receiving-site summaries and subsequent recall share these attributable records without duplicate charting.
+
+Optional C-CDA/CCD conversion occurs only at the hub adapter with validated partner profiles, original document hashes and transformation/version lineage. Preserve unmapped content and flag loss/uncertainty for review; transformed recommendations never become signed local orders. Consumer-mediated exchange is deferred unless a separately authorized lightweight hub portal is needed, with the same privacy/audit controls. It adds no browser clinical store or offline care prerequisite.
 
 ## FHIR R4 4.0.1 mapping
 

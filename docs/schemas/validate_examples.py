@@ -4,6 +4,8 @@ import argparse
 import copy
 import hashlib
 import json
+import re
+import xml.etree.ElementTree as ET
 from datetime import date, datetime
 from decimal import Decimal
 from pathlib import Path
@@ -71,13 +73,117 @@ def validators():
         s, registry=registry, format_checker=FormatChecker()) for s in schemas}
 
 
+def validate_vocabulary():
+    definitions = json.loads((HERE / "platform_contract.schema.json").read_text())["$defs"]
+    docs = HERE.parent
+    contracts = (docs / "CONTRACTS.md").read_text()
+    table = contracts.split("<!-- BEGIN CHECKED VOCABULARY -->", 1)[1].split("<!-- END CHECKED VOCABULARY -->", 1)[0]
+    rows = {}
+    for line in table.splitlines():
+        values = re.findall(r"`([^`]+)`", line)
+        if values:
+            require(values[0] not in rows, "Duplicate vocabulary definition")
+            rows[values[0]] = values[1:]
+    require(rows == {k: v["enum"] for k, v in definitions.items()}, "Contract/schema vocabulary drift")
+    ai = (docs / "AI.md").read_text()
+    for heading, key in (("Restricted graph", "assistant_intent"), ("Five advisory modalities", "ai_modality")):
+        section = ai.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+        values = [v for v in re.findall(r"^\| `([^`]+)` \|", section, re.M) if v != key]
+        require(values == definitions[key]["enum"], f"AI {key} drift")
+    architecture = (docs / "ARCHITECTURE.md").read_text()
+    tables = architecture.split("Planned logical tables: ", 1)[1].split("\n", 1)[0]
+    require(re.findall(r"`([^`]+)`", tables) == definitions["persistence_table"]["enum"], "Persistence table drift")
+    resources = contracts.split("Use typed projections including ", 1)[1].split(";", 1)[0]
+    require(re.findall(r"`([^`]+)`", resources) == definitions["local_resource_type"]["enum"], "Resource type drift")
+    security = (docs / "SECURITY.md").read_text()
+    roles = next(line for line in security.splitlines() if line.startswith("| Capability |"))
+    require(re.findall(r"`([^`]+)`", roles) == definitions["core_role"]["enum"], "RBAC role drift")
+    ui = (docs / "UI.md").read_text().split("## Adaptive role workspaces and solo-shift\n", 1)[1].split("\n## ", 1)[0]
+    require(re.findall(r"^\| `([^`]+)`", ui, re.M) == definitions["core_role"]["enum"][:4], "UI clinical workspace role drift")
+
+
+def validate_guideline_index(pack, manifest):
+    index = manifest["guideline_index"]
+    require(pack["guideline_index_ref"] == {"id": index["index_id"], "version": index["index_version"]}, "Guideline index reference mismatch")
+    require(index["synthetic"] == pack["synthetic"], "Guideline index synthetic mismatch")
+    require(index["artifact_hash"] == artifact_hash(index), "Guideline index digest mismatch")
+    require(manifest["retrieval"]["graph_version"] == index["index_version"], "Graph version mismatch")
+    sources = indexed(pack["sources"], "source_id")
+    assets = indexed(pack["source_assets"], "asset_id")
+    sections = indexed(index["sections"], "section_id")
+    contents = indexed(index["content_items"], "content_id")
+    nodes = indexed(index["nodes"], "node_id")
+    edges = indexed(index["edges"], "edge_id")
+    for item in walk(index):
+        if "source_refs" in item:
+            require(set(item["source_refs"]) <= sources.keys(), "Unresolved index source")
+        if "primary_system" in item:
+            require(sum(c["system"] == item["primary_system"] for c in item["coding"]) == 1, "Ambiguous graph concept primary coding")
+    asset_kinds = {"passage": {"protocol_card", "text_excerpt"}, "table": {"dosing_table", "reference_table"}, "flowchart": {"flowchart"}, "diagram": {"diagram"}}
+    for item in contents.values():
+        require(item["parent_section_id"] in sections, "Unresolved parent section")
+        require(item["asset_id"] in assets, "Unresolved indexed asset")
+        asset = assets[item["asset_id"]]
+        require(set(item["source_refs"]) <= set(sections[item["parent_section_id"]]["source_refs"]) & set(asset["source_refs"]), "Content/parent/asset citation mismatch")
+        if item["kind"] == "caption":
+            target = contents.get(item["caption_of"])
+            require(target is not None and target["kind"] in ("table", "flowchart", "diagram"), "Invalid caption target")
+            require(target["asset_id"] == item["asset_id"] and target["parent_section_id"] == item["parent_section_id"], "Detached caption")
+        else:
+            require(asset["kind"] in asset_kinds[item["kind"]], "Content/asset kind mismatch")
+        path = (EXAMPLES / asset["local_path"]).resolve()
+        require(path.is_relative_to(EXAMPLES) and path.is_file(), "Index asset outside bundle")
+        if "table" in item:
+            table = item["table"]
+            columns = indexed(table["columns"], "column_id")
+            indexed(table["rows"], "row_id")
+            for row in table["rows"]:
+                require(row["cells"].keys() == columns.keys(), "Missing/extra table cell")
+                if path.suffix == ".md":
+                    source_row = "| " + " | ".join(row["cells"][c] for c in columns) + " |"
+                    require(source_row in path.read_text().replace("`", ""), "Table cells differ from fixture source")
+        if "branches" in item:
+            indexed(item["branches"], "branch_id")
+            if path.suffix == ".svg":
+                labels = {el.text for el in ET.fromstring(path.read_text()).iter() if el.tag.endswith("}text")}
+                for branch in item["branches"]:
+                    require(branch["condition_text"] in labels and branch["target_text"] in labels, "Flowchart branch differs from fixture source")
+    for item in [*nodes.values(), *edges.values()]:
+        require(set(item["content_ids"]) <= contents.keys(), "Unresolved graph content")
+        cited = {s for cid in item["content_ids"] for s in contents[cid]["source_refs"]}
+        require(set(item["source_refs"]) <= cited, "Graph citation not supported by linked content")
+    for edge in edges.values():
+        require(edge["from_node_id"] in nodes and edge["to_node_id"] in nodes, "Unresolved graph endpoint")
+    rule_ids = {x[k] for x in walk(pack) for k in ("rule_id", "calculator_id", "pathway_id", "node_id", "step_id") if k in x and "content_ids" not in x}
+    indexed(pack["guideline_links"], "rule_id")
+    for link in pack["guideline_links"]:
+        require(link["rule_id"] in rule_ids, "Unresolved guideline rule link")
+        require(set(link["content_ids"]) <= contents.keys(), "Unresolved rule content link")
+        require(set(link["graph_node_ids"]) <= nodes.keys() and set(link["graph_edge_ids"]) <= edges.keys(), "Unresolved rule graph link")
+        for eid in link["graph_edge_ids"]:
+            require({edges[eid]["from_node_id"], edges[eid]["to_node_id"]} <= set(link["graph_node_ids"]), "Rule link omits graph endpoint")
+
+
 def validate(bundle, checks):
     checks["clinical_bundle.schema.json"].validate(bundle)
     packs = indexed(bundle["rule_packs"], "rule_pack_id")
     manifests = indexed(bundle["knowledge_manifests"], "knowledge_manifest_id")
     require(len(packs) == len(manifests), "Pack/manifest cardinality mismatch")
+    policies = {}
+    for manifest in manifests.values():
+        policy = manifest["rag_policy"]
+        identity = (policy["policy_id"], policy["policy_version"])
+        require(policies.setdefault(identity, policy) == policy, "RAG policy identity reused for different content")
+    dependencies = {key: [d["id"] for d in p["dependencies"]] for key, p in packs.items()}
+    acyclic(dependencies, packs)
     used_manifests = set()
     for pack in packs.values():
+        indexed(pack["dependencies"], "id")
+        for dependency in pack["dependencies"]:
+            target = packs[dependency["id"]]
+            require(dependency == {"id": target["rule_pack_id"], "version": target["rule_pack_version"], "artifact_hash": target["artifact_hash"]}, "Dependency version/hash mismatch")
+            require(pack["synthetic"] or not target["synthetic"], "Synthetic dependency in non-synthetic pack")
+            require(not pack["deployment_enabled"] or target["deployment_enabled"], "Disabled dependency in enabled pack")
         manifest = manifests.get(pack["knowledge_manifest_ref"]["id"])
         require(manifest is not None, "Missing knowledge_manifest")
         used_manifests.add(manifest["knowledge_manifest_id"])
@@ -86,6 +192,9 @@ def validate(bundle, checks):
             require(pack[field] == manifest[field], f"Incompatible pair: {field}")
         require(manifest["rule_pack_ref"] == {"id": pack["rule_pack_id"], "version": pack["rule_pack_version"], "artifact_hash": pack["artifact_hash"]}, "Pack reference mismatch")
         require(manifest["indexed_assets"] == pack["source_assets"], "Missing/changed indexed asset")
+        validate_guideline_index(pack, manifest)
+        model_refs = manifest["model_manifest_refs"]
+        require(len({(m["id"], m["ai_modality"]) for m in model_refs}) == len(model_refs), "Ambiguous model reference")
         for artifact in (pack, manifest):
             require(artifact["artifact_hash"] == artifact_hash(artifact), "Artifact digest mismatch")
             require(date.fromisoformat(artifact["effective_date"]) < datetime.fromisoformat(artifact["expires_at"].replace("Z", "+00:00")).date(), "Invalid validity interval")
@@ -103,9 +212,9 @@ def validate(bundle, checks):
             path = (EXAMPLES / item["local_path"]).resolve()
             require(path.is_relative_to(EXAMPLES) and path.is_file(), "Missing/out-of-bundle local asset")
             require(hashlib.sha256(path.read_bytes()).hexdigest() == item["checksum"], "Source/asset checksum mismatch")
-        for source in sources.values():
-            if "section" in source and source["local_path"].endswith(".md"):
-                require(f"## {source['section']}\n" in (EXAMPLES / source["local_path"]).read_text(), "Unresolved source section")
+        for item in [*sources.values(), *assets.values()]:
+            if "section" in item and item["local_path"].endswith(".md"):
+                require(f"## {item['section']}\n" in (EXAMPLES / item["local_path"]).read_text(), "Unresolved source/asset section")
 
         for node in walk(pack):
             if "source_refs" in node:
@@ -146,10 +255,18 @@ def validate(bundle, checks):
                 continue
             needed = set(calc["required_inputs"])
             require(needed <= inputs.keys(), "Unknown required calculator input")
-            used = {n["input_id"] for n in walk([calc["formula"], calc["eligibility"]]) if "input_id" in n}
+            formula_inputs = {n["input_id"] for n in walk(calc["formula"]) if "input_id" in n}
+            eligibility_inputs = {n["input_id"] for n in walk(calc["eligibility"]) if "input_id" in n}
+            used = formula_inputs | eligibility_inputs
             for adjustment in calc["adjustments"].values():
-                used.update(adjustment["input_ids"])
+                adjustment_inputs = set(adjustment["input_ids"])
+                used.update(adjustment_inputs)
                 require(adjustment["mode"] != "unsupported", "Supported calculator has unsupported adjustment")
+                if adjustment["mode"] in ("formula_input", "eligibility"):
+                    bound_inputs = formula_inputs if adjustment["mode"] == "formula_input" else eligibility_inputs
+                    require(adjustment_inputs and adjustment_inputs <= bound_inputs, "Adjustment not bound to its formula/eligibility inputs")
+                else:
+                    require(not adjustment_inputs, "Inapplicable adjustment declares inputs")
             require(used <= needed, "Calculator dependency absent from required_inputs")
             require(Decimal(calc["output_bounds"]["minimum"]) >= 0, "Negative dose/fluid bound")
             for n in walk(calc["formula"]):
@@ -163,6 +280,8 @@ def refresh_hashes(bundle):
     for pack in bundle["rule_packs"]:
         pack["artifact_hash"] = artifact_hash(pack)
     for manifest in bundle["knowledge_manifests"]:
+        if "guideline_index" in manifest:
+            manifest["guideline_index"]["artifact_hash"] = artifact_hash(manifest["guideline_index"])
         pack = next(p for p in bundle["rule_packs"] if p["rule_pack_id"] == manifest["rule_pack_ref"]["id"])
         manifest["rule_pack_ref"]["artifact_hash"] = pack["artifact_hash"]
         manifest["artifact_hash"] = artifact_hash(manifest)
@@ -185,6 +304,9 @@ def self_test(bundle, checks):
         ("missing dosing minimum", lambda p: p["calculators"][0]["output_bounds"].pop("minimum")),
         ("reversed bounds", lambda p: p["calculators"][0]["output_bounds"].update(minimum="11", maximum="10")),
         ("missing pregnancy adjustment", lambda p: p["calculators"][0]["adjustments"].pop("pregnancy")),
+        ("formula adjustment without inputs", lambda p: p["calculators"][0]["adjustments"]["weight"].update(input_ids=[])),
+        ("non-formula adjustment input", lambda p: p["calculators"][0]["adjustments"]["weight"].update(input_ids=["age_eligible"])),
+        ("unresolved visual section", lambda p: p["source_assets"][0].update(section="Missing section")),
         ("untracked calculator input", lambda p: p["calculators"][0]["required_inputs"].remove("renal_factor")),
         ("unknown expression operator", lambda p: p["calculators"][0]["formula"].update(operator="eval")),
         ("cycle in triage", lambda p: p["triage_decision_tree"]["nodes"][0].update(on_unknown="entry")),
@@ -192,6 +314,13 @@ def self_test(bundle, checks):
         ("unknown clinical stage", lambda p: p["syndromic_pathways"][0]["steps"][0].update(clinical_stage="billing_gate")),
         ("invalid boolean condition", lambda p: p["triage_decision_tree"]["nodes"][0]["condition"].update(value="true")),
         ("invalid validity interval", lambda p: p.update(expires_at="2020-01-01T00:00:00Z")),
+        ("unresolved dependency", lambda p: p["dependencies"].append({"id": "missing", "version": "3.0.0", "artifact_hash": "0" * 64})),
+        ("self dependency", lambda p: p["dependencies"].append({"id": p["rule_pack_id"], "version": p["rule_pack_version"], "artifact_hash": "0" * 64})),
+        ("unpinned dependency", lambda p: p["dependencies"].append({"id": "fixture.ncd", "version": "3.0.0"})),
+        ("wrong dependency hash", lambda p: p["dependencies"].append({"id": "fixture.ncd", "version": "3.0.0", "artifact_hash": "0" * 64})),
+        ("unresolved guideline rule", lambda p: p["guideline_links"][0].update(rule_id="missing")),
+        ("unresolved guideline content", lambda p: p["guideline_links"][0].update(content_ids=["missing"])),
+        ("wrong index version", lambda p: p["guideline_index_ref"].update(version="9.0.0")),
     ]
     for label, mutate in mutations:
         bad = copy.deepcopy(bundle)
@@ -199,6 +328,7 @@ def self_test(bundle, checks):
         # Mirror shared fields so pair mismatches cannot mask their intended tests.
         for key in ("clinical_domain", "presentation_code", "terminology_bindings", "sources", "effective_date", "expires_at"):
             bad["knowledge_manifests"][0][key] = copy.deepcopy(bad["rule_packs"][0][key])
+        bad["knowledge_manifests"][0]["indexed_assets"] = copy.deepcopy(bad["rule_packs"][0]["source_assets"])
         refresh_hashes(bad)
         try:
             validate(bad, checks)
@@ -212,6 +342,79 @@ def self_test(bundle, checks):
     schema = {"$ref": "https://offline-clinical.invalid/schemas/rule_pack.schema.json#/$defs/concept"}
     checks["rule_pack.schema.json"].evolve(schema=schema).validate(concept)
     print(f"PASS: {len(mutations)} invalid mutations rejected; optional coding slot accepted.")
+    linked = copy.deepcopy(bundle)
+    target = linked["rule_packs"][1]
+    linked["rule_packs"][0]["dependencies"] = [{"id": target["rule_pack_id"], "version": target["rule_pack_version"], "artifact_hash": target["artifact_hash"]}]
+    refresh_hashes(linked)
+    validate(linked, checks)  # Shape only; this is not approved cross-domain clinical composition.
+    vocabulary = json.loads((HERE / "platform_contract.schema.json").read_text())
+    for key, definition in vocabulary["$defs"].items():
+        checker = checks["platform_contract.schema.json"].evolve(schema=definition)
+        for value in definition["enum"]:
+            checker.validate(value)
+        require(not checker.is_valid("undeclared_value"), f"Open enum: {key}")
+    for bad_ref in (
+        {"id": "fixture.model", "version": "1.0.0", "artifact_hash": "0" * 64, "ai_modality": "autonomous_diagnosis"},
+        {"id": "fixture.model", "version": "1.0.0", "ai_modality": "nlp_structuring"},
+    ):
+        bad = copy.deepcopy(bundle)
+        bad["knowledge_manifests"][0]["model_manifest_refs"] = [bad_ref]
+        refresh_hashes(bad)
+        require(not checks["clinical_bundle.schema.json"].is_valid(bad), "Invalid model reference accepted")
+    print(f"PASS: {len(vocabulary['$defs'])} closed vocabularies; pinned dependency accepted; unknown modality and unpinned model reference rejected.")
+    graph_mutations = [
+        ("bedside parsing", lambda i: i["build"].update(execution_location="clinic_node")),
+        ("missing extraction review", lambda i: i["build"].pop("extraction_review_ref")),
+        ("unbounded traversal", lambda i: i["lookup_limits"].update(max_hops=100)),
+        ("missing parent", lambda i: i["content_items"][0].update(parent_section_id="missing")),
+        ("wrong parent citation", lambda i: i["content_items"][1].update(parent_section_id="scenario")),
+        ("missing table cell", lambda i: i["content_items"][1]["table"]["rows"][0]["cells"].pop("maximum")),
+        ("changed table value", lambda i: i["content_items"][1]["table"]["rows"][0]["cells"].update(maximum="999")),
+        ("changed flowchart branch", lambda i: i["content_items"][2]["branches"][0].update(target_text="Safe to discharge")),
+        ("detached caption", lambda i: i["content_items"][5].update(caption_of="bounds")),
+        ("uncited relationship", lambda i: i["edges"][0].update(source_refs=[])),
+        ("unknown relationship", lambda i: i["edges"][0].update(relation="automatically_prescribe")),
+        ("unresolved graph endpoint", lambda i: i["edges"][0].update(to_node_id="missing")),
+        ("duplicate graph ID", lambda i: i["nodes"].append(copy.deepcopy(i["nodes"][0]))),
+        ("wrong graph content citation", lambda i: i["edges"][0].update(content_ids=["bounds"])),
+    ]
+    for label, mutate in graph_mutations:
+        bad = copy.deepcopy(bundle)
+        mutate(bad["knowledge_manifests"][0]["guideline_index"])
+        refresh_hashes(bad)
+        try:
+            validate(bad, checks)
+        except (ValueError, ValidationError):
+            pass
+        else:
+            raise AssertionError(f"Invalid guideline index accepted: {label}")
+    print(f"PASS: {len(graph_mutations)} invalid multimodal/graph mutations rejected; source table cells and flowchart labels checked.")
+    policy_mutations = [
+        ("missing RAG policy", lambda m: m.pop("rag_policy")),
+        ("missing pillar", lambda m: m["rag_policy"].pop("transparency")),
+        ("unapproved evidence", lambda m: m["rag_policy"]["evidence_grounding"].update(approved_pair_only=False)),
+        ("uncited claims", lambda m: m["rag_policy"]["evidence_grounding"].update(claim_citations_required=False)),
+        ("unsupported intermediate hops", lambda m: m["rag_policy"]["evidence_grounding"].update(all_hops_supported=False)),
+        ("no abstention", lambda m: m["rag_policy"]["evidence_grounding"].update(abstain_on_gap_or_conflict=False)),
+        ("no fallback", lambda m: m["rag_policy"]["evidence_grounding"].update(deterministic_fallback_required=False)),
+        ("missing prompt version", lambda m: m["rag_policy"]["consistency"]["configuration"].pop("prompt_template_version")),
+        ("AI safety authority", lambda m: m["rag_policy"]["consistency"].update(safety_fields_source="model")),
+        ("invented confidence", lambda m: m["rag_policy"]["transparency"].update(confidence_mode="model_probability")),
+        ("no human review", lambda m: m["rag_policy"]["transparency"].update(clinician_review_required=False)),
+        ("mutable audit", lambda m: m["rag_policy"]["transparency"].update(immutable_audit_required=False)),
+        ("changed content under same policy identity", lambda m: m["rag_policy"]["consistency"]["configuration"].update(ranking_version="different-unprovisioned-fixture")),
+    ]
+    for label, mutate in policy_mutations:
+        bad = copy.deepcopy(bundle)
+        mutate(bad["knowledge_manifests"][0])
+        refresh_hashes(bad)
+        try:
+            validate(bad, checks)
+        except (ValueError, ValidationError):
+            pass
+        else:
+            raise AssertionError(f"Invalid RAG policy accepted: {label}")
+    print(f"PASS: {len(policy_mutations)} invalid RAG policy mutations rejected; no runtime fairness claim is established.")
 
 
 def main():
@@ -219,9 +422,10 @@ def main():
     parser.add_argument("--self-test", action="store_true")
     args = parser.parse_args()
     checks = validators()
+    validate_vocabulary()
     bundle = json.loads((EXAMPLES / "multi_disease_bundle.json").read_text())
     validate(bundle, checks)
-    print("PASS: 3 Draft 2020-12 schemas; 2 synthetic packs and 2 manifests; hashes, citations, assets, bounds and graph references.")
+    print(f"PASS: {len(checks)} Draft 2020-12 schemas; shared documentation vocabulary; 2 synthetic pack/manifest/index sets; hashes, citations, assets, bounds, dependencies and graph references.")
     if args.self_test:
         self_test(bundle, checks)
     print("Reference verification only: no clinical approval, executable clinical engine or outcome benchmark is established.")

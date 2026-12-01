@@ -1,6 +1,6 @@
 # Synthetic fixture source — not a clinical guideline
 
-Version: fixture-1.0.0. Effective date for reproducible tests: 2026-11-30.
+Version: fixture-2.0.0. Effective date for reproducible tests: 2026-12-01.
 Authority: repository fixture authors; no clinical approval or deployment permission.
 
 All medication names, allergy relationships, multipliers, ranges, freshness limits and
@@ -58,3 +58,21 @@ would still be required. No real-drug cross-reactivity assertion is made.
 The local card, red-flag checklist and flowchart are synthetic read-only fixtures.
 They prove reference resolution only and cannot serve as deployment fallback content.
 Clinical deployments require separately approved emergency/undifferentiated cards.
+
+## G1
+
+Synthetic retrieval relationships, for both scenario fixtures only:
+
+- Fixture finding raises fixture red flag; that flag meets the fixture referral criterion.
+- Fixture condition is associated with fixture product A; product A belongs to fixture class A.
+- Fixture product A requires fixture adjustment review and has fixture contraindication review.
+- Fixture condition is investigated by a fixture lab concept. No actual test is recommended.
+- Fixture adjustment review is supported by the C1 table; fixture referral review is supported by the F1 flowchart.
+
+Each relationship is directed and limited to invented test entities. The graph conveys no
+clinical causality, dose, actual referral threshold or authority to act. The relationship
+diagram depicts product A → adjustment review → C1 source table. Its caption is
+“Synthetic product → adjustment → table; retrieval only.” Captions, parent sections,
+table cells and flowchart branches must stay linked to the original assets. Manual
+fixture transcription supplies extraction-review evidence for software checks only;
+no RAG framework, clinical reviewer or model validation is claimed to have run.

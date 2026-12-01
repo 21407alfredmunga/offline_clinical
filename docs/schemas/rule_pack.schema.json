@@ -1,17 +1,17 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://offline-clinical.invalid/schemas/rule_pack.schema.json",
-  "title": "Offline Clinical reference rule_pack v1",
-  "description": "Structural reference only. Schema validity is not clinical approval, terminology validation, signature verification or permission to deploy.",
+  "title": "Offline Clinical reference rule_pack v3",
+  "description": "Structural reference only. Pair with a knowledge_manifest carrying a versioned RAG fairness policy; retrieval never changes deterministic authority. Schema validity is not clinical approval, terminology validation, signature verification or permission to deploy.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "rule_pack_id", "rule_pack_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "title", "synthetic", "deployment_enabled", "approval_status", "approvals", "signature", "effective_date", "expires_at", "knowledge_manifest_ref", "applicability", "terminology_bindings", "sources", "inputs", "workflow_mode", "triage_decision_tree", "red_flags", "syndromic_pathways", "calculators", "allergy_rules", "source_assets", "stabilization_checklists", "handoff_templates", "supplemental_modules", "fallback_refs"],
+  "required": ["schema_version", "rule_pack_id", "rule_pack_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "title", "synthetic", "deployment_enabled", "approval_status", "approvals", "signature", "effective_date", "expires_at", "knowledge_manifest_ref", "applicability", "terminology_bindings", "sources", "inputs", "workflow_mode", "triage_decision_tree", "red_flags", "syndromic_pathways", "calculators", "allergy_rules", "source_assets", "stabilization_checklists", "handoff_templates", "supplemental_modules", "fallback_refs", "dependencies", "guideline_index_ref", "guideline_links"],
   "properties": {
-    "schema_version": {"const": "1.0.0"},
+    "schema_version": {"const": "3.0.0"},
     "rule_pack_id": {"$ref": "#/$defs/id"},
     "rule_pack_version": {"$ref": "#/$defs/version"},
     "artifact_hash": {"$ref": "#/$defs/hash"},
-    "clinical_domain": {"enum": ["emergency", "maternity", "infectious", "ncd", "pediatric", "general_primary_care"]},
+    "clinical_domain": {"$ref": "platform_contract.schema.json#/$defs/clinical_domain"},
     "presentation_code": {"$ref": "#/$defs/concept"},
     "facility_tier": {"$ref": "#/$defs/id"},
     "title": {"$ref": "#/$defs/text"},
@@ -23,6 +23,9 @@
     "effective_date": {"type": "string", "format": "date"},
     "expires_at": {"type": "string", "format": "date-time"},
     "knowledge_manifest_ref": {"$ref": "#/$defs/versionRef"},
+    "guideline_index_ref": {"$ref": "#/$defs/versionRef"},
+    "guideline_links": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["rule_id", "content_ids", "graph_node_ids", "graph_edge_ids"], "properties": {"rule_id": {"$ref": "#/$defs/id"}, "content_ids": {"$ref": "#/$defs/sourceRefs"}, "graph_node_ids": {"$ref": "#/$defs/sourceRefs"}, "graph_edge_ids": {"$ref": "#/$defs/sourceRefs"}}}},
+    "dependencies": {"type": "array", "uniqueItems": true, "items": {"$ref": "#/$defs/artifactRef"}, "description": "Complete offline rule_pack dependencies, pinned by ID/version/hash; acyclic and clinically approved for this scope. Empty means self-contained."},
     "applicability": {
       "type": "object", "additionalProperties": false,
       "required": ["population", "jurisdiction", "required_capabilities", "exclusions", "cross_domain_precedence"],
@@ -115,6 +118,10 @@
       "type": "object", "additionalProperties": false, "required": ["id", "version"],
       "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"$ref": "#/$defs/version"}}
     },
+    "artifactRef": {
+      "type": "object", "additionalProperties": false, "required": ["id", "version", "artifact_hash"],
+      "properties": {"id": {"$ref": "#/$defs/id"}, "version": {"$ref": "#/$defs/version"}, "artifact_hash": {"$ref": "#/$defs/hash"}}
+    },
     "approval": {
       "type": "object", "additionalProperties": false, "required": ["reviewer_id", "role", "approved_at", "evidence_ref"],
       "properties": {"reviewer_id": {"$ref": "#/$defs/id"}, "role": {"enum": ["clinical", "laboratory", "pharmacy", "institutional"]}, "approved_at": {"type": "string", "format": "date-time"}, "evidence_ref": {"$ref": "#/$defs/text"}}
@@ -147,14 +154,14 @@
     "node": {
       "oneOf": [
         {"type": "object", "additionalProperties": false, "required": ["node_id", "condition", "on_true", "on_false", "on_unknown", "source_refs"], "properties": {"node_id": {"$ref": "#/$defs/id"}, "condition": {"$ref": "#/$defs/condition"}, "on_true": {"$ref": "#/$defs/id"}, "on_false": {"$ref": "#/$defs/id"}, "on_unknown": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}},
-        {"type": "object", "additionalProperties": false, "required": ["node_id", "priority_band", "protocol_card_id", "source_refs"], "properties": {"node_id": {"$ref": "#/$defs/id"}, "priority_band": {"enum": ["clinical_critical", "clinical_time_sensitive", "operational", "routine"]}, "protocol_card_id": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}}
+        {"type": "object", "additionalProperties": false, "required": ["node_id", "priority_band", "protocol_card_id", "source_refs"], "properties": {"node_id": {"$ref": "#/$defs/id"}, "priority_band": {"$ref": "platform_contract.schema.json#/$defs/priority_band"}, "protocol_card_id": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}}
       ]
     },
     "redFlag": {
       "type": "object", "additionalProperties": false, "required": ["rule_id", "condition", "priority_band", "protocol_card_id", "source_refs"],
-      "properties": {"rule_id": {"$ref": "#/$defs/id"}, "condition": {"$ref": "#/$defs/condition"}, "priority_band": {"enum": ["clinical_critical", "clinical_time_sensitive"]}, "protocol_card_id": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+      "properties": {"rule_id": {"$ref": "#/$defs/id"}, "condition": {"$ref": "#/$defs/condition"}, "priority_band": {"$ref": "platform_contract.schema.json#/$defs/clinical_priority_band"}, "protocol_card_id": {"$ref": "#/$defs/id"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
     },
-    "stage": {"enum": ["clinical_evaluation", "investigation", "intervention", "resolution_referral_reporting"]},
+    "stage": {"$ref": "platform_contract.schema.json#/$defs/clinical_stage"},
     "pathway": {
       "type": "object", "additionalProperties": false, "required": ["pathway_id", "title", "steps", "source_refs"],
       "properties": {
@@ -207,7 +214,7 @@
     },
     "asset": {
       "type": "object", "additionalProperties": false, "required": ["asset_id", "kind", "local_path", "media_type", "checksum", "section", "source_refs"],
-      "properties": {"asset_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["protocol_card", "red_flag_checklist", "flowchart", "dosing_table", "reference_table"]}, "local_path": {"$ref": "#/$defs/text"}, "media_type": {"$ref": "#/$defs/text"}, "checksum": {"$ref": "#/$defs/hash"}, "section": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
+      "properties": {"asset_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["protocol_card", "red_flag_checklist", "flowchart", "dosing_table", "reference_table", "diagram", "text_excerpt"]}, "local_path": {"$ref": "#/$defs/text"}, "media_type": {"$ref": "#/$defs/text"}, "checksum": {"$ref": "#/$defs/hash"}, "section": {"$ref": "#/$defs/text"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
     },
     "template": {
       "type": "object", "additionalProperties": false, "required": ["template_id", "fields", "unknown_allowed", "source_refs"],
