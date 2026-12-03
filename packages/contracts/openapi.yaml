@@ -1,0 +1,576 @@
+openapi: 3.1.0
+info:
+  title: Clinic Edge application API
+  version: 0.0.1
+  description: >
+    Draft v0 contract for the clinic-node API. Routes marked `x-status: documented` appear in
+    docs/CONTRACTS.md; `x-status: proposed` routes are frontend proposals awaiting backend owners R3/R4.
+    Synthetic data only.
+
+    CSRF (proposed): the session cookie is `SameSite=Strict; HttpOnly; Secure`, and every mutation
+    requires the custom `Idempotency-Key` header, which forces a CORS preflight.
+
+    Logging rule: trace IDs and generic logs must never contain patient identifiers, search queries or
+    patient IDs (docs/CONTRACTS.md).
+  license:
+    name: Proprietary
+    identifier: LicenseRef-Proprietary
+servers:
+  - url: /api/v1
+security:
+  - sessionCookie: []
+tags:
+  - { name: sessions, description: "Sign-in, lock and patient context." }
+  - { name: patients, description: Patient search and profile. }
+  - { name: health, description: Node status. }
+paths:
+  /sessions:
+    post:
+      tags: [sessions]
+      operationId: createSession
+      summary: Sign in
+      x-status: proposed
+      description: >
+        Normative (proposed): the returned Session has `context_epoch: null` and `locked: false`; the client
+        must select a patient context via PUT /sessions/current/context. Login failure is 401
+        `invalid_credentials` with one generic detail; never distinguish unknown username from wrong password.
+        The server revokes any session presented in an incoming clinic_session cookie on POST /sessions;
+        a failed login also clears the cookie.
+        Open questions for R3/R4: (1) Lockout/rate-limit behaviour (code `rate_limited`, HTTP status?)
+        (2) Is a failed login audited without retaining the password? (3) Idempotency-Key on login: if
+        retained, the idempotency store must not persist credential material, and a replay must not mint a
+        new session. (4) Idle-lock timeout: exposed via Session or client config?
+      security: []
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [username, password]
+              properties:
+                username: { type: string }
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Signed in.
+          headers:
+            Set-Cookie:
+              description: "`clinic_session` cookie: HttpOnly; Secure; SameSite=Strict."
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /sessions/current:
+    get:
+      tags: [sessions]
+      operationId: getCurrentSession
+      summary: Current session
+      x-status: proposed
+      description: >
+        A locked session returns 200 with `locked: true` and `context_epoch: null` (proposed). A missing or
+        expired session is 401 `session_expired`. Open question for R3/R4: should the locked response omit
+        roles/capabilities?
+      responses:
+        '200':
+          description: Current session.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    delete:
+      tags: [sessions]
+      operationId: deleteCurrentSession
+      summary: Sign out
+      x-status: proposed
+      description: >
+        Open questions for R3/R4: confirm sign-out invalidates context_epoch and any emergency grant
+        server-side, and that it is idempotent when the session is already gone (204 vs 401).
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      responses:
+        '204': { description: Signed out. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+    patch:
+      tags: [sessions]
+      operationId: updateCurrentSession
+      summary: Change workspace mode
+      x-status: proposed
+      description: >
+        workspace_mode changes layout only, never permissions. Open questions for R3/R4: is it persisted per
+        user or per session? Is expected_version needed on the session?
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [workspace_mode]
+              properties:
+                workspace_mode: { $ref: '#/components/schemas/WorkspaceMode' }
+      responses:
+        '200':
+          description: Updated session.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /sessions/current/context:
+    put:
+      tags: [sessions]
+      operationId: setSessionContext
+      summary: Set the active patient/encounter context
+      x-status: proposed
+      description: >
+        Each successful call rotates context_epoch server-side, invalidating prior transient work and any
+        emergency grant. Open questions for R3/R4: who authorizes the patient (404/403 per patient rules)?
+        Is encounter_id validated against patient_id? Is null/null the "clear context" call?
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [patient_id, encounter_id]
+              properties:
+                patient_id: { type: [string, 'null'] }
+                encounter_id: { type: [string, 'null'] }
+      responses:
+        '200':
+          description: Context set; new epoch.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [context_epoch]
+                properties:
+                  context_epoch: { type: string }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/PatientNotAvailable' }
+        '404': { $ref: '#/components/responses/PatientNotAvailable' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /sessions/current/lock:
+    post:
+      tags: [sessions]
+      operationId: lockCurrentSession
+      summary: Lock the session (idle or manual)
+      x-status: documented
+      description: >
+        Locks the session, invalidates context and emergency access; PHI hidden and re-authentication required.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [reason]
+              properties:
+                reason: { type: string, enum: [idle, manual] }
+      responses:
+        '204': { description: Locked. }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /sessions/current/unlock:
+    post:
+      tags: [sessions]
+      operationId: unlockCurrentSession
+      summary: Unlock with local re-authentication
+      x-status: proposed
+      description: >
+        Normative (proposed): the returned Session has `locked: false` and `context_epoch: null`; the client
+        must re-select context via PUT /sessions/current/context. Unlock never restores an old emergency
+        grant. Wrong password is 401 `invalid_credentials`. Open questions for R3/R4: failed-attempt limits
+        (`rate_limited`)? Idempotency-Key on unlock: if retained, the idempotency store must not persist
+        credential material, and a replay must not mint a new session.
+      parameters:
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [password]
+              properties:
+                password: { type: string, format: password }
+      responses:
+        '200':
+          description: Unlocked.
+          headers:
+            Set-Cookie:
+              description: "`clinic_session` cookie: HttpOnly; Secure; SameSite=Strict."
+              schema: { type: string }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Session' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /patients/search:
+    post:
+      tags: [patients]
+      operationId: searchPatients
+      summary: Search patients
+      x-status: proposed
+      description: >
+        Requires capability patient.search. POST is used only to keep PHI out of URLs and access logs; the
+        operation is a safe, idempotent read and Idempotency-Key is not required (clients may send one;
+        ignored). Open questions for R3/R4: which fields does `query` match (name, local_clinic_id, alias
+        values)? Ordering? Is pagination beyond `limit` needed? Is each search audited as a PHI read, and is
+        birth_date in PatientSummary visible to all patient.search holders? Rule (proposed): search queries
+        and patient IDs must never appear in trace IDs or generic logs.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [query]
+              properties:
+                query: { type: string, minLength: 1, maxLength: 100 }
+                limit: { type: integer, minimum: 1, maximum: 50, default: 20 }
+      responses:
+        '200':
+          description: Matching patients.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items: { $ref: '#/components/schemas/PatientSummary' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '422': { $ref: '#/components/responses/ValidationError' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /patients/{id}/profile:
+    get:
+      tags: [patients]
+      operationId: getPatientProfile
+      summary: Versioned patient profile
+      x-status: documented
+      description: >
+        Authorized patient; optional encounter. A read is an audited PHI read. 403 and 404 both return
+        title "Not available" and must never reveal whether the patient exists. (proposed) The request must
+        carry `X-Context-Epoch`; if it differs from the session's current context_epoch, or the patient is
+        not the session's context patient, the response is 409 `stale_context`.
+      parameters:
+        - $ref: '#/components/parameters/ContextEpoch'
+        - name: id
+          in: path
+          required: true
+          schema: { type: string }
+        - name: encounter_id
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Patient profile.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PatientProfile' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/PatientNotAvailable' }
+        '404': { $ref: '#/components/responses/PatientNotAvailable' }
+        '409': { $ref: '#/components/responses/StaleContext' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+  /health:
+    get:
+      tags: [health]
+      operationId: getNodeHealth
+      summary: Clinic node health
+      x-status: proposed
+      description: >
+        Unauthenticated. Open questions for R3/R4: may an unauthenticated caller see hub_reachable and
+        last_hub_sync_at, or should detail require a session? Is this the endpoint the offline banner polls?
+      security: []
+      responses:
+        '200':
+          description: Node health.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/NodeHealth' }
+        '503': { $ref: '#/components/responses/Unavailable' }
+components:
+  securitySchemes:
+    sessionCookie:
+      type: apiKey
+      in: cookie
+      name: clinic_session
+      description: httpOnly session cookie; never readable from script.
+  parameters:
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      description: Client-generated key. Same key and payload returns the existing result; changed payload is rejected.
+      schema: { type: string, minLength: 1 }
+    ContextEpoch:
+      name: X-Context-Epoch
+      in: header
+      required: true
+      description: (proposed) The session's current context_epoch as last returned by the node.
+      schema: { type: string, minLength: 1 }
+  responses:
+    StaleContext:
+      description: >
+        (proposed) `X-Context-Epoch` mismatch or patient is not the session's context patient; code
+        `stale_context`. Client discards the response and re-selects context.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unauthorized:
+      description: >
+        Not signed in or session ended. Problem `code` is invalid_credentials (login/unlock), session_expired
+        (missing or expired session), or session_locked (locked session).
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Forbidden:
+      description: Denied.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    PatientNotAvailable:
+      description: >
+        Patient route denied (403) or missing (404). `title` is exactly "Not available"; the body must
+        never reveal whether the patient exists.
+      content:
+        application/problem+json:
+          schema:
+            allOf:
+              - $ref: '#/components/schemas/Problem'
+              - type: object
+                required: [title]
+                properties:
+                  title: { const: Not available }
+                  detail: false
+    ValidationError:
+      description: Validation failed.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+    Unavailable:
+      description: Unavailable dependency.
+      content:
+        application/problem+json:
+          schema: { $ref: '#/components/schemas/Problem' }
+  schemas:
+    Problem:
+      type: object
+      required: [status, code, title]
+      properties:
+        status: { type: integer }
+        code:
+          type: string
+          description: >
+            Open (not enum-enforced) list of known values: invalid_credentials, session_expired,
+            session_locked, forbidden, stale_context, not_available, validation_failed, node_unavailable, rate_limited.
+            Missing or expired session is 401 session_expired; locked session is 401 session_locked.
+        title: { type: string }
+        detail: { type: string }
+    Role:
+      type: string
+      enum: [nurse, clinical_officer, pharmacist, lab_tech, clinic_admin, county_viewer]
+    Capability:
+      type: string
+      description: Proposed set; not yet in CONTRACTS.md.
+      enum:
+        - patient.search
+        - triage.record
+        - emar.administer
+        - order.draft
+        - order.sign
+        - dispense
+        - specimen.manage
+        - lab.result.release
+        - report.read
+        - admin.node
+        - county.reports
+        - emergency_access.request
+        - audit.review
+    WorkspaceMode:
+      type: string
+      enum: [role, solo_shift]
+    Session:
+      type: object
+      required: [user_id, display_name, roles, capabilities, workspace_mode, physician_label, context_epoch, locked]
+      properties:
+        user_id: { type: string }
+        display_name: { type: string }
+        roles:
+          type: array
+          items: { $ref: '#/components/schemas/Role' }
+        capabilities:
+          type: array
+          items: { $ref: '#/components/schemas/Capability' }
+        workspace_mode: { $ref: '#/components/schemas/WorkspaceMode' }
+        physician_label:
+          type: boolean
+          description: Display label under clinical_officer; never a role.
+        context_epoch: { type: [string, 'null'] }
+        locked:
+          type: boolean
+          description: (proposed) True when the session is locked; context_epoch is then null.
+    PatientSummary:
+      type: object
+      description: Proposed search row; subset of PatientProfile fields.
+      required: [patient_id, full_name, birth_date, birth_date_precision, sex, local_clinic_id]
+      properties:
+        patient_id: { type: string }
+        full_name: { type: string }
+        birth_date: { type: [string, 'null'], format: date }
+        birth_date_precision: { type: string, enum: [exact, estimated, unknown] }
+        sex: { $ref: '#/components/schemas/Sex' }
+        local_clinic_id: { type: string }
+    Sex:
+      type: string
+      enum: [female, male, other, unknown]
+    FactStatus:
+      type: string
+      enum: [active, confirmed_absent, not_assessed, unknown, stale]
+    Fact:
+      type: object
+      required: [status, recorded_at]
+      properties:
+        status: { $ref: '#/components/schemas/FactStatus' }
+        recorded_at: { type: [string, 'null'], format: date-time }
+    Freshness:
+      type: object
+      required: [local_committed_at, last_hub_sync_at, outbox_pending_count, sync_conflict_count, clock_uncertain]
+      properties:
+        local_committed_at: { type: [string, 'null'], format: date-time }
+        last_hub_sync_at: { type: [string, 'null'], format: date-time }
+        outbox_pending_count: { type: integer, minimum: 0 }
+        sync_conflict_count: { type: integer, minimum: 0 }
+        clock_uncertain: { type: boolean }
+    NodeHealth:
+      type: object
+      required: [node, hub_reachable, last_hub_sync_at, read_only]
+      properties:
+        node: { type: string, enum: [ok, degraded] }
+        hub_reachable: { type: boolean }
+        last_hub_sync_at: { type: [string, 'null'], format: date-time }
+        read_only: { type: boolean }
+    PatientProfile:
+      type: object
+      required:
+        - patient_id
+        - version
+        - full_name
+        - birth_date
+        - birth_date_precision
+        - age_years
+        - sex
+        - local_clinic_id
+        - identity_aliases
+        - external_referral_ids
+        - encounter
+        - source_versions
+        - allergy_revision
+        - weight
+        - pregnancy
+        - allergies
+        - conditions
+        - red_flags
+        - freshness
+      properties:
+        patient_id: { type: string }
+        version: { type: integer, minimum: 0 }
+        full_name: { type: string }
+        birth_date: { type: [string, 'null'], format: date }
+        birth_date_precision: { type: string, enum: [exact, estimated, unknown] }
+        age_years: { type: [number, 'null'] }
+        sex: { $ref: '#/components/schemas/Sex' }
+        local_clinic_id: { type: string }
+        identity_aliases:
+          type: array
+          items:
+            type: object
+            required: [system, value, reconciliation_status]
+            properties:
+              system: { type: string }
+              value: { type: string }
+              reconciliation_status: { type: string, enum: [linked, conflict, pending] }
+        external_referral_ids:
+          type: array
+          items: { type: string }
+        encounter:
+          type: [object, 'null']
+          required: [encounter_id, version, editable]
+          properties:
+            encounter_id: { type: string }
+            version: { type: integer, minimum: 0 }
+            editable: { type: boolean }
+        source_versions:
+          type: object
+          additionalProperties: { type: integer, minimum: 0 }
+        allergy_revision: { type: integer, minimum: 0 }
+        weight:
+          allOf:
+            - $ref: '#/components/schemas/Fact'
+            - type: object
+              required: [value_kg]
+              properties:
+                value_kg: { type: [number, 'null'] }
+        pregnancy:
+          allOf:
+            - $ref: '#/components/schemas/Fact'
+            - type: object
+              required: [phase, gestational_weeks]
+              properties:
+                phase: { type: [string, 'null'], enum: [pregnant, postpartum, null] }
+                gestational_weeks: { type: [integer, 'null'], minimum: 0 }
+        allergies:
+          type: object
+          required: [active_count, flags, list_status]
+          properties:
+            active_count: { type: integer, minimum: 0 }
+            flags:
+              type: array
+              items:
+                type: object
+                required: [substance, criticality, status]
+                properties:
+                  substance: { type: string }
+                  criticality: { type: string, enum: [high, low, unknown] }
+                  status: { $ref: '#/components/schemas/FactStatus' }
+            list_status: { $ref: '#/components/schemas/FactStatus' }
+        conditions:
+          type: array
+          items:
+            type: object
+            required: [display, status]
+            properties:
+              display: { type: string }
+              status: { $ref: '#/components/schemas/FactStatus' }
+        red_flags:
+          type: array
+          items:
+            type: object
+            required: [display, evidence]
+            properties:
+              display: { type: string }
+              evidence: { type: string }
+        freshness: { $ref: '#/components/schemas/Freshness' }
