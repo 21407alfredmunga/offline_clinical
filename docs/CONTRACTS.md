@@ -133,7 +133,7 @@ Evaluations record `evaluation_time`, clock uncertainty, normalized inputs/units
 
 Schema v3 retains explicit `dependencies` on every pack and `model_manifest_refs` on every manifest, including empty arrays, and requires the multimodal/graph links below. Pack dependencies are `{id, version, artifact_hash}` references to other `rule_pack` entries in the same complete offline bundle, with one version per ID, no cycles, exact hashes and compatible approval/applicability; dependency inclusion never expands clinical scope. Model references add `ai_modality` to that reference shape; they do not contain weights or authorize inference. Empty model references disable AI for that manifest without disabling rules or sources. Model payload/signature/clinical validation remains a separate activation gate. V1/v2 bundles must be explicitly migrated and rehashed/reviewed; changing a version label cannot provide missing evidence or approvals.
 
-`fallback_refs` identifies `protocol_card_id`, `red_flag_checklist_id` and `source_asset_ids` under an applicable approved artifact pair. Resolution uses structured presentation/population/tier facts and approved precedence, never generated text or similarity rank. If a specific match is absent/conflicting, resolve the separately approved general emergency/undifferentiated fallback, identify its scope limitation and withhold unsupported calculations. No eligible fallback means a deployment/content gate failure; show the provisioned downtime reference and escalation route without inventing guidance.
+`fallback_refs` requires `access_path = deterministic_asset_id` and identifies `protocol_card_id`, `red_flag_checklist_id` and at least two distinct `source_asset_ids` under an applicable approved artifact pair. Semantic validation resolves both a flowchart and dosing table; every fallback, including an excluded calculator's, must work without graph/vector stores or AI. Resolution uses structured presentation/population/tier facts and approved precedence, never generated text or similarity rank. If a specific match is absent/conflicting, resolve the separately approved general emergency/undifferentiated fallback, identify its scope limitation and withhold unsupported calculations. No eligible fallback means a deployment/content gate failure; show the provisioned downtime reference and escalation route without inventing guidance.
 
 ## Multimodal guideline index and evidence paths
 
@@ -151,6 +151,24 @@ The RAG-Anything indexing pattern produces a reviewed `guideline_index` inside e
 Build eligible dependency evidence into a scoped index under explicit clinical approval; never union graphs at runtime merely because codes/text match. IDs are qualified by pack ID/version and index ID/version when multiple packs are searched. Scope/approval/expiry filters apply to every edge, source and content item; visited sets bound graph cycles (clinical triage dependency graphs remain acyclic). Direction/polarity cannot be reversed or discarded. Traversal retrieves evidence; it cannot derive a new clinical rule, complete a task or authorize a dose.
 
 Each clinician-visible claim carries an evidence reference with `claim_id`, pack/manifest/index hashes, source IDs, ordered path edge IDs and content locators. A table citation identifies `content_id`, `row_id`, `column_id`; a visual citation identifies `content_id` and `branch_id` where applicable, with parent section and original asset. Review must establish support for each edge and the whole claim, not merely endpoint existence. Render originals alongside prose; contradictory/missing/expired evidence or a traversal cutoff returns an explicit incomplete/abstained result with existing `fallback_refs`. Doses remain deterministic fields. The new artifact fields do not change the seven assistant intents or five modalities.
+
+## Embedded guideline storage contract
+
+Each `knowledge_manifest.retrieval` requires `storage_contract`, covered by the manifest hash and validated in [knowledge_manifest.schema.json](schemas/knowledge_manifest.schema.json). It is backend-neutral; engine selection and compiled-file/runtime hashes belong in deployment evidence. The unreleased v3 format now requires this contract and `fallback_refs.access_path`; older draft v3 bundles need explicit update, rehash and review, never runtime defaults. No table, resource, assistant route, AI modality or role changes.
+
+| Field | Required value / meaning |
+| --- | --- |
+| `scope` | `approved_guideline_retrieval`; only reviewed guideline relationships, sources and retrieval identifiers |
+| `access_mode` | `prebuilt_read_only`; heavy parsing/construction remains off-node; application-owned fixed parameterized queries only |
+| `patient_data_allowed` | `false`; no chart, transcript, image, patient feature or durable patient-specific retrieval context in graph storage/caches |
+| `clinical_authority` | `false`; no clinical/EHR source-of-truth or deterministic safety-rule execution |
+| `model_generated_queries_allowed` | `false`; no model-supplied Cypher/SQL, arbitrary tool invocation or graph mutation |
+| `shared_background_budget_bytes` | `1073741824` (1 GiB), shared node-wide across sync, all retrieval indexes/caches and background work; not a per-pack or graph-only allocation |
+| `failure_behavior` | `deterministic_fallback`; exact approved cards/checklists/flowcharts/tables remain independent of graph startup, recovery and query success |
+
+Relate by Neo4j, in-process adjacency and SQLite relational adapters implement this same boundary. Application authorization and scope filters apply before and at every hop. Request context contains only minimum approved concept/filter identifiers, current artifact hashes and enforced lookup limits; response context contains existing claim/path/content locators or explicit incomplete/unavailable status. It introduces no new clinical state enum. Ephemeral lookup context expires with its request and never becomes a patient memory graph. Fixed read queries and OS/process restrictions must enforce the declared contract; JSON constants alone cannot do so.
+
+On installation, verify the compiled artifact against the approved canonical index and pin both hashes plus engine/adapter/build versions. On restart/partial activation, use a complete verified bundle generation, quarantine corrupt optional indexes and keep clinical PostgreSQL recovery independent. Record candidate RAM/latency/source parity and UPS/brownout evidence before choosing a backend under [D41](DECISIONS.md#embedded-graph-storage-decision--2026-12-03).
 
 ## RAG fairness policy and response provenance
 

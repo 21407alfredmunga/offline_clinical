@@ -25,9 +25,25 @@
     "guideline_index": {"$ref": "guideline_index.schema.json"},
     "rag_policy": {"$ref": "rag_policy.schema.json"},
     "model_manifest_refs": {"type": "array", "uniqueItems": true, "items": {"type": "object", "additionalProperties": false, "required": ["id", "version", "artifact_hash", "ai_modality"], "properties": {"id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "version": {"$ref": "rule_pack.schema.json#/$defs/version"}, "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"}, "ai_modality": {"$ref": "platform_contract.schema.json#/$defs/ai_modality"}}}, "description": "Optional AI artifact references, never model approval or executable authority. Empty disables AI for this manifest; deterministic content remains usable."},
-    "retrieval": {"type": "object", "additionalProperties": false, "required": ["exact_asset_lookup", "lexical_index_version", "vector_index_version", "graph_version"], "properties": {"exact_asset_lookup": {"const": true}, "lexical_index_version": {"type": ["string", "null"]}, "vector_index_version": {"type": ["string", "null"]}, "graph_version": {"type": ["string", "null"]}}},
+    "retrieval": {"type": "object", "additionalProperties": false, "required": ["exact_asset_lookup", "lexical_index_version", "vector_index_version", "graph_version", "storage_contract"], "properties": {"exact_asset_lookup": {"const": true}, "lexical_index_version": {"type": ["string", "null"]}, "vector_index_version": {"type": ["string", "null"]}, "graph_version": {"type": ["string", "null"]}, "storage_contract": {"$ref": "#/$defs/storageContract"}}},
     "approvals": {"$ref": "rule_pack.schema.json#/properties/approvals"},
     "signature": {"$ref": "rule_pack.schema.json#/properties/signature"}
+  },
+  "$defs": {
+    "storageContract": {
+      "type": "object", "additionalProperties": false,
+      "required": ["scope", "access_mode", "patient_data_allowed", "clinical_authority", "model_generated_queries_allowed", "shared_background_budget_bytes", "failure_behavior"],
+      "properties": {
+        "scope": {"const": "approved_guideline_retrieval"},
+        "access_mode": {"const": "prebuilt_read_only"},
+        "patient_data_allowed": {"const": false},
+        "clinical_authority": {"const": false},
+        "model_generated_queries_allowed": {"const": false},
+        "shared_background_budget_bytes": {"const": 1073741824},
+        "failure_behavior": {"const": "deterministic_fallback"}
+      },
+      "description": "Backend-neutral constraints, not a selected or benchmarked engine. The 1 GiB limit is shared node-wide by sync, all retrieval indexes/caches and background work, never allocated per pack. PostgreSQL remains authoritative for clinical records; graph storage cannot execute safety rules."
+    }
   },
   "allOf": [
     {"if": {"properties": {"synthetic": {"const": true}}}, "then": {"properties": {"deployment_enabled": {"const": false}, "approval_status": {"const": "draft"}, "approvals": {"maxItems": 0}, "signature": {"type": "null"}}}},

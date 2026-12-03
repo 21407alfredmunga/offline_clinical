@@ -91,6 +91,32 @@ This change set preserves the existing expanded-scope work and completes its ref
 | [schemas/README.md](schemas/README.md), [validate_examples.py](schemas/validate_examples.py) | Offline validation, migration/activation limits, cross-file vocabulary and negative dependency/index/policy checks |
 | [multi_disease_bundle.json](schemas/examples/multi_disease_bundle.json), [synthetic-guideline.md](schemas/examples/synthetic-guideline.md), [synthetic-relationships.svg](schemas/examples/synthetic-relationships.svg) | Disabled acute maternity and chronic NCD fixtures with fictional bounded calculators/allergy rules, source-linked graph/visual evidence and identical versioned RAG policies |
 
+## Embedded graph storage decision — 2026-12-03
+
+**D41 — evaluation boundary accepted; engine selection open.** R4 is accountable, with R5 implementing comparable adapters, R3 verifying clinical/source boundaries and R1/R2 verifying fallback usability. Compare Relate by Neo4j, in-process adjacency and SQLite relational indexing against identical approved graphs and queries. No engine has been installed, benchmarked or selected by this specification update.
+
+All candidates are limited to pre-built read-only guideline/retrieval artifacts in the existing shared 1 GiB background allocation. PostgreSQL remains authoritative for atomic clinical records and deterministic rules remain authoritative for safety. No patient memory graph, model-generated query, autonomous graph mutation, bedside parser or new role/table/route is introduced. The unreleased v3 schemas now require manifest `retrieval.storage_contract` and pack `fallback_refs.access_path`; both disabled fixture pairs have been explicitly updated and rehashed.
+
+Selection requires the [RAM/latency/UPS-brownout comparison](TESTING.md#embedded-graph-store-selection-gate), source/path parity, cold-load/recovery limits, read-only enforcement and independently accessible exact source assets. Record maximum supported installed pack volume, pinned runtime/adapter/build/file-format versions, licensing, failures and recovery procedure. If no candidate passes, leave graph retrieval disabled while deterministic care and exact sources remain available. Clinical approval and comparative decision/charting evidence remain separate gates.
+
+## Specification changelog — 2026-12-03
+
+Preserved the existing all-disease EHR, non-linear workflows, safety, interoperability, security and governed AI specifications; completed the missing embedded-store evaluation and strengthened reference checks. These changes do not claim measured clinical benefit.
+
+| Updated files | Change |
+| --- | --- |
+| [README.md](../README.md), [SCOPE.md](SCOPE.md), [ROADMAP.md](ROADMAP.md) | Explicit unselected graph store, guideline-only scope and comparison/recovery dependencies |
+| [ARCHITECTURE.md](ARCHITECTURE.md), [AI.md](AI.md) | Candidate comparison, shared memory/isolation boundary, durable index activation/recovery and lean monitoring |
+| [TEAM.md](TEAM.md), [CLINICAL_CONTENT.md](CLINICAL_CONTENT.md) | R4/R5/R3 and external-review ownership, source parity and independent fallback requirements |
+| [CONTRACTS.md](CONTRACTS.md), [UI.md](UI.md) | Manifest storage contract, exact fallback access and consistent source access during retrieval failure |
+| [TESTING.md](TESTING.md) | Store fidelity, RAM, latency, cancellation, clinical continuity and UPS/brownout gates linked to outcome trials |
+| [rule_pack.schema.json](schemas/rule_pack.schema.json), [knowledge_manifest.schema.json](schemas/knowledge_manifest.schema.json) | Required exact fallback access with distinct visual references and backend-neutral read-only storage constraints |
+| [multi_disease_bundle.json](schemas/examples/multi_disease_bundle.json) | Rehashed synthetic acute maternity/emergency and chronic NCD pairs with the new contracts; still disabled |
+| [validate_examples.py](schemas/validate_examples.py), [schemas/README.md](schemas/README.md) | Six-domain structural reuse, unsafe storage/fallback negative cases and draft migration/verification limits |
+| [DECISIONS.md](DECISIONS.md) | D41, this changelog and unresolved selection evidence |
+
+Reference verification: all six schemas, both synthetic pairs, six-domain structural reuse, 23 closed vocabularies and negative safety/index/storage/policy cases pass `validate_examples.py --self-test`. Local Markdown links and `git diff --check` also pass. These are reference checks only; clinical safety accuracy, timing, model behavior and hardware/power gates remain unexecuted.
+
 ## Clarifications since the baseline
 
 - Use GraphRAG for approved-knowledge retrieval and HL7 FHIR R4 for interoperability through the hub adapter/server.
@@ -108,6 +134,7 @@ This change set preserves the existing expanded-scope work and completes its ref
 | Device CPU/SSD/OS, UPS and spare-node access | R4 | Week 1 |
 | Dependency versions, model artifacts and runtime compatibility | R1–R5 by layer | Week 1 |
 | Measured usable RAM, protected clinical allocation/AI cap, unload/load peaks, queue deadlines and admission thresholds on the 16 GB device | R4/R5 | Week-one benchmark; before AI activation |
+| D41: Relate by Neo4j versus in-process/SQLite indexing; pinned runtime/license/file format, read-only enforcement, full-pack RAM/cold-load/latency, brownout/partial-activation recovery and source parity | R4 accountable; R5 adapters, R3 source/safety contract, R1/R2 fallback usability | Before graph-store selection/activation; measured evidence required |
 | UPS shutdown reserve, PostgreSQL/checkpoint tuning, disk warning/critical thresholds and protected WAL reserve | R4 + operational owner | Before durability acceptance |
 | Facility-tier/capability vocabulary, cross-domain precedence, calculator input freshness and approved exclusions/urgent-referral exceptions | R3 + external approvers | Before affected pack activation |
 | Pack review/expiry/revocation policy, offline revocation limits, signing-key custody and compatible rollback policy | R3/R5/R4 + institution | Before pack distribution/activation |

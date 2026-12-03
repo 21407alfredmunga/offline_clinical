@@ -6,7 +6,7 @@
       "schema_version": "3.0.0",
       "rule_pack_id": "fixture.mat",
       "rule_pack_version": "3.0.0",
-      "artifact_hash": "aba4d100c20be246879da5b8f6770711ff43e5365ef410ed29283f4fd580572d",
+      "artifact_hash": "f2539ff778c9dd8eefa843b43e4fd3afb6301255d814693113d1e12f1369d631",
       "clinical_domain": "maternity",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -1008,6 +1008,7 @@
       ],
       "supplemental_modules": [],
       "fallback_refs": {
+        "access_path": "deterministic_asset_id",
         "protocol_card_id": "card",
         "red_flag_checklist_id": "flags",
         "source_asset_ids": [
@@ -1081,7 +1082,7 @@
       "schema_version": "3.0.0",
       "rule_pack_id": "fixture.ncd",
       "rule_pack_version": "3.0.0",
-      "artifact_hash": "f5e7445c0aaf6ea3b50b461e8faac16a91e333cbd03bf08912c211e6b11c56a5",
+      "artifact_hash": "c9ea35afab57a22bfaf8735d0ca9bca9f047f72294568c910a92fba9d422454a",
       "clinical_domain": "ncd",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -2083,6 +2084,7 @@
       ],
       "supplemental_modules": [],
       "fallback_refs": {
+        "access_path": "deterministic_asset_id",
         "protocol_card_id": "card",
         "red_flag_checklist_id": "flags",
         "source_asset_ids": [
@@ -2158,7 +2160,7 @@
       "schema_version": "3.0.0",
       "knowledge_manifest_id": "fixture.mat.knowledge",
       "knowledge_manifest_version": "3.0.0",
-      "artifact_hash": "febc753a52ef851b07f7435fdef06560b8d482d8c0c51e666569751e7e2d1aed",
+      "artifact_hash": "dde7e6d22861158db27853e185b0160629bb11f11cc768918f2e8b0eff25ac82",
       "clinical_domain": "maternity",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -2189,7 +2191,7 @@
       "rule_pack_ref": {
         "id": "fixture.mat",
         "version": "3.0.0",
-        "artifact_hash": "aba4d100c20be246879da5b8f6770711ff43e5365ef410ed29283f4fd580572d"
+        "artifact_hash": "f2539ff778c9dd8eefa843b43e4fd3afb6301255d814693113d1e12f1369d631"
       },
       "terminology_bindings": {
         "icd-10": {
@@ -2380,7 +2382,16 @@
         "exact_asset_lookup": true,
         "lexical_index_version": null,
         "vector_index_version": null,
-        "graph_version": "1.0.0"
+        "graph_version": "1.0.0",
+        "storage_contract": {
+          "scope": "approved_guideline_retrieval",
+          "access_mode": "prebuilt_read_only",
+          "patient_data_allowed": false,
+          "clinical_authority": false,
+          "model_generated_queries_allowed": false,
+          "shared_background_budget_bytes": 1073741824,
+          "failure_behavior": "deterministic_fallback"
+        }
       },
       "approvals": [],
       "signature": null,
@@ -2889,7 +2900,7 @@
       "schema_version": "3.0.0",
       "knowledge_manifest_id": "fixture.ncd.knowledge",
       "knowledge_manifest_version": "3.0.0",
-      "artifact_hash": "60fc9eac439096206ea436608d0ad26dccc96897419c198dcd792037d6868532",
+      "artifact_hash": "bbfa652f557a928e999650cc7331fe2946b15dcb11f12e585672320ecec5d658",
       "clinical_domain": "ncd",
       "presentation_code": {
         "primary_system": "http://hl7.org/fhir/sid/icd-10",
@@ -2920,7 +2931,7 @@
       "rule_pack_ref": {
         "id": "fixture.ncd",
         "version": "3.0.0",
-        "artifact_hash": "f5e7445c0aaf6ea3b50b461e8faac16a91e333cbd03bf08912c211e6b11c56a5"
+        "artifact_hash": "c9ea35afab57a22bfaf8735d0ca9bca9f047f72294568c910a92fba9d422454a"
       },
       "terminology_bindings": {
         "icd-10": {
@@ -3111,7 +3122,16 @@
         "exact_asset_lookup": true,
         "lexical_index_version": null,
         "vector_index_version": null,
-        "graph_version": "1.0.0"
+        "graph_version": "1.0.0",
+        "storage_contract": {
+          "scope": "approved_guideline_retrieval",
+          "access_mode": "prebuilt_read_only",
+          "patient_data_allowed": false,
+          "clinical_authority": false,
+          "model_generated_queries_allowed": false,
+          "shared_background_budget_bytes": 1073741824,
+          "failure_behavior": "deterministic_fallback"
+        }
       },
       "approvals": [],
       "signature": null,

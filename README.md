@@ -48,7 +48,7 @@ The [documentation index](docs/README.md) links clinical-content, AI, security, 
 | Intent routing | Qwen3-1.7B |
 | Additional advisory models | Task-specific NLP/OCR, image and predictive artifacts remain unselected/unapproved; all share governed resource and review contracts |
 | Orchestration | Local LangGraph with restricted typed tools |
-| Retrieval | GraphRAG over approved document packs, with SQLite FTS5 and vector similarity |
+| Retrieval | GraphRAG over approved document packs, with SQLite FTS5 and vector similarity; embedded graph store unselected pending [Relate/in-process/relational comparison](docs/AI.md#embedded-graph-storage-evaluation) |
 | Packaging/interoperability | Planned Docker Compose, sync gateway and HL7 FHIR R4 hub adapter for interoperability |
 
 Exact versions, model artifacts and runtime compatibility must be frozen after the week-one benchmark. See [AI design](docs/AI.md).

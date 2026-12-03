@@ -225,8 +225,9 @@
       "properties": {"module_id": {"$ref": "#/$defs/id"}, "kind": {"enum": ["order_sets", "interaction_rules", "critical_result_rules", "care_gaps", "workflow_priority", "documentation_templates"]}, "version": {"$ref": "#/$defs/version"}, "artifact_hash": {"$ref": "#/$defs/hash"}, "source_refs": {"$ref": "#/$defs/sourceRefs"}}
     },
     "fallback": {
-      "type": "object", "additionalProperties": false, "required": ["protocol_card_id", "red_flag_checklist_id", "source_asset_ids"],
-      "properties": {"protocol_card_id": {"$ref": "#/$defs/id"}, "red_flag_checklist_id": {"$ref": "#/$defs/id"}, "source_asset_ids": {"$ref": "#/$defs/sourceRefs"}}
+      "type": "object", "additionalProperties": false, "required": ["access_path", "protocol_card_id", "red_flag_checklist_id", "source_asset_ids"],
+      "properties": {"access_path": {"const": "deterministic_asset_id"}, "protocol_card_id": {"$ref": "#/$defs/id"}, "red_flag_checklist_id": {"$ref": "#/$defs/id"}, "source_asset_ids": {"allOf": [{"$ref": "#/$defs/sourceRefs"}, {"minItems": 2}]}},
+      "description": "Exact local asset lookup independent of AI and graph/vector stores. Semantic validation must resolve both an original flowchart and dosing table, plus the protocol card and red-flag checklist."
     }
   }
 }

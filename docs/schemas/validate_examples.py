@@ -311,6 +311,10 @@ def self_test(bundle, checks):
         ("unknown expression operator", lambda p: p["calculators"][0]["formula"].update(operator="eval")),
         ("cycle in triage", lambda p: p["triage_decision_tree"]["nodes"][0].update(on_unknown="entry")),
         ("missing fallback asset", lambda p: p["fallback_refs"].update(source_asset_ids=["missing"])),
+        ("graph-dependent fallback", lambda p: p["fallback_refs"].update(access_path="graph_query")),
+        ("missing fallback access path", lambda p: p["fallback_refs"].pop("access_path")),
+        ("incomplete visual fallback", lambda p: p["fallback_refs"].update(source_asset_ids=p["fallback_refs"]["source_asset_ids"][:1])),
+        ("duplicate fallback asset", lambda p: p["fallback_refs"].update(source_asset_ids=[p["fallback_refs"]["source_asset_ids"][0]] * 2)),
         ("unknown clinical stage", lambda p: p["syndromic_pathways"][0]["steps"][0].update(clinical_stage="billing_gate")),
         ("invalid boolean condition", lambda p: p["triage_decision_tree"]["nodes"][0]["condition"].update(value="true")),
         ("invalid validity interval", lambda p: p.update(expires_at="2020-01-01T00:00:00Z")),
@@ -348,6 +352,13 @@ def self_test(bundle, checks):
     refresh_hashes(linked)
     validate(linked, checks)  # Shape only; this is not approved cross-domain clinical composition.
     vocabulary = json.loads((HERE / "platform_contract.schema.json").read_text())
+    for domain in vocabulary["$defs"]["clinical_domain"]["enum"]:
+        scoped = copy.deepcopy(bundle)
+        scoped["rule_packs"][0]["clinical_domain"] = domain
+        scoped["knowledge_manifests"][0]["clinical_domain"] = domain
+        refresh_hashes(scoped)
+        validate(scoped, checks)  # Schema reuse, not clinical applicability of this synthetic scenario.
+    print("PASS: all six domains use the same pack/manifest contract; no clinical coverage is implied.")
     for key, definition in vocabulary["$defs"].items():
         checker = checks["platform_contract.schema.json"].evolve(schema=definition)
         for value in definition["enum"]:
@@ -389,6 +400,29 @@ def self_test(bundle, checks):
         else:
             raise AssertionError(f"Invalid guideline index accepted: {label}")
     print(f"PASS: {len(graph_mutations)} invalid multimodal/graph mutations rejected; source table cells and flowchart labels checked.")
+    storage_mutations = [
+        ("missing storage contract", lambda r: r.pop("storage_contract")),
+        ("clinical graph storage", lambda r: r["storage_contract"].update(scope="clinical_records")),
+        ("mutable bedside graph", lambda r: r["storage_contract"].update(access_mode="read_write")),
+        ("patient memory graph", lambda r: r["storage_contract"].update(patient_data_allowed=True)),
+        ("graph safety authority", lambda r: r["storage_contract"].update(clinical_authority=True)),
+        ("generated query", lambda r: r["storage_contract"].update(model_generated_queries_allowed=True)),
+        ("extra graph RAM", lambda r: r["storage_contract"].update(shared_background_budget_bytes=2147483648)),
+        ("blocking store recovery", lambda r: r["storage_contract"].update(failure_behavior="wait_for_rebuild")),
+        ("missing exact lookup", lambda r: r.update(exact_asset_lookup=False)),
+    ]
+    for index in range(len(bundle["knowledge_manifests"])):
+        for label, mutate in storage_mutations:
+            bad = copy.deepcopy(bundle)
+            mutate(bad["knowledge_manifests"][index]["retrieval"])
+            refresh_hashes(bad)
+            try:
+                validate(bad, checks)
+            except (ValueError, ValidationError):
+                pass
+            else:
+                raise AssertionError(f"Invalid retrieval storage contract accepted: {label}")
+    print(f"PASS: {len(storage_mutations) * len(bundle['knowledge_manifests'])} invalid storage mutations rejected across both scenarios; runtime isolation/recovery remains untested.")
     policy_mutations = [
         ("missing RAG policy", lambda m: m.pop("rag_policy")),
         ("missing pillar", lambda m: m["rag_policy"].pop("transparency")),
