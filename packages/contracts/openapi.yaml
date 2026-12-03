@@ -10,6 +10,8 @@ info:
     CSRF (proposed): the session cookie is `SameSite=Strict; HttpOnly; Secure`, and every mutation
     requires the custom `Idempotency-Key` header, which forces a CORS preflight.
 
+    Normative (proposed): The node MUST enforce its own idle timeout and treat a session as locked after <policy> of inactivity, independent of the client.
+
     Logging rule: trace IDs and generic logs must never contain patient identifiers, search queries or
     patient IDs (docs/CONTRACTS.md).
   license:
@@ -172,6 +174,8 @@ paths:
       x-status: documented
       description: >
         Locks the session, invalidates context and emergency access; PHI hidden and re-authentication required.
+        Normative (proposed): The node MUST enforce its own idle timeout and treat a session as locked after <policy> of inactivity, independent of the client.
+        The client retries this call with backoff after a failure, so it must be idempotent.
       parameters:
         - $ref: '#/components/parameters/IdempotencyKey'
       requestBody:

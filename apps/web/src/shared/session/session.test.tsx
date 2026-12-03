@@ -252,22 +252,22 @@ describe('lock flag survives a failed lock POST', () => {
     await signIn('nurse1', 'demo')
     setNodeDown(true)
     await lock('manual')
-    expect(sessionStorage.getItem('ce.locked')).toBe('1')
+    expect(localStorage.getItem('ce.locked')).toBe('1')
     setNodeDown(false)
     __resetSessionForTests() // simulates reload: memory gone
-    sessionStorage.setItem('ce.locked', '1')
+    localStorage.setItem('ce.locked', '1')
     await bootstrap()
     expect(getSessionStatus()).toBe('locked')
   })
   test('flag cleared after unlock and on sign-out', async () => {
     await signIn('nurse1', 'demo')
     await lock('manual')
-    expect(sessionStorage.getItem('ce.locked')).toBe('1')
+    expect(localStorage.getItem('ce.locked')).toBe('1')
     await unlock('demo')
-    expect(sessionStorage.getItem('ce.locked')).toBeNull()
+    expect(localStorage.getItem('ce.locked')).toBeNull()
     await lock('manual')
     await signOut()
-    expect(sessionStorage.getItem('ce.locked')).toBeNull()
+    expect(localStorage.getItem('ce.locked')).toBeNull()
   })
   test('no flag + server unlocked -> active', async () => {
     await signIn('nurse1', 'demo')
@@ -296,10 +296,166 @@ test('visibility return inside the idle window does not lock', async () => {
   expect(getSessionStatus()).toBe('active')
 })
 
+describe('lock retry and cross-tab flag', () => {
+  const countLocks = (status: () => number) => {
+    const n = { posts: 0 }
+    server.use(http.post('*/api/v1/sessions/current/lock', () => { n.posts++; return new HttpResponse(null, { status: status() }) }))
+    return n
+  }
+  const advance = (ms: number) => act(async () => { await vi.advanceTimersByTimeAsync(ms) })
+
+  test('failed lock POST is retried with backoff and stops after success', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await signIn('nurse1', 'demo')
+    const n = countLocks(() => (n.posts <= 2 ? 503 : 204))
+    await lock('manual')
+    expect(n.posts).toBe(1)
+    await advance(2500) // first backoff is 2s +-25%
+    expect(n.posts).toBe(2)
+    await advance(5000) // second backoff is 4s +-25%
+    expect(n.posts).toBe(3)
+    await advance(120000)
+    expect(n.posts).toBe(3)
+    expect(getSessionStatus()).toBe('locked')
+  })
+
+  test('unlock during retries is not blocked by backoff and stops the loop', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await signIn('nurse1', 'demo')
+    const n = countLocks(() => 503)
+    await lock('manual')
+    await unlock('demo')
+    expect(getSessionStatus()).toBe('active')
+    await advance(120000)
+    expect(n.posts).toBe(1)
+  })
+
+  test('new tab: flag set + server unlocked -> locked, and the lock is re-sent', async () => {
+    await signIn('nurse1', 'demo')
+    __resetSessionForTests() // fresh module state
+    localStorage.setItem('ce.locked', '1') // set by another tab
+    const n = countLocks(() => 204)
+    await bootstrap()
+    expect(getSessionStatus()).toBe('locked')
+    await vi.waitFor(() => expect(n.posts).toBe(1))
+  })
+
+  test('storage event from another tab locks locally without POSTing', async () => {
+    await signIn('nurse1', 'demo')
+    await switchPatient(PT_MATERNITY.patient_id)
+    const n = countLocks(() => 204)
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'ce.locked', newValue: '1' })) })
+    expect(getSessionStatus()).toBe('locked')
+    expect(getContext().patientId).toBeNull()
+    await new Promise((r) => setTimeout(r, 50))
+    expect(n.posts).toBe(0)
+  })
+
+  test('lock POST 401 session_expired ends the session and stops retries', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await signIn('nurse1', 'demo')
+    const n = { posts: 0 }
+    server.use(http.post('*/api/v1/sessions/current/lock', () => {
+      n.posts++
+      return HttpResponse.json({ status: 401, code: 'session_expired', title: 'x' }, { status: 401, headers: { 'Content-Type': 'application/problem+json' } })
+    }))
+    await lock('manual')
+    expect(getSessionStatus()).toBe('signed_out')
+    await advance(120000)
+    expect(n.posts).toBe(1)
+  })
+
+  test.each([408, 429])('lock POST %i is retried', async (status) => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await signIn('nurse1', 'demo')
+    const n = countLocks(() => (n.posts <= 1 ? status : 204))
+    await lock('manual')
+    await advance(2500)
+    expect(n.posts).toBe(2)
+  })
+
+  test('wrong-password unlock resumes the retry loop with the original reason', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await signIn('nurse1', 'demo')
+    const reasons: string[] = []
+    server.use(http.post('*/api/v1/sessions/current/lock', async ({ request }) => {
+      reasons.push(((await request.json()) as { reason: string }).reason)
+      return new HttpResponse(null, { status: 503 })
+    }))
+    await lock('idle')
+    await expect(unlock('bad')).rejects.toMatchObject({ status: 401 })
+    await vi.waitFor(() => expect(reasons).toEqual(['idle', 'idle']))
+    await advance(2500)
+    expect(reasons.length).toBeGreaterThanOrEqual(3)
+    expect(new Set(reasons)).toEqual(new Set(['idle']))
+  })
+
+  test('another tab removing the flag (unlock) stops this tab retrying', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    await signIn('nurse1', 'demo')
+    const n = countLocks(() => 503)
+    await lock('manual')
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'ce.locked', newValue: null })) })
+    await advance(120000)
+    expect(n.posts).toBe(1)
+  })
+
+  test('sign-out marker in another tab signs this tab out locally', async () => {
+    await signIn('nurse1', 'demo')
+    await switchPatient(PT_MATERNITY.patient_id)
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'ce.signout', newValue: '1' })) })
+    expect(getSessionStatus()).toBe('signed_out')
+    expect(getContext().patientId).toBeNull()
+  })
+
+  test('failed lock + node down + sign-out + recovery + fresh bootstrap is never active', async () => {
+    await signIn('nurse1', 'demo')
+    setNodeDown(true)
+    await lock('manual')
+    const out = await signOut()
+    expect(out.serverConfirmed).toBe(false)
+    expect(localStorage.getItem('ce.signout')).toBe('1')
+    setNodeDown(false)
+    __resetSessionForTests() // fresh tab; keeps persistent storage in the test
+    localStorage.setItem('ce.signout', '1')
+    let deletes = 0
+    server.use(http.delete('*/api/v1/sessions/current', () => { deletes++; return new HttpResponse(null, { status: 204 }) }))
+    await bootstrap()
+    expect(getSessionStatus()).toBe('signed_out')
+    expect(deletes).toBe(1)
+    expect(localStorage.getItem('ce.signout')).toBeNull()
+  })
+
+  test('bootstrap with the marker stays signed out even if the DELETE fails, and keeps the marker', async () => {
+    await signIn('nurse1', 'demo')
+    __resetSessionForTests()
+    localStorage.setItem('ce.signout', '1')
+    server.use(http.delete('*/api/v1/sessions/current', () => new HttpResponse(null, { status: 503 })))
+    await bootstrap()
+    expect(getSessionStatus()).toBe('signed_out')
+    expect(localStorage.getItem('ce.signout')).toBe('1')
+  })
+
+  test('confirmed sign-out leaves no marker; fresh signIn clears a stale one', async () => {
+    await signIn('nurse1', 'demo')
+    await signOut()
+    expect(localStorage.getItem('ce.signout')).toBeNull()
+    localStorage.setItem('ce.signout', '1')
+    await signIn('nurse1', 'demo')
+    expect(localStorage.getItem('ce.signout')).toBeNull()
+  })
+
+  test('unrelated storage events are ignored', async () => {
+    await signIn('nurse1', 'demo')
+    act(() => { window.dispatchEvent(new StorageEvent('storage', { key: 'other', newValue: '1' })) })
+    expect(getSessionStatus()).toBe('active')
+  })
+})
+
 test('signIn clears a stale lock flag', async () => {
-  sessionStorage.setItem('ce.locked', '1')
+  localStorage.setItem('ce.locked', '1')
   await signIn('nurse1', 'demo')
-  expect(sessionStorage.getItem('ce.locked')).toBeNull()
+  expect(localStorage.getItem('ce.locked')).toBeNull()
 })
 
 describe('mid-session 401', () => {
@@ -332,7 +488,7 @@ describe('mid-session 401', () => {
     profile401('session_locked')
     await fetchProfile()
     expect(getSessionStatus()).toBe('locked')
-    expect(sessionStorage.getItem('ce.locked')).toBe('1')
+    expect(localStorage.getItem('ce.locked')).toBe('1')
     await new Promise((r) => setTimeout(r, 50))
     expect(lockPosts).toBe(0)
   })

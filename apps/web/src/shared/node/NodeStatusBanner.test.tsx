@@ -124,9 +124,10 @@ test('no patient data in web storage after opening a patient', async () => {
   const router = createMemoryRouter(appRoutes, { initialEntries: ['/patients/PT-0001'] })
   render(<QueryClientProvider client={queryClient}><RouterProvider router={router} /></QueryClientProvider>)
   expect(await pageText().findByText(/Achieng/)).toBeInTheDocument()
-  // The only allowed key is the boolean lock flag.
-  const rest = Object.fromEntries(Object.entries({ ...sessionStorage }).filter(([k]) => k !== 'ce.locked'))
-  expect(JSON.stringify({ ...localStorage }) + JSON.stringify(rest)).not.toMatch(/Achieng|PT-/)
+  // The only allowed key is the boolean lock flag, and only with value '1'.
+  const allowed = (s: Storage) => Object.entries({ ...s }).every(([k, v]) => k === 'ce.locked' && v === '1')
+  expect(allowed(localStorage) && allowed(sessionStorage)).toBe(true)
+  expect(JSON.stringify({ ...localStorage }) + JSON.stringify({ ...sessionStorage })).not.toMatch(/Achieng|PT-/)
   // jsdom has no indexedDB, so there is nothing to assert for IndexedDB here.
   if ('indexedDB' in globalThis) expect(await indexedDB.databases()).toEqual([])
 })
