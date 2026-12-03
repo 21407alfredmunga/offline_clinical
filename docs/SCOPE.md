@@ -53,7 +53,7 @@ The initial multi-disease demonstration/approval matrix, facilities and feasible
 
 ## Deferred
 
-Advanced hospital management beyond the workflows above, billing/claims and live payer eligibility, automated external recall messaging, live GPS, instrument integration, full PACS/primary-image diagnostic workstations, autonomous image diagnosis, national reporting integration without an agreed interface, autonomous clinical decisions, model fine-tuning/online learning, locally validated multilingual assistance and browser-level patient databases. Radiology/ultrasound report/attachment access and separately approved advisory image aids are included in reference scope; unapproved modalities remain disabled. MedGemma remains text-only regardless of broader platform scope.
+Advanced hospital management beyond the workflows above, billing/claims and live payer eligibility, automated external recall messaging, live GPS, instrument integration, full PACS/primary-image diagnostic workstations, autonomous image diagnosis, national reporting integration without an agreed interface, autonomous clinical decisions, model fine-tuning/online learning, locally validated multilingual assistance and browser-level patient databases. Radiology/ultrasound report/attachment access and separately approved advisory image aids are included in reference scope; unapproved modalities remain disabled. MedGemma 2 E4B targets text and separately approved 2D image/audio jobs, including quantized LiteRT-LM deployments; MedGemma 2 26B MoE remains GPU hub/server/VPC-only. Text-assistant routes remain text-only; no task is activated by model capability alone.
 
 ## Non-negotiable behavior
 

@@ -1,0 +1,125 @@
+{
+  "schema_version": "1.0.0",
+  "model_manifest_id": "fixture.e4b.text",
+  "model_manifest_version": "1.0.0",
+  "synthetic": true,
+  "deployment_enabled": false,
+  "approval_status": "draft",
+  "approvals": [],
+  "signature": null,
+  "effective_date": "2026-12-04",
+  "expires_at": "2027-01-01T00:00:00Z",
+  "ai_modality": "nlp_structuring",
+  "task": "Synthetic typed-note extraction; no model installed or clinical approval",
+  "scope": {
+    "clinical_domain": "maternity",
+    "presentation_code": {
+      "primary_system": "http://hl7.org/fhir/sid/icd-10",
+      "coding": [
+        {
+          "system": "http://hl7.org/fhir/sid/icd-10",
+          "code": "O72",
+          "display": "Postpartum haemorrhage",
+          "version": "2019"
+        },
+        {
+          "system": "https://offline-clinical.example/CodeSystem/fixture",
+          "code": "mat-presentation",
+          "display": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+          "version": "fixture-1.0.0"
+        }
+      ],
+      "mapping_status": "synthetic",
+      "unmapped_systems": [
+        "http://snomed.info/sct"
+      ],
+      "mapping_provenance": "Classification and local alias demonstration only, not a confirmed patient diagnosis or approved cross-system map."
+    },
+    "facility_tier": "fixture.remote-clinic",
+    "population": "Synthetic software cases only",
+    "exclusions": [
+      "All patient use"
+    ]
+  },
+  "rule_pack_refs": [
+    {
+      "id": "fixture.mat",
+      "version": "3.0.0",
+      "artifact_hash": "f2539ff778c9dd8eefa843b43e4fd3afb6301255d814693113d1e12f1369d631"
+    }
+  ],
+  "model": {
+    "family": "medgemma_2_e4b",
+    "artifact_id": "fixture.unprovisioned-e4b",
+    "revision": "unprovisioned-fixture",
+    "runtime": "litert_lm",
+    "runtime_version": "unprovisioned-fixture",
+    "quantization": "unvalidated-fixture",
+    "weights_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "preprocessing_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+    "input_formats": [
+      "text"
+    ]
+  },
+  "deployment": {
+    "execution_tier": "clinic_node",
+    "accelerator": "cpu",
+    "network_required": false,
+    "automatic_remote_fallback": false,
+    "peak_memory_bytes": 6442450944,
+    "peak_vram_bytes": 0,
+    "max_resident_models": 1,
+    "max_queued_jobs": 3,
+    "verify_unload": true,
+    "max_job_ms": 30000,
+    "max_input_bytes": 16384,
+    "max_context_tokens": 4096,
+    "max_output_tokens": 384
+  },
+  "authority": {
+    "database_credentials": false,
+    "clinical_writes": false,
+    "order_authority": false,
+    "deterministic_safety_authority": false,
+    "clinician_review_required": true,
+    "immutable_audit_required": true,
+    "tool_access": "none",
+    "reviewable_transcript_required": false
+  },
+  "governance": {
+    "dataset_manifest_ref": {
+      "id": "fixture.dataset_manifest_ref",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "quality_report_ref": {
+      "id": "fixture.quality_report_ref",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_validation_ref": {
+      "id": "fixture.local_validation_ref",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "subgroup_validation_ref": {
+      "id": "fixture.subgroup_validation_ref",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "monitoring_policy_ref": {
+      "id": "fixture.monitoring_policy_ref",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "rollback_ref": {
+      "id": "fixture.rollback_ref",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "explanation": "source_spans_and_citations",
+    "missingness_checks_required": true,
+    "deterministic_fallback_required": true
+  },
+  "artifact_hash": "15893b2aaad2ed2ecf3242ebf2a1601ac2e17e6c54cdcb9135acd95d0c9008ad"
+}

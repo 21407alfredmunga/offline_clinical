@@ -169,6 +169,7 @@ def validate(bundle, checks):
     packs = indexed(bundle["rule_packs"], "rule_pack_id")
     manifests = indexed(bundle["knowledge_manifests"], "knowledge_manifest_id")
     require(len(packs) == len(manifests), "Pack/manifest cardinality mismatch")
+    validate_models(bundle, checks, packs)
     policies = {}
     for manifest in manifests.values():
         policy = manifest["rag_policy"]
@@ -273,6 +274,33 @@ def validate(bundle, checks):
                 if "input_id" in n:
                     require(inputs[n["input_id"]]["value_type"] == "decimal", "Non-numeric formula input")
     require(used_manifests == manifests.keys(), "Unpaired manifest")
+
+
+def validate_models(bundle, checks, packs):
+    models = indexed(bundle.get("model_manifests", []), "model_manifest_id")
+    used = set()
+    for model in models.values():
+        checks["model_manifest.schema.json"].validate(model)
+        require(model["artifact_hash"] == artifact_hash(model), "Model digest mismatch")
+        require(date.fromisoformat(model["effective_date"]) < datetime.fromisoformat(model["expires_at"].replace("Z", "+00:00")).date(), "Invalid model validity interval")
+        indexed(model["rule_pack_refs"], "id")
+        for ref in model["rule_pack_refs"]:
+            pack = packs.get(ref["id"])
+            require(pack is not None, "Unresolved model pack")
+            require(ref == {"id": pack["rule_pack_id"], "version": pack["rule_pack_version"], "artifact_hash": pack["artifact_hash"]}, "Model pack version/hash mismatch")
+            require(all(model["scope"][k] == pack[k] for k in ("clinical_domain", "presentation_code", "facility_tier")), "Model pack scope mismatch")
+            require(model["synthetic"] or not pack["synthetic"], "Synthetic pack in non-synthetic model")
+            require(not model["deployment_enabled"] or pack["deployment_enabled"], "Enabled model with disabled pack")
+    for manifest in bundle["knowledge_manifests"]:
+        for ref in manifest["model_manifest_refs"]:
+            model = models.get(ref["id"])
+            require(model is not None, "Unresolved model payload")
+            require(ref == {"id": model["model_manifest_id"], "version": model["model_manifest_version"], "artifact_hash": model["artifact_hash"], "ai_modality": model["ai_modality"]}, "Model reference version/hash/modality mismatch")
+            require(manifest["rule_pack_ref"] in model["rule_pack_refs"], "Model not compatible with referencing pack")
+            require(manifest["synthetic"] or not model["synthetic"], "Synthetic model in non-synthetic manifest")
+            require(not model["deployment_enabled"] or manifest["deployment_enabled"], "Enabled model with disabled manifest")
+            used.add(ref["id"])
+    require(used == models.keys(), "Unreferenced model payload")
 
 
 def refresh_hashes(bundle):
@@ -451,6 +479,101 @@ def self_test(bundle, checks):
     print(f"PASS: {len(policy_mutations)} invalid RAG policy mutations rejected; no runtime fairness claim is established.")
 
 
+def model_bundle(bundle, model):
+    sample = copy.deepcopy(bundle)
+    sample["model_manifests"] = [copy.deepcopy(model)]
+    sample["knowledge_manifests"][0]["model_manifest_refs"] = [{
+        "id": model["model_manifest_id"], "version": model["model_manifest_version"],
+        "artifact_hash": model["artifact_hash"], "ai_modality": model["ai_modality"]}]
+    refresh_hashes(sample)
+    return sample
+
+
+def model_self_test(bundle, checks):
+    example = json.loads((EXAMPLES / "model_manifest.json").read_text())
+    def linked(model):
+        return model_bundle(bundle, model)
+
+    validate(linked(example), checks)
+    variants = [copy.deepcopy(example) for _ in range(6)]
+    variants[0]["deployment"]["execution_tier"] = "clinic_workstation"
+    for model in variants[1:3]:
+        model["model"]["input_formats"] = ["audio"]
+        model["deployment"].update(max_audio_seconds=30, max_input_bytes=1048576)
+        model["authority"]["reviewable_transcript_required"] = True
+    variants[2]["model"].update(family="medasr", runtime="transformers", artifact_id="fixture.unprovisioned-medasr")
+    variants[3]["ai_modality"] = "image_recognition"
+    variants[3]["model"]["input_formats"] = ["text", "image_2d"]
+    variants[3]["deployment"].update(max_image_pixels=1048576, max_input_bytes=4194304)
+    variants[3]["governance"]["explanation"] = "image_regions_and_source"
+    for model, tier in zip(variants[4:], ("referral_hub", "server_vpc")):
+        model["model"].update(family="medgemma_2_26b_moe", runtime="transformers", artifact_id="fixture.unprovisioned-26b")
+        model["deployment"].update(execution_tier=tier, accelerator="gpu", peak_memory_bytes=34359738368, peak_vram_bytes=34359738368)
+    for model in variants:
+        model["artifact_hash"] = artifact_hash(model)
+        validate(linked(model), checks)
+    mutations = [
+        (example, "26B clinic placement", lambda m: m["model"].update(family="medgemma_2_26b_moe")),
+        (variants[0], "26B workstation placement", lambda m: m["model"].update(family="medgemma_2_26b_moe")),
+        (variants[4], "CPU-only 26B", lambda m: m["deployment"].update(accelerator="cpu")),
+        (variants[1], "26B native audio", lambda m: (m["model"].update(family="medgemma_2_26b_moe"), m["deployment"].update(execution_tier="referral_hub", accelerator="gpu", peak_vram_bytes=34359738368))),
+        (variants[1], "no audio duration bound", lambda m: m["deployment"].pop("max_audio_seconds")),
+        (variants[1], "no transcript review", lambda m: m["authority"].update(reviewable_transcript_required=False)),
+        (variants[3], "no image pixel bound", lambda m: m["deployment"].pop("max_image_pixels")),
+        (variants[3], "images through text assistant", lambda m: m.update(ai_modality="assisted_cdss")),
+        (example, "excess local memory", lambda m: m["deployment"].update(peak_memory_bytes=6442450945)),
+        (example, "parallel local models", lambda m: m["deployment"].update(max_resident_models=2)),
+        (example, "extra waiting jobs", lambda m: m["deployment"].update(max_queued_jobs=4)),
+        (example, "unbounded context", lambda m: m["deployment"].update(max_context_tokens=128000)),
+        (example, "no unload verification", lambda m: m["deployment"].update(verify_unload=False)),
+        (example, "WAN-dependent local job", lambda m: m["deployment"].update(network_required=True)),
+        (example, "automatic remote fallback", lambda m: m["deployment"].update(automatic_remote_fallback=True)),
+        (example, "worker database credentials", lambda m: m["authority"].update(database_credentials=True)),
+        (example, "autonomous clinical writes", lambda m: m["authority"].update(clinical_writes=True)),
+        (example, "AI orders", lambda m: m["authority"].update(order_authority=True)),
+        (example, "AI safety decisions", lambda m: m["authority"].update(deterministic_safety_authority=True)),
+        (example, "no clinician review", lambda m: m["authority"].update(clinician_review_required=False)),
+        (example, "no immutable audit", lambda m: m["authority"].update(immutable_audit_required=False)),
+        (example, "arbitrary tool execution", lambda m: m["authority"].update(tool_access="execute_sql")),
+        (example, "missing subgroup validation", lambda m: m["governance"].pop("subgroup_validation_ref")),
+        (example, "no monitoring policy", lambda m: m["governance"].pop("monitoring_policy_ref")),
+        (example, "synthetic model activation", lambda m: m.update(deployment_enabled=True)),
+        (example, "wrong pack scope", lambda m: m["scope"].update(clinical_domain="ncd")),
+        (example, "wrong pack hash", lambda m: m["rule_pack_refs"][0].update(artifact_hash="0" * 64)),
+        (example, "reversed validity", lambda m: m.update(expires_at="2020-01-01T00:00:00Z")),
+        (example, "LLM prediction without feature/calibration evidence", lambda m: m.update(ai_modality="predictive_analytics")),
+    ]
+    for original, label, mutate in mutations:
+        model = copy.deepcopy(original)
+        mutate(model)
+        model["artifact_hash"] = artifact_hash(model)
+        try:
+            validate(linked(model), checks)
+        except (ValueError, ValidationError):
+            pass
+        else:
+            raise AssertionError(f"Unsafe model contract accepted: {label}")
+    link_mutations = [
+        ("unresolved payload", lambda b: b.pop("model_manifests")),
+        ("unreferenced payload", lambda b: b["knowledge_manifests"][0].update(model_manifest_refs=[])),
+        ("wrong modality", lambda b: b["knowledge_manifests"][0]["model_manifest_refs"][0].update(ai_modality="image_recognition")),
+        ("wrong payload hash", lambda b: b["knowledge_manifests"][0]["model_manifest_refs"][0].update(artifact_hash="0" * 64)),
+        ("changed unhashed payload", lambda b: b["model_manifests"][0].update(task="Changed task")),
+        ("wrong referencing pack", lambda b: b["knowledge_manifests"][1].update(model_manifest_refs=copy.deepcopy(b["knowledge_manifests"][0]["model_manifest_refs"]))),
+    ]
+    for label, mutate in link_mutations:
+        bad = linked(example)
+        mutate(bad)
+        refresh_hashes(bad)
+        try:
+            validate(bad, checks)
+        except (ValueError, ValidationError):
+            pass
+        else:
+            raise AssertionError(f"Invalid model linkage accepted: {label}")
+    print(f"PASS: E4B/LiteRT-LM text, workstation, native audio, MedASR, 2D image and GPU hub/VPC fixture variants; {len(mutations) + len(link_mutations)} unsafe model/linkage cases rejected.")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--self-test", action="store_true")
@@ -459,9 +582,12 @@ def main():
     validate_vocabulary()
     bundle = json.loads((EXAMPLES / "multi_disease_bundle.json").read_text())
     validate(bundle, checks)
-    print(f"PASS: {len(checks)} Draft 2020-12 schemas; shared documentation vocabulary; 2 synthetic pack/manifest/index sets; hashes, citations, assets, bounds, dependencies and graph references.")
+    model = json.loads((EXAMPLES / "model_manifest.json").read_text())
+    validate(model_bundle(bundle, model), checks)
+    print(f"PASS: {len(checks)} Draft 2020-12 schemas; shared documentation vocabulary; 2 synthetic pack/manifest/index sets and linked model fixture; hashes, citations, assets, bounds, dependencies and graph references.")
     if args.self_test:
         self_test(bundle, checks)
+        model_self_test(bundle, checks)
     print("Reference verification only: no clinical approval, executable clinical engine or outcome benchmark is established.")
 
 

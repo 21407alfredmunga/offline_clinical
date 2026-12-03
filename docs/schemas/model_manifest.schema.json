@@ -1,0 +1,113 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/model_manifest.schema.json",
+  "title": "Advisory model manifest reference v1",
+  "description": "One task/scope/placement per artifact. Structural limits are not measured fit, authenticated approval or permission to deploy. Evidence and model files need separate release verification.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "model_manifest_id", "model_manifest_version", "artifact_hash", "synthetic", "deployment_enabled", "approval_status", "approvals", "signature", "effective_date", "expires_at", "ai_modality", "task", "scope", "rule_pack_refs", "model", "deployment", "authority", "governance"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "model_manifest_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
+    "model_manifest_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
+    "artifact_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+    "synthetic": {"type": "boolean"},
+    "deployment_enabled": {"type": "boolean"},
+    "approval_status": {"enum": ["draft", "approved", "revoked", "expired"]},
+    "approvals": {"$ref": "rule_pack.schema.json#/properties/approvals"},
+    "signature": {"$ref": "rule_pack.schema.json#/properties/signature"},
+    "effective_date": {"type": "string", "format": "date"},
+    "expires_at": {"type": "string", "format": "date-time"},
+    "ai_modality": {"$ref": "platform_contract.schema.json#/$defs/ai_modality"},
+    "task": {"$ref": "rule_pack.schema.json#/$defs/text"},
+    "scope": {
+      "type": "object", "additionalProperties": false,
+      "required": ["clinical_domain", "presentation_code", "facility_tier", "population", "exclusions"],
+      "properties": {
+        "clinical_domain": {"$ref": "platform_contract.schema.json#/$defs/clinical_domain"},
+        "presentation_code": {"$ref": "rule_pack.schema.json#/$defs/concept"},
+        "facility_tier": {"$ref": "rule_pack.schema.json#/$defs/id"},
+        "population": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "exclusions": {"$ref": "rule_pack.schema.json#/$defs/strings"}
+      }
+    },
+    "rule_pack_refs": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"}},
+    "model": {
+      "type": "object", "additionalProperties": false,
+      "required": ["family", "artifact_id", "revision", "runtime", "runtime_version", "quantization", "weights_hash", "preprocessing_hash", "input_formats"],
+      "properties": {
+        "family": {"$ref": "platform_contract.schema.json#/$defs/model_family"},
+        "artifact_id": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "revision": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "runtime": {"$ref": "platform_contract.schema.json#/$defs/model_runtime"},
+        "runtime_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "quantization": {"$ref": "rule_pack.schema.json#/$defs/text"},
+        "weights_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+        "preprocessing_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+        "input_formats": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"$ref": "platform_contract.schema.json#/$defs/model_input_format"}}
+      }
+    },
+    "deployment": {
+      "type": "object", "additionalProperties": false,
+      "required": ["execution_tier", "accelerator", "network_required", "automatic_remote_fallback", "peak_memory_bytes", "peak_vram_bytes", "max_resident_models", "max_queued_jobs", "verify_unload", "max_job_ms", "max_input_bytes", "max_context_tokens", "max_output_tokens"],
+      "properties": {
+        "execution_tier": {"$ref": "platform_contract.schema.json#/$defs/model_execution_tier"},
+        "accelerator": {"enum": ["cpu", "gpu"]},
+        "network_required": {"type": "boolean", "description": "WAN dependency, not clinic LAN connectivity."},
+        "automatic_remote_fallback": {"const": false},
+        "peak_memory_bytes": {"type": "integer", "minimum": 1, "description": "Admission ceiling including load peaks, encoders, caches and buffers; evidence must measure actual use. All node workers share the cap."},
+        "peak_vram_bytes": {"type": "integer", "minimum": 0},
+        "max_resident_models": {"type": "integer", "minimum": 1},
+        "max_queued_jobs": {"type": "integer", "minimum": 0},
+        "verify_unload": {"const": true},
+        "max_job_ms": {"type": "integer", "minimum": 1},
+        "max_input_bytes": {"type": "integer", "minimum": 1},
+        "max_context_tokens": {"type": "integer", "minimum": 1},
+        "max_output_tokens": {"type": "integer", "minimum": 1},
+        "max_image_pixels": {"type": "integer", "minimum": 1},
+        "max_audio_seconds": {"type": "integer", "minimum": 1}
+      }
+    },
+    "authority": {
+      "type": "object", "additionalProperties": false,
+      "required": ["database_credentials", "clinical_writes", "order_authority", "deterministic_safety_authority", "clinician_review_required", "immutable_audit_required", "tool_access", "reviewable_transcript_required"],
+      "properties": {
+        "database_credentials": {"const": false}, "clinical_writes": {"const": false},
+        "order_authority": {"const": false}, "deterministic_safety_authority": {"const": false},
+        "clinician_review_required": {"const": true}, "immutable_audit_required": {"const": true},
+        "tool_access": {"enum": ["none", "approved_read_only"]},
+        "reviewable_transcript_required": {"type": "boolean"}
+      }
+    },
+    "governance": {
+      "type": "object", "additionalProperties": false,
+      "required": ["dataset_manifest_ref", "quality_report_ref", "local_validation_ref", "subgroup_validation_ref", "monitoring_policy_ref", "rollback_ref", "explanation", "missingness_checks_required", "deterministic_fallback_required"],
+      "properties": {
+        "dataset_manifest_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "quality_report_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "local_validation_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "subgroup_validation_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "monitoring_policy_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "rollback_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "explanation": {"enum": ["source_spans_and_citations", "image_regions_and_source", "feature_attribution"]},
+        "missingness_checks_required": {"const": true}, "deterministic_fallback_required": {"const": true},
+        "feature_contract_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"},
+        "calibration_report_ref": {"$ref": "rule_pack.schema.json#/$defs/artifactRef"}
+      }
+    }
+  },
+  "allOf": [
+    {"if": {"properties": {"synthetic": {"const": true}}}, "then": {"properties": {"deployment_enabled": {"const": false}, "approval_status": {"const": "draft"}, "approvals": {"maxItems": 0}, "signature": {"type": "null"}}}},
+    {"if": {"properties": {"deployment_enabled": {"const": true}}}, "then": {"properties": {"synthetic": {"const": false}, "approval_status": {"const": "approved"}}}},
+    {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approvals": {"minItems": 1}, "signature": {"type": "string", "minLength": 1}}}},
+    {"if": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["clinic_node", "clinic_workstation"]}}}}}, "then": {"properties": {"deployment": {"properties": {"network_required": {"const": false}, "peak_memory_bytes": {"maximum": 6442450944}, "max_resident_models": {"const": 1}, "max_queued_jobs": {"maximum": 3}, "max_context_tokens": {"maximum": 4096}, "max_output_tokens": {"maximum": 384}}}}}},
+    {"if": {"properties": {"model": {"properties": {"family": {"const": "medgemma_2_26b_moe"}}}}}, "then": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["referral_hub", "server_vpc"]}, "accelerator": {"const": "gpu"}, "peak_vram_bytes": {"minimum": 1}}}, "model": {"properties": {"input_formats": {"items": {"enum": ["text", "image_2d"]}}}}}}},
+    {"if": {"properties": {"model": {"properties": {"family": {"const": "medasr"}}}}}, "then": {"properties": {"ai_modality": {"const": "nlp_structuring"}, "model": {"properties": {"input_formats": {"const": ["audio"]}}}, "authority": {"properties": {"tool_access": {"const": "none"}}}}}},
+    {"if": {"properties": {"model": {"properties": {"input_formats": {"contains": {"const": "audio"}}}}}}, "then": {"properties": {"ai_modality": {"const": "nlp_structuring"}, "deployment": {"required": ["max_audio_seconds"]}, "authority": {"properties": {"reviewable_transcript_required": {"const": true}}}}}},
+    {"if": {"properties": {"model": {"properties": {"input_formats": {"contains": {"const": "image_2d"}}}}}}, "then": {"properties": {"ai_modality": {"const": "image_recognition"}, "deployment": {"required": ["max_image_pixels"]}}}},
+    {"if": {"properties": {"ai_modality": {"const": "image_recognition"}}}, "then": {"properties": {"model": {"properties": {"input_formats": {"contains": {"const": "image_2d"}}}}, "governance": {"properties": {"explanation": {"const": "image_regions_and_source"}}}}}},
+    {"if": {"properties": {"ai_modality": {"const": "assisted_cdss"}}}, "then": {"properties": {"model": {"properties": {"input_formats": {"const": ["text"]}}}}}},
+    {"if": {"properties": {"ai_modality": {"const": "nlp_structuring"}}}, "then": {"properties": {"model": {"properties": {"input_formats": {"items": {"enum": ["text", "audio"]}}}}}}},
+    {"if": {"properties": {"ai_modality": {"enum": ["nlp_structuring", "assisted_cdss"]}}}, "then": {"properties": {"governance": {"properties": {"explanation": {"const": "source_spans_and_citations"}}}}}},
+    {"if": {"properties": {"ai_modality": {"enum": ["predictive_analytics", "risk_stratification"]}}}, "then": {"properties": {"model": {"properties": {"family": {"const": "other_validated"}, "input_formats": {"const": ["structured_features"]}}}, "governance": {"required": ["feature_contract_ref", "calibration_report_ref"], "properties": {"explanation": {"const": "feature_attribution"}}}}}}
+  ]
+}

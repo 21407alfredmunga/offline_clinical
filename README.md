@@ -20,7 +20,7 @@ Offline-first clinical decision support and closed-loop care for all diseases an
 - Durable local records with asynchronous exchange, hub-boundary FHIR R4/SMART interoperability and offline-aware monitoring/aggregate reporting.
 - Formal role permissions and audited emergency record access, automatic idle lock, immutable PHI-access audit and mandatory database/media/backup encryption.
 - Returned referral consultation/discharge summaries for coordinated follow-up, plus de-identified surveillance/quality reports behind a separate county privacy boundary.
-- Five separately approved advisory AI modalities: NLP structuring, image screening aids, explanatory CDSS, calibrated forecasts and clinician-reviewed risk tiers for follow-up. Source/feature explanations, local/subgroup validation, bias controls and immutable output/override audit are required; deterministic rules retain dosing, triage and test-selection authority, and MedGemma stays text-only.
+- Five separately approved advisory AI modalities: NLP structuring, image screening aids, explanatory CDSS, calibrated forecasts and clinician-reviewed risk tiers for follow-up. Source/feature explanations, local/subgroup validation, bias controls and immutable output/override audit are required; deterministic rules retain dosing, triage and test-selection authority, with MedGemma 2 E4B text, 2D image and audio tasks each requiring local validation.
 - Typed and optional offline dictated notes become editable source-linked SOAP/observation/problem-code/plan/handoff drafts before clinician review and clinical commit; local ASR shares the serialized model budget.
 - Acuity-first role-adaptive and solo-shift workspaces, with non-intrusive lab/discharge/referral workflow alerts and unchanged RBAC boundaries.
 
@@ -43,10 +43,11 @@ The [documentation index](docs/README.md) links clinical-content, AI, security, 
 | --- | --- |
 | Browser/PWA | React, TypeScript, Vite |
 | API and persistence | FastAPI, PostgreSQL |
-| Medical text drafts | MedGemma 1.5 4B |
+| Local advisory AI | MedGemma 2 E4B, including quantized LiteRT-LM candidates; optional MedASR or native E4B audio |
+| Hub advisory AI | MedGemma 2 26B MoE on approved GPU-equipped hub/server or VPC infrastructure only |
 | Embeddings | Qwen3-Embedding-0.6B |
 | Intent routing | Qwen3-1.7B |
-| Additional advisory models | Task-specific NLP/OCR, image and predictive artifacts remain unselected/unapproved; all share governed resource and review contracts |
+| Model activation | Exact runtime/quantization, NLP/OCR/image/predictive tasks and local populations remain unapproved until validation; all share governed resource and review contracts |
 | Orchestration | Local LangGraph with restricted typed tools |
 | Retrieval | GraphRAG over approved document packs, with SQLite FTS5 and vector similarity; embedded graph store unselected pending [Relate/in-process/relational comparison](docs/AI.md#embedded-graph-storage-evaluation) |
 | Packaging/interoperability | Planned Docker Compose, sync gateway and HL7 FHIR R4 hub adapter for interoperability |
