@@ -13,8 +13,9 @@
     "synthetic": {"type": "boolean"},
     "build": {
       "type": "object", "additionalProperties": false,
-      "required": ["execution_location", "pipeline_version", "parser_version", "graph_builder_version", "embedding_version", "extraction_review_ref"],
+      "required": ["execution_location", "pipeline_version", "parser_version", "graph_builder_version", "embedding_version", "extraction_review_ref", "integrity"],
       "properties": {
+        "integrity": {"$ref": "build_integrity.schema.json"},
         "execution_location": {"const": "off_node"},
         "pipeline_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
         "parser_version": {"$ref": "rule_pack.schema.json#/$defs/text"},
@@ -32,11 +33,15 @@
         "max_edges": {"type": "integer", "minimum": 1, "maximum": 128},
         "max_content_items": {"type": "integer", "minimum": 1, "maximum": 8},
         "max_context_tokens": {"type": "integer", "minimum": 1, "maximum": 4096},
-        "max_lookup_ms": {"type": "integer", "minimum": 1, "maximum": 1000}
+        "max_lookup_ms": {"type": "integer", "minimum": 1, "maximum": 1000},
+        "max_passage_chars": {"type": "integer", "minimum": 1, "maximum": 1300},
+        "context_chars_per_side": {"type": "integer", "minimum": 0, "maximum": 300},
+        "max_response_chars": {"type": "integer", "minimum": 1, "maximum": 4800},
+        "abstain_threshold": {"type": "number", "minimum": 0, "maximum": 1, "description": "Per-pack cosine floor. 0.74 is an edge_care ASHA HBYC calibration, not a universal clinical threshold."}
       },
       "description": "Reference admission ceilings, not measured latency or clinical performance claims; lower deployment limits may apply."
     },
-    "sections": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["section_id", "source_refs"], "properties": {"section_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "source_refs": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}}}},
+    "sections": {"type": "array", "minItems": 1, "items": {"type": "object", "additionalProperties": false, "required": ["section_id", "source_refs", "ordinal"], "properties": {"ordinal": {"type": "integer", "minimum": 0}, "section_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "source_refs": {"$ref": "rule_pack.schema.json#/$defs/sourceRefs"}}}},
     "content_items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/content"}},
     "nodes": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/node"}},
     "edges": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/edge"}}
@@ -44,8 +49,9 @@
   "$defs": {
     "content": {
       "type": "object", "additionalProperties": false,
-      "required": ["content_id", "kind", "parent_section_id", "asset_id", "source_refs", "caption", "caption_of"],
+      "required": ["content_id", "kind", "parent_section_id", "asset_id", "source_refs", "caption", "caption_of", "chunk_tokens"],
       "properties": {
+        "chunk_tokens": {"type": "integer", "minimum": 1, "maximum": 4096},
         "content_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
         "kind": {"$ref": "platform_contract.schema.json#/$defs/guideline_content_kind"},
         "parent_section_id": {"$ref": "rule_pack.schema.json#/$defs/id"},

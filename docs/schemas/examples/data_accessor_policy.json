@@ -1,0 +1,44 @@
+{
+  "kind": "accessor_policy",
+  "schema_version": "1.0.0",
+  "policy_id": "fixture.local-media-v1",
+  "execution_tier": "clinic_node",
+  "transport": "local",
+  "local_handlers": [
+    "GenericDicomHandler",
+    "WsiDicomHandler",
+    "OpenSlideHandler",
+    "TraditionalImageHandler"
+  ],
+  "lifecycle": "ExitStack",
+  "single_pass": true,
+  "network_allowed": false,
+  "max_read_pixels": 100000000,
+  "max_decoded_bytes": 67108864,
+  "max_downsampling": 8.0,
+  "require_patches_fully_in_source_image": true,
+  "wsi_multiframe_tiling": "TILED_FULL",
+  "reject_concatenated_wsi": true,
+  "icc_cache": {
+    "backend": "local_filesystem",
+    "digest": "SHA3-512",
+    "verify_on_read": true
+  },
+  "cache_commit": "synchronous_bounded_fsync_rename",
+  "credential_redaction": "PRESENT",
+  "ct_default_windows": [
+    [
+      0,
+      2048
+    ],
+    [
+      175,
+      80
+    ],
+    [
+      40,
+      80
+    ]
+  ],
+  "approved_dicom_stores": []
+}

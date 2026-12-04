@@ -1,0 +1,37 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/build_integrity.schema.json",
+  "title": "Off-node guideline build integrity v1",
+  "description": "Declarations and fixture checks, not executed clinical/model evaluation or authenticated approval.",
+  "type": "object", "additionalProperties": false,
+  "required": ["text_encoding", "max_chunk_tokens", "tokenizer_id", "glyph_policy", "source_order", "index_embedder", "query_embedder", "evaluation_status"],
+  "properties": {
+    "text_encoding": {"const": "UTF-8"},
+    "max_chunk_tokens": {"type": "integer", "minimum": 1, "maximum": 4096},
+    "tokenizer_id": {"type": "string", "minLength": 1},
+    "glyph_policy": {"const": "reject_corruption_and_review_source"},
+    "source_order": {"const": "original_page_section"},
+    "index_embedder": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/embedder"}]},
+    "query_embedder": {"oneOf": [{"type": "null"}, {"$ref": "#/$defs/embedder"}]},
+    "evaluation_status": {"enum": ["not_run", "reference_only", "review_required", "approved"]}
+  },
+  "$defs": {
+    "embedder": {
+      "type": "object", "additionalProperties": false,
+      "required": ["model_id", "revision", "artifact_sha256", "runtime_version", "tokenizer_id", "dimensions", "pooling", "normalization", "query_prefix", "document_prefix"],
+      "properties": {
+        "model_id": {"type": "string", "minLength": 1},
+        "revision": {"type": "string", "minLength": 1},
+        "artifact_sha256": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+        "runtime_version": {"type": "string", "minLength": 1},
+        "tokenizer_id": {"type": "string", "minLength": 1},
+        "dimensions": {"type": "integer", "minimum": 1, "maximum": 4096},
+        "pooling": {"type": "string", "minLength": 1},
+        "normalization": {"type": "string", "minLength": 1},
+        "query_prefix": {"type": "string", "description": "EmbeddingGemma 2 query prefix; reference value is 'task: search result | query: '."},
+        "document_prefix": {"type": "string", "description": "EmbeddingGemma 2 passage prefix; reference value is 'title: <title> | text: '."},
+        "chunk_prefix": {"type": "string", "description": "Optional semantic-chunker prefix; edge_care uses 'task: sentence similarity | query: '."}
+      }
+    }
+  }
+}

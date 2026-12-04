@@ -100,6 +100,68 @@ def validate_vocabulary():
     require(re.findall(r"`([^`]+)`", roles) == definitions["core_role"]["enum"], "RBAC role drift")
     ui = (docs / "UI.md").read_text().split("## Adaptive role workspaces and solo-shift\n", 1)[1].split("\n## ", 1)[0]
     require(re.findall(r"^\| `([^`]+)`", ui, re.M) == definitions["core_role"]["enum"][:4], "UI clinical workspace role drift")
+    access = (docs / "DATA_ACCESS.md").read_text()
+    for heading, key in (("Deterministic modality preprocessing", "accessor_data_source"),
+                         ("Typed streams, errors and resource isolation", "data_accessor_error_code")):
+        section = access.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
+        found = [v for v in re.findall(r"^\| `([^`]+)` \|", section, re.M) if v in definitions[key]["enum"]]
+        require(found == definitions[key]["enum"], f"Data access {key} drift")
+    report_kinds = contracts.split("`report_kind = ", 1)[1].split("`", 1)[0].split(" | ")
+    require(report_kinds == definitions["report_kind"]["enum"], "Report kind drift")
+
+
+def chunk_text(item):
+    """Fixture token-count input; production builds must use their pinned tokenizer."""
+    values = [item.get("text", ""), item["caption"]]
+    if "table" in item:
+        table = item["table"]
+        values.extend(c["label"] for c in table["columns"])
+        values.extend(v for row in table["rows"] for v in row["cells"].values())
+        values.extend([table["units"], *table["footnotes"]])
+    values.extend(v for b in item.get("branches", []) for k, v in b.items()
+                  if k in ("condition_text", "target_text"))
+    return "\n".join(values)
+
+
+def validate_build_integrity(pack, manifest):
+    card = pack["build_card_ref"]
+    require(card == manifest["build_card_ref"], "Pack/manifest build-card mismatch")
+    path = (EXAMPLES / card["local_path"]).resolve()
+    require(path.is_relative_to(EXAMPLES) and path.is_file(), "Missing/outside build card")
+    require(hashlib.sha256(path.read_bytes()).hexdigest() == card["sha256"], "Build-card SHA-256 mismatch")
+    index = manifest["guideline_index"]
+    integrity = index["build"]["integrity"]
+    require(integrity["index_embedder"] == integrity["query_embedder"], "Index/query embedder metadata mismatch")
+    embedded = integrity["index_embedder"] is not None
+    require(embedded == (manifest["retrieval"]["vector_index_version"] is not None), "Vector/index metadata mismatch")
+    require(embedded == (index["build"]["embedding_version"] is not None), "Build/embedder metadata mismatch")
+    if pack["synthetic"]:
+        require(integrity["evaluation_status"] in ("not_run", "reference_only"), "Synthetic clinical evaluation claim")
+    sources = indexed(pack["sources"], "source_id")
+    sections = index["sections"]
+    require([s["ordinal"] for s in sections] == list(range(len(sections))), "Invalid section ordering")
+    # For the local Markdown fixture, prove recorded sections follow original order.
+    last_position = {}
+    for section in sections:
+        for ref in section["source_refs"]:
+            source = sources[ref]
+            source_path = (EXAMPLES / source["local_path"]).resolve()
+            require(source_path.is_relative_to(EXAMPLES) and source_path.is_file(), "Invalid build source path")
+            if source_path.suffix == ".md":
+                source_text = source_path.read_text(encoding="utf-8", errors="strict")
+                position = source_text.find(f"## {source['section']}\n")
+                require(position >= 0 and position >= last_position.get(source_path, -1), "Source page/section order mismatch")
+                last_position[source_path] = position
+    section_order = {s["section_id"]: s["ordinal"] for s in sections}
+    positions = [section_order[c["parent_section_id"]] for c in index["content_items"]]
+    require(positions == sorted(positions), "Content reading order mismatch")
+    for item in index["content_items"]:
+        text = chunk_text(item)
+        require("\ufffd" not in text and not re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f]", text), "Corrupt/control glyph in chunk")
+        require(item["chunk_tokens"] <= integrity["max_chunk_tokens"], "Oversized guideline chunk")
+        if integrity["tokenizer_id"] == "fixture-whitespace-v1":
+            require(pack["synthetic"], "Fixture tokenizer in clinical artifact")
+            require(item["chunk_tokens"] == len(re.findall(r"\S+", text)), "Incorrect fixture chunk count")
 
 
 def validate_guideline_index(pack, manifest):
@@ -148,6 +210,7 @@ def validate_guideline_index(pack, manifest):
                 labels = {el.text for el in ET.fromstring(path.read_text()).iter() if el.tag.endswith("}text")}
                 for branch in item["branches"]:
                     require(branch["condition_text"] in labels and branch["target_text"] in labels, "Flowchart branch differs from fixture source")
+    validate_build_integrity(pack, manifest)
     for item in [*nodes.values(), *edges.values()]:
         require(set(item["content_ids"]) <= contents.keys(), "Unresolved graph content")
         cited = {s for cid in item["content_ids"] for s in contents[cid]["source_refs"]}
@@ -282,6 +345,8 @@ def validate_models(bundle, checks, packs):
     for model in models.values():
         checks["model_manifest.schema.json"].validate(model)
         require(model["artifact_hash"] == artifact_hash(model), "Model digest mismatch")
+        thinking = model["deployment"].get("thinking_budget", 0)
+        require(thinking <= model["deployment"]["max_output_tokens"], "thinking_budget exceeds max_output_tokens")
         require(date.fromisoformat(model["effective_date"]) < datetime.fromisoformat(model["expires_at"].replace("Z", "+00:00")).date(), "Invalid model validity interval")
         indexed(model["rule_pack_refs"], "id")
         for ref in model["rule_pack_refs"]:
@@ -525,6 +590,9 @@ def model_self_test(bundle, checks):
         (example, "parallel local models", lambda m: m["deployment"].update(max_resident_models=2)),
         (example, "extra waiting jobs", lambda m: m["deployment"].update(max_queued_jobs=4)),
         (example, "unbounded context", lambda m: m["deployment"].update(max_context_tokens=128000)),
+        (example, "excess output tokens", lambda m: m["deployment"].update(max_output_tokens=2049)),
+        (example, "thinking exceeds clinic cap", lambda m: m["deployment"].update(thinking_budget=513)),
+        (example, "thinking exceeds output", lambda m: m["deployment"].update(max_output_tokens=256, thinking_budget=512)),
         (example, "no unload verification", lambda m: m["deployment"].update(verify_unload=False)),
         (example, "WAN-dependent local job", lambda m: m["deployment"].update(network_required=True)),
         (example, "automatic remote fallback", lambda m: m["deployment"].update(automatic_remote_fallback=True)),
@@ -588,6 +656,10 @@ def main():
     if args.self_test:
         self_test(bundle, checks)
         model_self_test(bundle, checks)
+        from validate_data_access import self_test as data_access_self_test, validate as validate_data_access
+        accessor = json.loads((EXAMPLES / "data_accessor.json").read_text())
+        validate_data_access(accessor, checks)
+        data_access_self_test(accessor, checks)
     print("Reference verification only: no clinical approval, executable clinical engine or outcome benchmark is established.")
 
 

@@ -14,14 +14,14 @@ Offline-first clinical decision support and closed-loop care for all diseases an
 - Observation/ward movement and bed/unit tracking, discharge summaries, and point-of-care eMAR with deterministic repeat-dose review timers and optional local camera/barcode checks.
 - Offline CPOE and approved order sets, clinician-signed e-prescriptions, on-site/hub pharmacy queues and actual dispensing records with deterministic safety/interaction checks.
 - Immediate ingredient/class/cross-reactivity allergy checks through ordering and planned administration, with audited reviewable exceptions and late-hub-update reconciliation.
-- Rapid tests, laboratory panels and radiology/obstetric ultrasound reports with compressed attachments, critical-result review and source/sync provenance.
+- Rapid tests, laboratory panels and radiology/obstetric ultrasound/dermatology/pathology reports with compressed attachments and a typed, bounded local-handler/hub-accessor pipeline, critical-result review and source/sync provenance.
 - Structured SOAP/progress notes, longitudinal treatment plans, handoffs and discharge summaries committed atomically on the clinic node.
 - Pre-referral stabilization/handoff exports, specimen transport, laboratory results, acknowledgement and closed-loop follow-up.
 - Durable local records with asynchronous exchange, hub-boundary FHIR R4/SMART interoperability and offline-aware monitoring/aggregate reporting.
 - Formal role permissions and audited emergency record access, automatic idle lock, immutable PHI-access audit and mandatory database/media/backup encryption.
 - Returned referral consultation/discharge summaries for coordinated follow-up, plus de-identified surveillance/quality reports behind a separate county privacy boundary.
 - Five separately approved advisory AI modalities: NLP structuring, image screening aids, explanatory CDSS, calibrated forecasts and clinician-reviewed risk tiers for follow-up. Source/feature explanations, local/subgroup validation, bias controls and immutable output/override audit are required; deterministic rules retain dosing, triage and test-selection authority, with MedGemma 2 E4B text, 2D image and audio tasks each requiring local validation.
-- Typed and optional offline dictated notes become editable source-linked SOAP/observation/problem-code/plan/handoff drafts before clinician review and clinical commit; local ASR shares the serialized model budget.
+- Typed and optional offline dictated notes become editable source-linked SOAP/observation/problem-code/plan/handoff drafts before clinician review and clinical commit; local ASR shares the generative-worker budget and cannot remain resident with LiteRT-LM.
 - Acuity-first role-adaptive and solo-shift workspaces, with non-intrusive lab/discharge/referral workflow alerts and unchanged RBAC boundaries.
 
 Faster evidence-based decision-making is a measured acceptance objective: [benchmark gates](docs/TESTING.md#outcome-driven-decision-and-charting-benchmarks) compare protocol/dose decisions, reviewed charting and navigation time with current workflows while checking accuracy and source fidelity. No speed improvement has been demonstrated yet.
@@ -45,8 +45,8 @@ The [documentation index](docs/README.md) links clinical-content, AI, security, 
 | API and persistence | FastAPI, PostgreSQL |
 | Local advisory AI | MedGemma 2 E4B, including quantized LiteRT-LM candidates; optional MedASR or native E4B audio |
 | Hub advisory AI | MedGemma 2 26B MoE on approved GPU-equipped hub/server or VPC infrastructure only |
-| Embeddings | Qwen3-Embedding-0.6B |
-| Intent routing | Qwen3-1.7B |
+| Embeddings | EmbeddingGemma 2 270M text-only query/index target; pinned metadata and local validation required |
+| Intent routing | Explicit UI/deterministic routing first; optional bounded model proposals under the same serialized budget |
 | Model activation | Exact runtime/quantization, NLP/OCR/image/predictive tasks and local populations remain unapproved until validation; all share governed resource and review contracts |
 | Orchestration | Local LangGraph with restricted typed tools |
 | Retrieval | GraphRAG over approved document packs, with SQLite FTS5 and vector similarity; embedded graph store unselected pending [Relate/in-process/relational comparison](docs/AI.md#embedded-graph-storage-evaluation) |

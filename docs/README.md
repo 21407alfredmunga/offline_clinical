@@ -15,6 +15,7 @@ These documents translate the baseline design into implementation guidance. They
 | [AI](AI.md) | Implementing the five advisory modalities, retrieval/routing, clinician review, model governance, calibration or local/subgroup bias evaluation |
 | [Security](SECURITY.md) | Applying the RBAC matrix, emergency access, immutable audit, PHI encryption, idle lock and county disclosure controls |
 | [Testing](TESTING.md) | Planning verification, comparative decision/charting/navigation benchmarks and release acceptance |
+| [Specification prompt](SPEC_PROMPT.md) | Fine-tuned all-disease clinic-edge specification prompt grounded in MedGemma `edge_care` and `data_accessors` |
 | [Roadmap](ROADMAP.md) | Planning the ten-week delivery |
 | [Decisions](DECISIONS.md) | Checking assumptions, changes and unresolved dependencies |
 | [Operations readiness](../runbooks/README.md) | Preparing installation, downtime, restore and handoff |

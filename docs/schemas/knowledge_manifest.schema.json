@@ -4,8 +4,9 @@
   "title": "Offline Clinical reference knowledge_manifest v3",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "knowledge_manifest_id", "knowledge_manifest_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "synthetic", "deployment_enabled", "approval_status", "rule_pack_ref", "terminology_bindings", "sources", "indexed_assets", "retrieval", "approvals", "signature", "effective_date", "expires_at", "model_manifest_refs", "guideline_index", "rag_policy"],
+  "required": ["build_card_ref", "schema_version", "knowledge_manifest_id", "knowledge_manifest_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "synthetic", "deployment_enabled", "approval_status", "rule_pack_ref", "terminology_bindings", "sources", "indexed_assets", "retrieval", "approvals", "signature", "effective_date", "expires_at", "model_manifest_refs", "guideline_index", "rag_policy"],
   "properties": {
+    "build_card_ref": {"$ref": "rule_pack.schema.json#/$defs/buildCard"},
     "schema_version": {"const": "3.0.0"},
     "knowledge_manifest_id": {"$ref": "rule_pack.schema.json#/$defs/id"},
     "knowledge_manifest_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
@@ -34,6 +35,7 @@
       "type": "object", "additionalProperties": false,
       "required": ["scope", "access_mode", "patient_data_allowed", "clinical_authority", "model_generated_queries_allowed", "shared_background_budget_bytes", "failure_behavior"],
       "properties": {
+    "build_card_ref": {"$ref": "rule_pack.schema.json#/$defs/buildCard"},
         "scope": {"const": "approved_guideline_retrieval"},
         "access_mode": {"const": "prebuilt_read_only"},
         "patient_data_allowed": {"const": false},

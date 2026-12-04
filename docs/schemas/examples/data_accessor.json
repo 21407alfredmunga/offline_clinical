@@ -1,0 +1,498 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "policy": {
+    "profile_id": "fixture.normalization",
+    "profile_version": "1.0.0",
+    "clinic_network_access": false,
+    "remote_execution_tier": "referral_hub",
+    "lifecycle": "ExitStack",
+    "stream_semantics": "single_pass",
+    "cache_commit": "synchronous_fsync_atomic_rename",
+    "max_read_pixels": 100000000,
+    "max_decoded_bytes": 67108864,
+    "max_input_bytes": 16777216,
+    "max_frames": 16,
+    "max_downsampling": 8.0,
+    "require_patches_fully_in_source_image": true,
+    "approved_dicom_stores": [
+      "https://dicom.example.invalid/approved"
+    ],
+    "http": {
+      "connect_timeout_seconds": 5,
+      "read_timeout_seconds": 30,
+      "total_deadline_seconds": 60,
+      "max_retries": 2
+    },
+    "ct_windows": [
+      {
+        "center": 0,
+        "width": 2048
+      },
+      {
+        "center": 175,
+        "width": 80
+      },
+      {
+        "center": 40,
+        "width": 80
+      }
+    ],
+    "icc_cache_hash": "SHA3-512",
+    "credential_redaction": "PRESENT"
+  },
+  "acquisitions": [
+    {
+      "request_id": "fixture.request",
+      "sequence": 0,
+      "data_source": "DICOM_CXR_IMAGES",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "GenericDicomHandler",
+      "payload_ref": "fixture.payload.0",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.0",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 768,
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 1,
+      "data_source": "DICOM_CT_VOLUME",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "GenericDicomHandler",
+      "payload_ref": "fixture.payload.1",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.1",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 1536,
+      "shape": [
+        2,
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 2,
+      "data_source": "DICOM_MRI_VOLUME",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "GenericDicomHandler",
+      "payload_ref": "fixture.payload.2",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.2",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 512,
+      "shape": [
+        2,
+        16,
+        16,
+        1
+      ],
+      "dtype": "uint8"
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 3,
+      "data_source": "DICOM_WSI_MICROSCOPY_PYRAMID_LEVEL",
+      "execution_tier": "referral_hub",
+      "transport": "DicomDigitalPathologyData",
+      "handler": "WsiDicomHandler",
+      "payload_ref": "fixture.payload.3",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.3",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 768,
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8",
+      "dicom_store": "https://dicom.example.invalid/approved",
+      "downsampling": 8.0,
+      "patch": {
+        "x": 16,
+        "y": 16,
+        "width": 16,
+        "height": 16,
+        "source_width": 32,
+        "source_height": 32
+      }
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 4,
+      "data_source": "DICOM_MICROSCOPY_IMAGES",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "GenericDicomHandler",
+      "payload_ref": "fixture.payload.4",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.4",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 768,
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 5,
+      "data_source": "OPEN_SLIDE_IMAGE_PYRAMID_LEVEL",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "OpenSlideHandler",
+      "payload_ref": "fixture.payload.5",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.5",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 768,
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8",
+      "level_selector": {
+        "level_index": 0
+      },
+      "patch": {
+        "x": 0,
+        "y": 0,
+        "width": 16,
+        "height": 16,
+        "source_width": 32,
+        "source_height": 32
+      }
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 6,
+      "data_source": "TRADITIONAL_IMAGES",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "TraditionalImageHandler",
+      "payload_ref": "fixture.payload.6",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.6",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 768,
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8"
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 7,
+      "data_source": "TEXT",
+      "execution_tier": "clinic_node",
+      "transport": "text",
+      "handler": null,
+      "payload_ref": "fixture.payload.7",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.7",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 32
+    },
+    {
+      "request_id": "fixture.request",
+      "sequence": 8,
+      "data_source": "DICOM_EXTERNAL_CAMERA_IMAGES",
+      "execution_tier": "clinic_node",
+      "transport": "local_path",
+      "handler": "GenericDicomHandler",
+      "payload_ref": "fixture.payload.8",
+      "source_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+      "normalized_hash": "1111111111111111111111111111111111111111111111111111111111111111",
+      "report_id": "fixture.report",
+      "report_version": 1,
+      "attachment_id": "fixture.attachment.8",
+      "transform_profile": {
+        "id": "fixture.normalization",
+        "version": "1.0.0"
+      },
+      "local_committed_at": "2026-12-04T09:00:00Z",
+      "last_hub_sync_at": null,
+      "decoded_bytes": 768,
+      "shape": [
+        16,
+        16,
+        3
+      ],
+      "dtype": "uint8"
+    }
+  ],
+  "errors": [
+    {
+      "request_id": "fixture.rejected",
+      "code": "INVALID_REQUEST_FIELD_ERROR",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      }
+    },
+    {
+      "request_id": "fixture.rejected",
+      "code": "UNAPPROVED_DICOM_STORE_ERROR",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      }
+    },
+    {
+      "request_id": "fixture.rejected",
+      "code": "DICOM_TILED_FULL_ERROR",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      }
+    },
+    {
+      "request_id": "fixture.rejected",
+      "code": "DICOM_IMAGE_DOWNSAMPLING_TOO_LARGE_ERROR",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      }
+    },
+    {
+      "request_id": "fixture.rejected",
+      "code": "PATCH_OUTSIDE_OF_IMAGE_DIMENSIONS_ERROR",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      }
+    },
+    {
+      "request_id": "fixture.rejected",
+      "code": "INVALID_ICC_PROFILE_TRANSFORM_ERROR",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      }
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "INTERNAL_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "INVALID_CREDENTIALS_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "HTTP_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "DICOM_PATH_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "TOO_MANY_PATCHES_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "LEVEL_NOT_FOUND_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "EZ_WSI_STATE_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "IMAGE_DIMENSION_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "DICOM_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "UNHANDLED_GCS_FILE_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "UNHANDLED_HTTP_FILE_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "UNHANDLED_GENERIC_BYTES_ERROR"
+    },
+    {
+      "request_id": "fixture.rejected",
+      "field": "fixture_field",
+      "reason": "synthetic_rejection",
+      "retryable": false,
+      "credentials": {
+        "authorization": "PRESENT"
+      },
+      "code": "PATCH_DIMENSIONS_DO_NOT_MATCH_ENDPOINT_INPUT_DIMENSIONS_ERROR"
+    }
+  ]
+}

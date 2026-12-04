@@ -62,7 +62,8 @@
         "max_job_ms": {"type": "integer", "minimum": 1},
         "max_input_bytes": {"type": "integer", "minimum": 1},
         "max_context_tokens": {"type": "integer", "minimum": 1},
-        "max_output_tokens": {"type": "integer", "minimum": 1},
+        "max_output_tokens": {"type": "integer", "minimum": 1, "description": "Visible plus hidden/thinking tokens for one turn. Clinic LiteRT-LM tool-calling needs headroom for thinking_budget; 384 is too small."},
+        "thinking_budget": {"type": "integer", "minimum": 0, "maximum": 512, "description": "LiteRT-LM reasoning tokens counted inside max_output_tokens. Use 512 for tool-calling assisted_cdss; 0 for extract/mdt/JSON."},
         "max_image_pixels": {"type": "integer", "minimum": 1},
         "max_audio_seconds": {"type": "integer", "minimum": 1}
       }
@@ -99,7 +100,7 @@
     {"if": {"properties": {"synthetic": {"const": true}}}, "then": {"properties": {"deployment_enabled": {"const": false}, "approval_status": {"const": "draft"}, "approvals": {"maxItems": 0}, "signature": {"type": "null"}}}},
     {"if": {"properties": {"deployment_enabled": {"const": true}}}, "then": {"properties": {"synthetic": {"const": false}, "approval_status": {"const": "approved"}}}},
     {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approvals": {"minItems": 1}, "signature": {"type": "string", "minLength": 1}}}},
-    {"if": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["clinic_node", "clinic_workstation"]}}}}}, "then": {"properties": {"deployment": {"properties": {"network_required": {"const": false}, "peak_memory_bytes": {"maximum": 6442450944}, "max_resident_models": {"const": 1}, "max_queued_jobs": {"maximum": 3}, "max_context_tokens": {"maximum": 4096}, "max_output_tokens": {"maximum": 384}}}}}},
+    {"if": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["clinic_node", "clinic_workstation"]}}}}}, "then": {"properties": {"deployment": {"properties": {"network_required": {"const": false}, "peak_memory_bytes": {"maximum": 6442450944}, "max_resident_models": {"const": 1}, "max_queued_jobs": {"maximum": 3}, "max_context_tokens": {"maximum": 4096}, "max_output_tokens": {"maximum": 2048}, "thinking_budget": {"maximum": 512}}}}}},
     {"if": {"properties": {"model": {"properties": {"family": {"const": "medgemma_2_26b_moe"}}}}}, "then": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["referral_hub", "server_vpc"]}, "accelerator": {"const": "gpu"}, "peak_vram_bytes": {"minimum": 1}}}, "model": {"properties": {"input_formats": {"items": {"enum": ["text", "image_2d"]}}}}}}},
     {"if": {"properties": {"model": {"properties": {"family": {"const": "medasr"}}}}}, "then": {"properties": {"ai_modality": {"const": "nlp_structuring"}, "model": {"properties": {"input_formats": {"const": ["audio"]}}}, "authority": {"properties": {"tool_access": {"const": "none"}}}}}},
     {"if": {"properties": {"model": {"properties": {"input_formats": {"contains": {"const": "audio"}}}}}}, "then": {"properties": {"ai_modality": {"const": "nlp_structuring"}, "deployment": {"required": ["max_audio_seconds"]}, "authority": {"properties": {"reviewable_transcript_required": {"const": true}}}}}},

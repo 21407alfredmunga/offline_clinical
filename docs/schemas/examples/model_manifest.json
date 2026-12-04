@@ -25,7 +25,7 @@
         {
           "system": "https://offline-clinical.example/CodeSystem/fixture",
           "code": "mat-presentation",
-          "display": "Acute maternity/emergency: suspected postpartum haemorrhage — SYNTHETIC",
+          "display": "Acute maternity/emergency: suspected postpartum haemorrhage \u2014 SYNTHETIC",
           "version": "fixture-1.0.0"
         }
       ],
@@ -45,7 +45,7 @@
     {
       "id": "fixture.mat",
       "version": "3.0.0",
-      "artifact_hash": "f2539ff778c9dd8eefa843b43e4fd3afb6301255d814693113d1e12f1369d631"
+      "artifact_hash": "025a7bf7bf03624c27b610361dd96d9f8559f95ced694e8b94a48c868626313a"
     }
   ],
   "model": {
@@ -71,10 +71,11 @@
     "max_resident_models": 1,
     "max_queued_jobs": 3,
     "verify_unload": true,
-    "max_job_ms": 30000,
+    "max_job_ms": 180000,
     "max_input_bytes": 16384,
     "max_context_tokens": 4096,
-    "max_output_tokens": 384
+    "max_output_tokens": 2048,
+    "thinking_budget": 0
   },
   "authority": {
     "database_credentials": false,
@@ -121,5 +122,5 @@
     "missingness_checks_required": true,
     "deterministic_fallback_required": true
   },
-  "artifact_hash": "15893b2aaad2ed2ecf3242ebf2a1601ac2e17e6c54cdcb9135acd95d0c9008ad"
+  "artifact_hash": "242df06098c6f588092d2e26b03fd6297f0752f40f9eb0c1223987243d31eae9"
 }

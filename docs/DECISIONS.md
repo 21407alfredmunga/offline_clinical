@@ -127,6 +127,34 @@ The standalone `model_manifest` format `1.0.0` and optional v3 bundle `model_man
 
 Updated AI/architecture, ownership/content, UI/security/scope, contracts, schemas and testing references together. Reference verification checks seven schemas, 27 closed vocabularies, both clinical pairs and 35 model/linkage rejection cases; these counts describe software-reference checks only.
 
+## MedGemma edge_care / data-accessor alignment — 2026-12-04
+
+**D43 — reference invariants accepted from inspected MedGemma sources; clinic-node fit still unmeasured.** Reviewed `cookbook/edge_care` (architecture, `agent.py`, `config.py`, `tools/calculators.py`, `tools/guidelines.py`, `eval_guideline_rag.py`) and `python/data_accessors` (`ErrorCode`, `AccessorDataSource`, `process_files_with_handlers`, CXR/CT/MR/OpenSlide/WSI handlers). These sources are educational Apache-2.0 code plus HAI-DEF-gated weights; they are not a clinical EHR, GraphRAG, or 16 GB node measurement.
+
+| ID / owner | Chosen behavior | Alternative rejected | Affected contract |
+| --- | --- | --- | --- |
+| D43a / R5 + R4 | Clinic text jobs: 4,096 context, 2,048 output tokens including `thinking_budget` (512 for tool-calling `assisted_cdss`, 0 for extract/mdt). CPU admission ceiling 180 s | 384 output tokens cannot host LiteRT-LM thinking; 30 s abort fails 20–60 s CPU turns | [model manifest](schemas/model_manifest.schema.json), [AI](AI.md#edge-care-and-litert-lm-reference-patterns) |
+| D43b / R4 + R5 | One generative/ASR/vision worker. Measured mmap EmbeddingGemma 2 270M (165 MB) may co-reside with E4B inside 6 GiB. Serialize MedASR/`torch` (no official LiteRT export; 16 kHz mono 16-bit PCM WAV) | Unloading the embedder before every query adds ~14 s cold E4B reload; loading torch + LiteRT-LM together is out of budget | [Architecture budgets](ARCHITECTURE.md#resource-assumptions--not-benchmark-results) |
+| D43c / R3 + R5 | Application tool allowlist must be able to deny. Calculators return structured dicts/`error` keys; models never recommend doses or do arithmetic | Copying `approve_tool_call` always-`True` would give the model unbounded Python | [Authority](CONTRACTS.md#model-deployment-contract), [clinical content](CLINICAL_CONTENT.md) |
+| D43d / R5 | Retrieval prefixes, 768-d L2 vectors, 1,300/±300/4,800 char budgets and `eval_guideline_rag.py` metrics (page_recall@1/@5, false refusal, OOS abstention, threshold sweep). Recalibrate `abstain_threshold` per pack; 0.74 is ASHA HBYC-only | Treating edge_care's flat SQLite index as GraphRAG or shipping 0.74 globally | [AI retrieval](AI.md#pack-build-integrity-and-rag-evaluation), [TESTING](TESTING.md#pack-build-and-rag-harness-gates) |
+| D43e / R3 + R4 + R5 | Closed `DataAccessorError` catalog matches upstream `ErrorCode`; add `DICOM_EXTERNAL_CAMERA_IMAGES` (XC). Clinic adapters parse numeric-string rescale tags; do not call `__len__()` then iterate | The six-code subset hid handler failures; upstream `isinstance(int\|float)` skips string rescale tags | [DATA_ACCESS](DATA_ACCESS.md), [platform vocabulary](CONTRACTS.md#canonical-vocabulary) |
+
+GraphRAG/RAG-Anything remain clinic extensions (D37/D41); edge_care does not implement them. D41 (Relate vs in-process vs SQLite) stays open. [Fine-tuned specification prompt](SPEC_PROMPT.md).
+
+Reference verification after D43: `validate_examples.py --self-test` accepts nine Draft 2020-12 schemas, 32 closed vocabularies, both synthetic pack/manifest pairs, 36 pack mutations, 38 unsafe model/linkage cases, nine `AccessorDataSource` tags (including XC) and the 19-code `DataAccessorError` catalog. These are software-reference checks only.
+
+## Specification changelog — 2026-12-04 (D43)
+
+| Updated files | Change |
+| --- | --- |
+| [ARCHITECTURE.md](ARCHITECTURE.md), [AI.md](AI.md), [TEAM.md](TEAM.md), [CLINICAL_CONTENT.md](CLINICAL_CONTENT.md), [TESTING.md](TESTING.md) | Disease-agnostic packs; 4,096/2,048 tokens with thinking 512/0; 180 s CPU ceiling; E4B+270M mmap co-residency vs MedASR serialize; full accessor/eval contracts; merged duplicate test sections |
+| [CONTRACTS.md](CONTRACTS.md), [DATA_ACCESS.md](DATA_ACCESS.md), [UI.md](UI.md), [README.md](../README.md), [docs/README.md](README.md) | Deduplicated vocabulary; XC source; tool-deny; numeric-string rescale; `__len__()` must not consume then iterate |
+| [platform_contract.schema.json](schemas/platform_contract.schema.json), [model_manifest.schema.json](schemas/model_manifest.schema.json), [data_accessor.schema.json](schemas/data_accessor.schema.json), [build_integrity.schema.json](schemas/build_integrity.schema.json), [guideline_index.schema.json](schemas/guideline_index.schema.json), [rule_pack.schema.json](schemas/rule_pack.schema.json) | Unique enums; clinic output/thinking caps; optional chunk prefix and passage budgets; removed stray nested `build_card_ref` keys |
+| [model_manifest.json](schemas/examples/model_manifest.json), [data_accessor.json](schemas/examples/data_accessor.json), [multi_disease_bundle.json](schemas/examples/multi_disease_bundle.json) | Rehashed E4B fixture (`242df060…`); XC acquisition plus 19 error codes; existing maternity PPH + NCD hypertension synthetic pair retained |
+| [validate_examples.py](schemas/validate_examples.py), [validate_data_access.py](schemas/validate_data_access.py), [schemas/README.md](schemas/README.md) | thinking ≤ output; excess-token negatives; data-access self-test requires full source/error catalogs |
+| [SPEC_PROMPT.md](SPEC_PROMPT.md) | Fine-tuned all-disease megaprompt grounded in inspected MedGemma `edge_care` and `data_accessors` |
+| [DECISIONS.md](DECISIONS.md) | D43, this changelog and open questions |
+
 ## Clarifications since the baseline
 
 - As of 2026-12-03, medical text drafts target MedGemma 2 4B (E4B), `google/medgemma-2-E4B-it`; exact revision, quantization, runtime compatibility and memory fit remain subject to the [week-one gate](AI.md#week-one-compatibility-gate).
@@ -145,7 +173,10 @@ Updated AI/architecture, ownership/content, UI/security/scope, contracts, schema
 | Device CPU/SSD/OS, UPS and spare-node access | R4 | Week 1 |
 | Dependency versions, model artifacts and runtime compatibility | R1–R5 by layer | Week 1 |
 | Measured usable RAM, protected clinical allocation/AI cap, unload/load peaks, queue deadlines and admission thresholds on the 16 GB device | R4/R5 | Week-one benchmark; before AI activation |
-| D41: Relate by Neo4j versus in-process/SQLite indexing; pinned runtime/license/file format, read-only enforcement, full-pack RAM/cold-load/latency, brownout/partial-activation recovery and source parity | R4 accountable; R5 adapters, R3 source/safety contract, R1/R2 fallback usability | Before graph-store selection/activation; measured evidence required |
+| MedGemma 2 E4B LiteRT-LM RSS/KV/encoder peaks with PostgreSQL + FastAPI; E4B + EmbeddingGemma 2 270M mmap co-residency versus per-query unload; 4.69 GB + 165 MB file sizes are not node RSS | R4/R5 | Week-one benchmark; D43 planning envelope only |
+| Recalibrated per-pack `abstain_threshold`, embedder prefixes and `eval_guideline_rag.py` held-out sets for all six domains (ASHA 0.74 / 60 questions are not the release gate) | R5 + external reviewers | Before retrieval/MedGemma activation |
+| D41: Relate by Neo4j versus in-process/SQLite indexing; pinned runtime/license/file format, read-only enforcement, full-pack RAM/cold-load/latency, brownout/partial-activation recovery and source parity. edge_care SQLite is a dense-vector example, not the selected graph store | R4 accountable; R5 adapters, R3 source/safety contract, R1/R2 fallback usability | Before graph-store selection/activation; measured evidence required |
+| Official MedASR LiteRT export or approved alternative speech runtime; 16 kHz mono 16-bit PCM WAV and English-only limits until local evaluation | R5 + R4 | Before dictation activation |
 | UPS shutdown reserve, PostgreSQL/checkpoint tuning, disk warning/critical thresholds and protected WAL reserve | R4 + operational owner | Before durability acceptance |
 | Facility-tier/capability vocabulary, cross-domain precedence, calculator input freshness and approved exclusions/urgent-referral exceptions | R3 + external approvers | Before affected pack activation |
 | Pack review/expiry/revocation policy, offline revocation limits, signing-key custody and compatible rollback policy | R3/R5/R4 + institution | Before pack distribution/activation |

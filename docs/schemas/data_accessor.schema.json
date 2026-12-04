@@ -1,0 +1,99 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/data_accessor.schema.json",
+  "title": "Diagnostic data-access reference examples v1",
+  "description": "Example container; runtime consumers validate individual $defs. Declared bounds do not prove decoder correctness, cleanup, authorization or redaction of underlying exceptions.",
+  "type": "object", "additionalProperties": false,
+  "required": ["schema_version", "synthetic", "policy", "acquisitions", "errors"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"}, "synthetic": {"const": true},
+    "policy": {"$ref": "#/$defs/policy"},
+    "acquisitions": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/DataAcquisition"}},
+    "errors": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/DataAccessorError"}}
+  },
+  "$defs": {
+    "policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["profile_id", "profile_version", "clinic_network_access", "remote_execution_tier", "lifecycle", "stream_semantics", "cache_commit", "max_read_pixels", "max_decoded_bytes", "max_input_bytes", "max_frames", "max_downsampling", "require_patches_fully_in_source_image", "approved_dicom_stores", "http", "ct_windows", "icc_cache_hash", "credential_redaction"],
+      "properties": {
+        "profile_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "profile_version": {"$ref": "rule_pack.schema.json#/$defs/version"},
+        "clinic_network_access": {"const": false}, "remote_execution_tier": {"const": "referral_hub"},
+        "lifecycle": {"const": "ExitStack"}, "stream_semantics": {"const": "single_pass"},
+        "cache_commit": {"const": "synchronous_fsync_atomic_rename"},
+        "max_read_pixels": {"type": "integer", "minimum": 1, "maximum": 100000000},
+        "max_decoded_bytes": {"type": "integer", "minimum": 1, "maximum": 1073741824},
+        "max_input_bytes": {"type": "integer", "minimum": 1, "maximum": 1073741824},
+        "max_frames": {"type": "integer", "minimum": 1, "maximum": 4096},
+        "max_downsampling": {"type": "number", "minimum": 1, "maximum": 8},
+        "require_patches_fully_in_source_image": {"const": true},
+        "approved_dicom_stores": {"type": "array", "uniqueItems": true, "items": {"type": "string", "format": "uri", "pattern": "^https://"}},
+        "http": {
+          "type": "object", "additionalProperties": false, "required": ["connect_timeout_seconds", "read_timeout_seconds", "total_deadline_seconds", "max_retries"],
+          "properties": {
+            "connect_timeout_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 5},
+            "read_timeout_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 30},
+            "total_deadline_seconds": {"type": "number", "exclusiveMinimum": 0, "maximum": 60},
+            "max_retries": {"type": "integer", "minimum": 0, "maximum": 2}
+          }
+        },
+        "ct_windows": {"type": "array", "minItems": 1, "maxItems": 3, "items": {"type": "object", "additionalProperties": false, "required": ["center", "width"], "properties": {"center": {"type": "number"}, "width": {"type": "number", "exclusiveMinimum": 0}}}, "oneOf": [{"maxItems": 1}, {"minItems": 3}]},
+        "icc_cache_hash": {"const": "SHA3-512"}, "credential_redaction": {"const": "PRESENT"}
+      }
+    },
+    "level_selector": {
+      "oneOf": [
+        {"type": "object", "additionalProperties": false, "required": ["level_index"], "properties": {"level_index": {"type": "integer", "minimum": 0}}},
+        {"type": "object", "additionalProperties": false, "required": ["dimensions"], "properties": {"dimensions": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 1}}}},
+        {"type": "object", "additionalProperties": false, "required": ["pixel_spacing_mmp"], "properties": {"pixel_spacing_mmp": {"type": "number", "exclusiveMinimum": 0}}}
+      ]
+    },
+    "patch": {
+      "type": "object", "additionalProperties": false, "required": ["x", "y", "width", "height", "source_width", "source_height"],
+      "properties": {
+        "x": {"type": "integer", "minimum": 0}, "y": {"type": "integer", "minimum": 0},
+        "width": {"type": "integer", "minimum": 1}, "height": {"type": "integer", "minimum": 1},
+        "source_width": {"type": "integer", "minimum": 1}, "source_height": {"type": "integer", "minimum": 1}
+      }
+    },
+    "DataAcquisition": {
+      "type": "object", "additionalProperties": false,
+      "required": ["request_id", "sequence", "data_source", "execution_tier", "transport", "handler", "payload_ref", "source_hash", "normalized_hash", "report_id", "report_version", "attachment_id", "transform_profile", "local_committed_at", "last_hub_sync_at", "decoded_bytes"],
+      "properties": {
+        "request_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "sequence": {"type": "integer", "minimum": 0},
+        "data_source": {"$ref": "platform_contract.schema.json#/$defs/accessor_data_source"},
+        "execution_tier": {"enum": ["clinic_node", "referral_hub"]},
+        "transport": {"$ref": "platform_contract.schema.json#/$defs/data_transport"},
+        "handler": {"oneOf": [{"$ref": "platform_contract.schema.json#/$defs/local_file_handler"}, {"type": "null"}]},
+        "payload_ref": {"$ref": "rule_pack.schema.json#/$defs/id"},
+        "source_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"}, "normalized_hash": {"$ref": "rule_pack.schema.json#/$defs/hash"},
+        "report_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "report_version": {"type": "integer", "minimum": 1},
+        "attachment_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "transform_profile": {"$ref": "rule_pack.schema.json#/$defs/versionRef"},
+        "local_committed_at": {"type": "string", "format": "date-time"}, "last_hub_sync_at": {"type": ["string", "null"], "format": "date-time"},
+        "decoded_bytes": {"type": "integer", "minimum": 1, "maximum": 1073741824},
+        "shape": {"type": "array", "minItems": 3, "maxItems": 4, "items": {"type": "integer", "minimum": 1}},
+        "dtype": {"const": "uint8"}, "level_selector": {"$ref": "#/$defs/level_selector"}, "patch": {"$ref": "#/$defs/patch"},
+        "downsampling": {"type": "number", "minimum": 1, "maximum": 8},
+        "dicom_store": {"type": "string", "format": "uri", "pattern": "^https://"},
+        "icc_profile_hash": {"type": "string", "pattern": "^[a-f0-9]{128}$"}
+      },
+      "allOf": [
+        {"if": {"properties": {"execution_tier": {"const": "clinic_node"}}}, "then": {"properties": {"transport": {"enum": ["local_path", "bytes_io", "text", "input_bytes", "data_uri"]}}, "not": {"required": ["dicom_store"]}}},
+        {"if": {"properties": {"data_source": {"const": "TEXT"}}}, "then": {"properties": {"handler": {"type": "null"}}, "not": {"anyOf": [{"required": ["shape"]}, {"required": ["dtype"]}]}}, "else": {"required": ["shape", "dtype"], "properties": {"handler": {"$ref": "platform_contract.schema.json#/$defs/local_file_handler"}}}},
+        {"if": {"properties": {"data_source": {"const": "OPEN_SLIDE_IMAGE_PYRAMID_LEVEL"}}}, "then": {"required": ["level_selector"], "properties": {"handler": {"const": "OpenSlideHandler"}}}},
+        {"if": {"properties": {"data_source": {"const": "DICOM_WSI_MICROSCOPY_PYRAMID_LEVEL"}}}, "then": {"properties": {"handler": {"const": "WsiDicomHandler"}}}},
+        {"if": {"properties": {"data_source": {"const": "TRADITIONAL_IMAGES"}}}, "then": {"properties": {"handler": {"const": "TraditionalImageHandler"}}}},
+        {"if": {"properties": {"data_source": {"enum": ["DICOM_CXR_IMAGES", "DICOM_CT_VOLUME", "DICOM_MRI_VOLUME", "DICOM_MICROSCOPY_IMAGES", "DICOM_EXTERNAL_CAMERA_IMAGES"]}}}, "then": {"properties": {"handler": {"const": "GenericDicomHandler"}}}},
+        {"if": {"properties": {"transport": {"enum": ["DicomGenericData", "DicomDigitalPathologyData"]}}}, "then": {"required": ["dicom_store"]}},
+        {"if": {"properties": {"transport": {"const": "DicomDigitalPathologyData"}}}, "then": {"required": ["downsampling", "patch"], "properties": {"data_source": {"const": "DICOM_WSI_MICROSCOPY_PYRAMID_LEVEL"}}}}
+      ]
+    },
+    "DataAccessorError": {
+      "type": "object", "additionalProperties": false, "required": ["request_id", "code", "field", "reason", "retryable", "credentials"],
+      "properties": {
+        "request_id": {"$ref": "rule_pack.schema.json#/$defs/id"}, "code": {"$ref": "platform_contract.schema.json#/$defs/data_accessor_error_code"},
+        "field": {"$ref": "rule_pack.schema.json#/$defs/id"}, "reason": {"$ref": "rule_pack.schema.json#/$defs/id"}, "retryable": {"type": "boolean"},
+        "credentials": {"type": "object", "additionalProperties": false, "properties": {"authorization": {"const": "PRESENT"}, "cookie": {"const": "PRESENT"}, "access_token": {"const": "PRESENT"}, "signed_url": {"const": "PRESENT"}}}
+      }
+    }
+  }
+}

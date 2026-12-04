@@ -1,0 +1,276 @@
+[
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 0,
+    "data_source": "DICOM_CXR_IMAGES",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 1,
+    "data_source": "DICOM_CT_VOLUME",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 2,
+    "data_source": "DICOM_MRI_VOLUME",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 3,
+    "data_source": "DICOM_WSI_MICROSCOPY_PYRAMID_LEVEL",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 4,
+    "data_source": "DICOM_MICROSCOPY_IMAGES",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 5,
+    "data_source": "OPEN_SLIDE_IMAGE_PYRAMID_LEVEL",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 6,
+    "data_source": "TRADITIONAL_IMAGES",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null,
+    "shape": [
+      16,
+      16,
+      3
+    ],
+    "dtype": "uint8"
+  },
+  {
+    "kind": "DataAcquisition",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "sequence": 7,
+    "data_source": "TEXT",
+    "payload_ref": "fixture.unprovisioned-payload",
+    "source_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "normalized_sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "report_ref": "fixture.report",
+    "report_version": 1,
+    "attachment_id": "fixture.attachment",
+    "transform_profile": {
+      "id": "fixture.unprovisioned-transform",
+      "version": "1.0.0",
+      "artifact_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "local_committed_at": "2026-12-04T00:00:00Z",
+    "last_hub_sync_at": null
+  },
+  {
+    "kind": "DataAccessorError",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "code": "INVALID_REQUEST_FIELD_ERROR",
+    "field": "input",
+    "reason": "fixture_rejection",
+    "retryable": false,
+    "credentials": {
+      "authorization": "PRESENT"
+    }
+  },
+  {
+    "kind": "DataAccessorError",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "code": "UNAPPROVED_DICOM_STORE_ERROR",
+    "field": "input",
+    "reason": "fixture_rejection",
+    "retryable": false,
+    "credentials": {
+      "authorization": "PRESENT"
+    }
+  },
+  {
+    "kind": "DataAccessorError",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "code": "DICOM_TILED_FULL_ERROR",
+    "field": "input",
+    "reason": "fixture_rejection",
+    "retryable": false,
+    "credentials": {
+      "authorization": "PRESENT"
+    }
+  },
+  {
+    "kind": "DataAccessorError",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "code": "DICOM_IMAGE_DOWNSAMPLING_TOO_LARGE_ERROR",
+    "field": "input",
+    "reason": "fixture_rejection",
+    "retryable": false,
+    "credentials": {
+      "authorization": "PRESENT"
+    }
+  },
+  {
+    "kind": "DataAccessorError",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "code": "PATCH_OUTSIDE_OF_IMAGE_DIMENSIONS_ERROR",
+    "field": "input",
+    "reason": "fixture_rejection",
+    "retryable": false,
+    "credentials": {
+      "authorization": "PRESENT"
+    }
+  },
+  {
+    "kind": "DataAccessorError",
+    "schema_version": "1.0.0",
+    "request_id": "fixture.request",
+    "code": "INVALID_ICC_PROFILE_TRANSFORM_ERROR",
+    "field": "input",
+    "reason": "fixture_rejection",
+    "retryable": false,
+    "credentials": {
+      "authorization": "PRESENT"
+    }
+  }
+]

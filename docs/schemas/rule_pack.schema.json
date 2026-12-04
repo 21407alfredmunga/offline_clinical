@@ -5,8 +5,9 @@
   "description": "Structural reference only. Pair with a knowledge_manifest carrying a versioned RAG fairness policy; retrieval never changes deterministic authority. Schema validity is not clinical approval, terminology validation, signature verification or permission to deploy.",
   "type": "object",
   "additionalProperties": false,
-  "required": ["schema_version", "rule_pack_id", "rule_pack_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "title", "synthetic", "deployment_enabled", "approval_status", "approvals", "signature", "effective_date", "expires_at", "knowledge_manifest_ref", "applicability", "terminology_bindings", "sources", "inputs", "workflow_mode", "triage_decision_tree", "red_flags", "syndromic_pathways", "calculators", "allergy_rules", "source_assets", "stabilization_checklists", "handoff_templates", "supplemental_modules", "fallback_refs", "dependencies", "guideline_index_ref", "guideline_links"],
+  "required": ["build_card_ref", "schema_version", "rule_pack_id", "rule_pack_version", "artifact_hash", "clinical_domain", "presentation_code", "facility_tier", "title", "synthetic", "deployment_enabled", "approval_status", "approvals", "signature", "effective_date", "expires_at", "knowledge_manifest_ref", "applicability", "terminology_bindings", "sources", "inputs", "workflow_mode", "triage_decision_tree", "red_flags", "syndromic_pathways", "calculators", "allergy_rules", "source_assets", "stabilization_checklists", "handoff_templates", "supplemental_modules", "fallback_refs", "dependencies", "guideline_index_ref", "guideline_links"],
   "properties": {
+    "build_card_ref": {"$ref": "#/$defs/buildCard"},
     "schema_version": {"const": "3.0.0"},
     "rule_pack_id": {"$ref": "#/$defs/id"},
     "rule_pack_version": {"$ref": "#/$defs/version"},
@@ -75,6 +76,7 @@
     {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approvals": {"minItems": 1}, "signature": {"type": "string", "minLength": 1}}}}
   ],
   "$defs": {
+    "buildCard": {"type": "object", "additionalProperties": false, "required": ["local_path", "sha256"], "properties": {"local_path": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*\\.CARD\\.md$"}, "sha256": {"$ref": "#/$defs/hash"}}},
     "id": {"type": "string", "minLength": 1, "pattern": "^[A-Za-z0-9][A-Za-z0-9_.-]*$"},
     "text": {"type": "string", "minLength": 1},
     "version": {"type": "string", "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$"},
