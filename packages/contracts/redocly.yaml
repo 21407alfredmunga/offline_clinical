@@ -1,0 +1,3 @@
+extends: [recommended]
+rules:
+  operation-4xx-response: off # GET /health is unauthenticated and has no 4xx by design

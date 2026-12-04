@@ -1,0 +1,14 @@
+node_modules
+dist
+dev-dist
+coverage
+test-results
+playwright-report
+.env*.local
+*.log
+.playwright-mcp/
+apps/web/.impeccable/hook.cache.json
+**/.impeccable/hook.pending.json
+**/.impeccable/config.local.json
+**/.impeccable/review/
+**/.impeccable/mocks/

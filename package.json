@@ -1,0 +1,15 @@
+{
+  "name": "clinic-edge",
+  "private": true,
+  "packageManager": "pnpm@12.23.0",
+  "scripts": {
+    "dev": "pnpm -C apps/web dev",
+    "check": "pnpm -C apps/web check",
+    "build": "pnpm -C apps/web build",
+    "e2e": "pnpm -C apps/web e2e",
+    "contract:lint": "pnpm -C apps/web contract:lint"
+  },
+  "engines": {
+    "node": ">=20.19"
+  }
+}

@@ -1,0 +1,7 @@
+packages:
+  - apps/*
+
+allowBuilds:
+  esbuild: true
+  # msw postinstall disabled: run `pnpm -C apps/web exec msw init public` after bumping msw
+  msw: false

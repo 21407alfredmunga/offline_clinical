@@ -1,0 +1,494 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-01T16:56:30.767154+00:00",
+  "title": "Design System: Clinic Edge",
+  "extensions": {
+    "colorMeta": {
+      "ocean-blue": {
+        "role": "primary",
+        "displayName": "Ocean Blue",
+        "canonical": "#1d4e89",
+        "oklch": "oklch(42.3% 0.111 255)",
+        "tonalRamp": [
+          "oklch(15% 0.030 255)",
+          "oklch(27% 0.055 255)",
+          "oklch(39% 0.079 255)",
+          "oklch(51% 0.103 255)",
+          "oklch(63% 0.095 255)",
+          "oklch(75% 0.071 255)",
+          "oklch(86% 0.049 255)",
+          "oklch(95% 0.030 255)"
+        ]
+      },
+      "accent-tint": {
+        "role": "secondary",
+        "displayName": "Accent Tint",
+        "canonical": "#dce8f7",
+        "oklch": "oklch(92.6% 0.024 254)",
+        "tonalRamp": [
+          "oklch(15% 0.007 254)",
+          "oklch(27% 0.012 254)",
+          "oklch(39% 0.017 254)",
+          "oklch(51% 0.022 254)",
+          "oklch(63% 0.021 254)",
+          "oklch(75% 0.015 254)",
+          "oklch(86% 0.011 254)",
+          "oklch(95% 0.007 254)"
+        ]
+      },
+      "danger-red": {
+        "role": "signal",
+        "displayName": "Danger Red",
+        "canonical": "#b3122b",
+        "oklch": "oklch(49.1% 0.189 22)",
+        "tonalRamp": [
+          "oklch(15% 0.051 22)",
+          "oklch(27% 0.093 22)",
+          "oklch(39% 0.134 22)",
+          "oklch(51% 0.175 22)",
+          "oklch(63% 0.161 22)",
+          "oklch(75% 0.120 22)",
+          "oklch(86% 0.082 22)",
+          "oklch(95% 0.051 22)"
+        ]
+      },
+      "danger-wash": {
+        "role": "signal",
+        "displayName": "Danger Wash",
+        "canonical": "#fde8eb",
+        "oklch": "oklch(94.9% 0.023 8)",
+        "tonalRamp": [
+          "oklch(15% 0.006 8)",
+          "oklch(27% 0.011 8)",
+          "oklch(39% 0.016 8)",
+          "oklch(51% 0.022 8)",
+          "oklch(63% 0.020 8)",
+          "oklch(75% 0.015 8)",
+          "oklch(86% 0.010 8)",
+          "oklch(95% 0.006 8)"
+        ]
+      },
+      "next-yellow": {
+        "role": "signal",
+        "displayName": "Next Yellow",
+        "canonical": "#f5c400",
+        "oklch": "oklch(84.0% 0.172 90)",
+        "tonalRamp": [
+          "oklch(15% 0.047 90)",
+          "oklch(27% 0.084 90)",
+          "oklch(39% 0.122 90)",
+          "oklch(51% 0.159 90)",
+          "oklch(63% 0.147 90)",
+          "oklch(75% 0.109 90)",
+          "oklch(86% 0.075 90)",
+          "oklch(95% 0.047 90)"
+        ]
+      },
+      "ok-green": {
+        "role": "signal",
+        "displayName": "OK Green",
+        "canonical": "#1e7a4f",
+        "oklch": "oklch(51.6% 0.109 158)",
+        "tonalRamp": [
+          "oklch(15% 0.030 158)",
+          "oklch(27% 0.053 158)",
+          "oklch(39% 0.077 158)",
+          "oklch(51% 0.101 158)",
+          "oklch(63% 0.093 158)",
+          "oklch(75% 0.069 158)",
+          "oklch(86% 0.047 158)",
+          "oklch(95% 0.030 158)"
+        ]
+      },
+      "warn-amber-ink": {
+        "role": "signal",
+        "displayName": "Warn Amber Ink",
+        "canonical": "#7a4e00",
+        "oklch": "oklch(46.2% 0.099 72)",
+        "tonalRamp": [
+          "oklch(15% 0.027 72)",
+          "oklch(27% 0.049 72)",
+          "oklch(39% 0.070 72)",
+          "oklch(51% 0.092 72)",
+          "oklch(63% 0.085 72)",
+          "oklch(75% 0.063 72)",
+          "oklch(86% 0.043 72)",
+          "oklch(95% 0.027 72)"
+        ]
+      },
+      "warn-wash": {
+        "role": "signal",
+        "displayName": "Warn Wash",
+        "canonical": "#fff1c7",
+        "oklch": "oklch(95.9% 0.056 92)",
+        "tonalRamp": [
+          "oklch(15% 0.015 92)",
+          "oklch(27% 0.028 92)",
+          "oklch(39% 0.040 92)",
+          "oklch(51% 0.052 92)",
+          "oklch(63% 0.048 92)",
+          "oklch(75% 0.036 92)",
+          "oklch(86% 0.025 92)",
+          "oklch(95% 0.015 92)"
+        ]
+      },
+      "sky-page": {
+        "role": "neutral",
+        "displayName": "Sky Page",
+        "canonical": "#d6e4f5",
+        "oklch": "oklch(91.3% 0.028 253)",
+        "tonalRamp": [
+          "oklch(15% 0.008 253)",
+          "oklch(27% 0.014 253)",
+          "oklch(39% 0.020 253)",
+          "oklch(51% 0.026 253)",
+          "oklch(63% 0.024 253)",
+          "oklch(75% 0.018 253)",
+          "oklch(86% 0.012 253)",
+          "oklch(95% 0.008 253)"
+        ]
+      },
+      "rail-blue": {
+        "role": "neutral",
+        "displayName": "Rail Blue",
+        "canonical": "#eaf1fb",
+        "oklch": "oklch(95.6% 0.015 257)",
+        "tonalRamp": [
+          "oklch(15% 0.004 257)",
+          "oklch(27% 0.008 257)",
+          "oklch(39% 0.011 257)",
+          "oklch(51% 0.014 257)",
+          "oklch(63% 0.013 257)",
+          "oklch(75% 0.010 257)",
+          "oklch(86% 0.007 257)",
+          "oklch(95% 0.004 257)"
+        ]
+      },
+      "card-white": {
+        "role": "neutral",
+        "displayName": "Card White",
+        "canonical": "#ffffff",
+        "oklch": "oklch(100.0% 0.000 90)",
+        "tonalRamp": [
+          "oklch(15% 0.000 90)",
+          "oklch(27% 0.000 90)",
+          "oklch(39% 0.000 90)",
+          "oklch(51% 0.000 90)",
+          "oklch(63% 0.000 90)",
+          "oklch(75% 0.000 90)",
+          "oklch(86% 0.000 90)",
+          "oklch(95% 0.000 90)"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#c5d6ec",
+        "oklch": "oklch(87.0% 0.036 255)",
+        "tonalRamp": [
+          "oklch(15% 0.010 255)",
+          "oklch(27% 0.017 255)",
+          "oklch(39% 0.025 255)",
+          "oklch(51% 0.033 255)",
+          "oklch(63% 0.030 255)",
+          "oklch(75% 0.023 255)",
+          "oklch(86% 0.016 255)",
+          "oklch(95% 0.010 255)"
+        ]
+      },
+      "input-stroke": {
+        "role": "neutral",
+        "displayName": "Input Stroke",
+        "canonical": "#7a8594",
+        "oklch": "oklch(61.3% 0.026 256)",
+        "tonalRamp": [
+          "oklch(15% 0.007 256)",
+          "oklch(27% 0.013 256)",
+          "oklch(39% 0.019 256)",
+          "oklch(51% 0.024 256)",
+          "oklch(63% 0.022 256)",
+          "oklch(75% 0.017 256)",
+          "oklch(86% 0.011 256)",
+          "oklch(95% 0.007 256)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#14181b",
+        "oklch": "oklch(20.6% 0.009 240)",
+        "tonalRamp": [
+          "oklch(15% 0.002 240)",
+          "oklch(27% 0.004 240)",
+          "oklch(39% 0.006 240)",
+          "oklch(51% 0.008 240)",
+          "oklch(63% 0.007 240)",
+          "oklch(75% 0.005 240)",
+          "oklch(86% 0.004 240)",
+          "oklch(95% 0.002 240)"
+        ]
+      },
+      "muted-ink": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "canonical": "#5b6470",
+        "oklch": "oklch(50.0% 0.022 256)",
+        "tonalRamp": [
+          "oklch(15% 0.006 256)",
+          "oklch(27% 0.011 256)",
+          "oklch(39% 0.016 256)",
+          "oklch(51% 0.021 256)",
+          "oklch(63% 0.019 256)",
+          "oklch(75% 0.014 256)",
+          "oklch(86% 0.010 256)",
+          "oklch(95% 0.006 256)"
+        ]
+      },
+      "neutral-wash": {
+        "role": "neutral",
+        "displayName": "Neutral Wash",
+        "canonical": "#e6eaef",
+        "oklch": "oklch(93.5% 0.008 254)",
+        "tonalRamp": [
+          "oklch(15% 0.002 254)",
+          "oklch(27% 0.004 254)",
+          "oklch(39% 0.006 254)",
+          "oklch(51% 0.007 254)",
+          "oklch(63% 0.007 254)",
+          "oklch(75% 0.005 254)",
+          "oklch(86% 0.003 254)",
+          "oklch(95% 0.002 254)"
+        ]
+      },
+      "avatar-blue": {
+        "role": "tertiary",
+        "displayName": "Avatar Blue",
+        "canonical": "#cfe0f7"
+      },
+      "avatar-green": {
+        "role": "tertiary",
+        "displayName": "Avatar Green",
+        "canonical": "#d5eedd"
+      },
+      "avatar-amber": {
+        "role": "tertiary",
+        "displayName": "Avatar Amber",
+        "canonical": "#fde7c2"
+      },
+      "avatar-violet": {
+        "role": "tertiary",
+        "displayName": "Avatar Violet",
+        "canonical": "#e5dcf7"
+      },
+      "avatar-rose": {
+        "role": "tertiary",
+        "displayName": "Avatar Rose",
+        "canonical": "#f8d9e2"
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Login panel headline only."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Patient name, next-step card heading."
+      },
+      "title-sm": {
+        "displayName": "Title Small",
+        "purpose": "Card and drawer titles."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Chart facts, safety text, inputs."
+      },
+      "body-sm": {
+        "displayName": "Body Small",
+        "purpose": "Rail, secondary rows, banners."
+      },
+      "label": {
+        "displayName": "Section Label",
+        "purpose": "Uppercase section headings in rail and patient column."
+      },
+      "badge": {
+        "displayName": "Badge",
+        "purpose": "StatusBadge text."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Sign-in/lock card and workspace landing links floating on the bare page."
+      }
+    ],
+    "focus": [
+      {
+        "name": "focus-ring",
+        "value": "outline: 2px solid #1d4e89; outline-offset: 2px",
+        "purpose": "Every interactive element."
+      },
+      {
+        "name": "current-outline",
+        "value": "outline: 2px solid #1d4e89; outline-offset: -2px",
+        "purpose": "Current recent patient and Solo shift on (you-are-here)."
+      }
+    ],
+    "motion": [],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px",
+        "purpose": "phone tab bar below; icon rail and chart layout from here"
+      },
+      {
+        "name": "lg",
+        "value": "1024px",
+        "purpose": "full rail; split login"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one primary action on a screen (Sign in, Unlock).",
+      "html": "<button class=\"ds-btn-primary\">Sign in</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border:0;border-radius:14px;background:#1d4e89;color:#fff;font:600 16px/1.5 ui-sans-serif,system-ui,sans-serif}.ds-btn-primary:hover{opacity:.9}.ds-btn-primary:focus-visible{outline:2px solid #1d4e89;outline-offset:2px}"
+    },
+    {
+      "name": "Secondary Button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Everyday actions: Solo shift, Lock, Record details, Close.",
+      "html": "<button class=\"ds-btn\">Record details ›</button>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid #c5d6ec;border-radius:14px;background:#fff;color:#14181b;font:500 14px/1.43 ui-sans-serif,system-ui,sans-serif}.ds-btn:hover{background:#dce8f7}.ds-btn:focus-visible{outline:2px solid #1d4e89;outline-offset:2px}"
+    },
+    {
+      "name": "Text Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "48px field with a label above.",
+      "html": "<label class=\"ds-label\">Username<input class=\"ds-input\" /></label>",
+      "css": ".ds-label{display:block;font:500 14px/1.43 ui-sans-serif,system-ui,sans-serif;color:#14181b}.ds-input{display:block;margin-top:4px;width:100%;height:48px;padding:0 12px;border:1px solid #7a8594;border-radius:14px;background:#fff;font:400 16px ui-sans-serif,system-ui,sans-serif;caret-color:#1d4e89}.ds-input:focus-visible{outline:2px solid #1d4e89;outline-offset:2px}"
+    },
+    {
+      "name": "Rail Navigation",
+      "kind": "nav",
+      "refersTo": "nav-item",
+      "description": "Workspace nav on the pale-blue rail; current item fills accent tint in ocean blue.",
+      "html": "<nav class=\"ds-rail\"><div class=\"ds-rail-h\">WORKSPACE</div><a class=\"ds-nav\" aria-current=\"page\" href=\"#\">Acuity queue</a><a class=\"ds-nav\" href=\"#\">Triage and vitals</a><a class=\"ds-nav\" href=\"#\">eMAR</a></nav>",
+      "css": ".ds-rail{display:grid;gap:4px;width:248px;padding:16px;background:#eaf1fb;font-family:ui-sans-serif,system-ui,sans-serif}.ds-rail-h{margin-top:8px;font:700 12px/1.33 inherit;letter-spacing:.05em;color:#5b6470}.ds-nav{display:flex;align-items:center;min-height:44px;padding:0 10px;border-radius:14px;color:#14181b;font:600 14px/1.43 ui-sans-serif,system-ui,sans-serif;text-decoration:none}.ds-nav:hover,.ds-nav[aria-current=page]{background:#dce8f7}.ds-nav[aria-current=page]{color:#1d4e89}.ds-nav:focus-visible{outline:2px solid #1d4e89;outline-offset:2px}"
+    },
+    {
+      "name": "Status Badges",
+      "kind": "chip",
+      "refersTo": "badge-danger",
+      "description": "Text-carrying state labels; five tones.",
+      "html": "<span class=\"ds-badge ds-b-danger\">Active · High</span> <span class=\"ds-badge ds-b-warn\">Stale</span> <span class=\"ds-badge ds-b-muted\">Not recorded</span> <span class=\"ds-badge ds-b-neutral\">Confirmed absent</span> <span class=\"ds-badge ds-b-ok\">Saved</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;white-space:nowrap;padding:4px 8px;border-radius:4px;font:800 12px/1.33 ui-sans-serif,system-ui,sans-serif;letter-spacing:.025em;text-transform:uppercase}.ds-b-danger{background:#fde8eb;color:#b3122b}.ds-b-warn{background:#fff1c7;color:#7a4e00}.ds-b-neutral{background:#e6eaef;color:#14181b}.ds-b-muted{background:#fff;border:1px solid #7a8594;color:#5b6470}.ds-b-ok{background:#fff;border:1px solid #1e7a4f;color:#1e7a4f}"
+    },
+    {
+      "name": "Chips",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Identity chips; danger variant for allergies in the header.",
+      "html": "<span class=\"ds-chip\">Postpartum</span> <span class=\"ds-chip ds-chip-danger\"><svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 8v4M12 16h.01\"/></svg>Penicillin</span>",
+      "css": ".ds-chip{display:inline-flex;align-items:center;gap:6px;padding:4px 12px;border-radius:9999px;background:#dce8f7;color:#14181b;font:600 14px/1.43 ui-sans-serif,system-ui,sans-serif}.ds-chip-danger{background:#fde8eb;color:#b3122b}"
+    },
+    {
+      "name": "Page Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Free-standing white card on the sky page (search, recents).",
+      "html": "<div class=\"ds-page\"><div class=\"ds-card\"><h3>Find patient</h3><p>Search by name or clinic ID.</p></div></div>",
+      "css": ".ds-page{padding:16px;background:#d6e4f5}.ds-card{padding:20px;border-radius:20px;background:#fff;color:#14181b;font:400 16px/1.5 ui-sans-serif,system-ui,sans-serif}.ds-card h3{margin:0 0 8px;font-size:18px;font-weight:600}.ds-card p{margin:0;color:#5b6470}"
+    },
+    {
+      "name": "Next Step Sign",
+      "kind": "custom",
+      "refersTo": "next-step-bar",
+      "description": "The yellow wayfinding bar; one per screen.",
+      "html": "<section class=\"ds-next\"><p>Next step: open emergency checklist — Postpartum haemorrhage</p><a class=\"ds-next-btn\" href=\"#\">Open checklist <svg width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"><path d=\"M5 12h14M12 5l7 7-7 7\"/></svg></a></section>",
+      "css": ".ds-next{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:12px 16px;border-radius:10px;background:#f5c400;color:#14181b;font-family:ui-sans-serif,system-ui,sans-serif}.ds-next p{flex:1 1 14rem;margin:0;font-weight:700;font-size:16px}.ds-next-btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 20px;border-radius:14px;background:#14181b;color:#fff;font-weight:600;text-decoration:none}.ds-next-btn:focus-visible{outline:2px solid #1d4e89;outline-offset:2px}"
+    },
+    {
+      "name": "Patient Column Section",
+      "kind": "custom",
+      "refersTo": "chart-panel",
+      "description": "Hairline-divided section with uppercase label, count, and badged rows.",
+      "html": "<div class=\"ds-col\"><section class=\"ds-sec\"><h4>ALLERGIES <span>1</span></h4><div class=\"ds-row\"><strong>Penicillin</strong><span class=\"ds-badge2\">Active · High</span></div></section><section class=\"ds-sec\"><h4>PREGNANCY &amp; WEIGHT</h4><div class=\"ds-row\"><span class=\"ds-m\">Weight</span><span><b>62</b> kg <span class=\"ds-m\">just now</span></span></div></section></div>",
+      "css": ".ds-col{width:340px;background:#fff;border:1px solid #c5d6ec;border-radius:10px;font:400 16px/1.5 ui-sans-serif,system-ui,sans-serif;color:#14181b;font-variant-numeric:tabular-nums}.ds-sec{padding:12px 20px;border-bottom:1px solid #c5d6ec}.ds-sec:last-child{border-bottom:0}.ds-sec h4{display:flex;justify-content:space-between;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.05em}.ds-sec h4 span{font-weight:500;color:#5b6470}.ds-row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:4px 0}.ds-row strong{color:#b3122b;font-weight:600}.ds-m{color:#5b6470}.ds-badge2{padding:4px 8px;border-radius:4px;background:#fde8eb;color:#b3122b;font-size:12px;font-weight:800;letter-spacing:.025em;text-transform:uppercase}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Clinic Wayfinding Sign",
+    "overview": "Clinic Edge reads like good hospital signage: a calm sky-blue field, white surfaces that hold the facts, and three loud colours that each mean exactly one thing. Red is danger, yellow is the next step, green is saved or healthy. Everything else is ink on white or ocean blue on pale blue. A nurse with a queue of fifteen patients and a tablet in a gloved hand should find who the patient is, what is dangerous, and what to do next without reading the whole screen.\n\nThe density is Operate-mode: a persistent left rail, a patient column of hairline-divided sections, and a chart area with underline tabs. Surfaces are flat; depth comes from tone (sky page, pale rail, white card) rather than shadow. Type is the device's own system stack so the app costs nothing to load on the weakest tablet in the clinic, with tabular numerals wherever a value can change.\n\nThe system refuses the generic grey admin template and the shouting-colour dashboard. Every state is said in words and an icon as well as colour; the UI never implies saved, synced, absent or normal when that is unknown.",
+    "keyCharacteristics": [
+      "Sky-blue page, pale-blue rail, white surfaces; ocean blue only for active and primary.",
+      "Three reserved signal colours: red danger, yellow next step, green OK.",
+      "Flat, tonal layering; hairline (#c5d6ec) dividers inside white chart surfaces.",
+      "System sans stack, tabular numerals, bold values with quiet units.",
+      "Uppercase bold status badges that always carry text.",
+      "Touch targets 44px minimum, 48px for primary actions and inputs."
+    ],
+    "rules": [
+      {
+        "name": "The One Meaning Rule",
+        "body": "Red means danger, yellow means act now, green means saved or healthy. None of the three is used for decoration, branding or emphasis, and none appears without its text label and icon.",
+        "section": "colors"
+      },
+      {
+        "name": "The Blue Is Position Rule",
+        "body": "Ocean blue marks where you are and the one primary action; it does not decorate headings, borders or icons at rest.",
+        "section": "colors"
+      },
+      {
+        "name": "The Bold Value, Quiet Unit Rule",
+        "body": "Values are bold ink (\"62\"), units and freshness are regular weight or muted (\"kg\", \"just now\").",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any changing number (age, DOB, clinic ID, weight, counts, sync times) uses `tabular-nums`.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tone Not Shadow Rule",
+        "body": "Chart surfaces, rail, cards and badges carry no shadow; a new surface earns separation from tone or a hairline first.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep red (#b3122b), yellow (#f5c400) and green (#1e7a4f) to their single meanings, always paired with text and an icon.",
+      "**Do** use ocean blue (#1d4e89) only for the current location, the primary action, focus and the brand mark.",
+      "**Do** separate content inside white chart surfaces with 1px #c5d6ec hairlines.",
+      "**Do** label every state with a StatusBadge of 12px extrabold uppercase text and 4px × 8px padding.",
+      "**Do** keep touch targets at 44px minimum and 48px for primary buttons and inputs.",
+      "**Do** set changing numbers in tabular numerals, values bold and units quiet.",
+      "**Do** show honest empty states (\"Nothing recorded for today yet\") rather than invented data."
+    ],
+    "donts": [
+      "**Don't** use colour alone for any state.",
+      "**Don't** add shadows to chart surfaces, rail items or badges; the Lift shadow is for cards floating on the bare page.",
+      "**Don't** put a full-width status banner on screen when the node and hub are healthy.",
+      "**Don't** use yellow for anything except the next step and its warning tints.",
+      "**Don't** load a web font; the system stack is part of working on the weakest device.",
+      "**Don't** store or cache patient data in the browser to support any visual feature."
+    ]
+  }
+}
