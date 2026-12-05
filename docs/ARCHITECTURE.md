@@ -8,6 +8,8 @@ Faster evidence-based decisions are an acceptance objective, not an achieved res
 
 One clinic node serves provisioned browser/PWA clients over local HTTPS. It hosts FastAPI, PostgreSQL, deterministic rules, sync and isolated AI workers. The referral hub hosts exchange, laboratory services, a separate database and an HL7 FHIR R4 adapter/server for interoperability with partner systems. The county view exposes approved aggregates.
 
+The project owner's deployment plan is a workstation cluster with one machine designated as this clinic server, selected and sized for the institution. Workstation hardware and institution workload are still undecided in the [deployment register](../planning/deployment.json). Each machine retains its own measured resource budget; server recovery follows the existing backup/restart procedures.
+
 ```mermaid
 flowchart LR
     UI[Browser / PWA] <-->|Clinic LAN / HTTPS| API[FastAPI]

@@ -2,7 +2,7 @@
 
 The first release is `synthetic-demo-0`: two existing disabled scenarios, maternity and NCD, exercised through one shared profile → deterministic source/rule review → atomic local record/audit/outbox → referral/result/follow-up journey. This is an engineering demonstration, not clinical deployment. The disease-agnostic architecture remains the long-term scope.
 
-[release.json](../planning/release.json) is the authoritative task, ownership, capacity and coverage register. The [dated roadmap](ROADMAP.md) is its milestone summary. The project owner supplied **10 January kickoff → 15 March deadline** and confirmed the two-scenario scope and five assignments. **2027 is an explicit year assumption** pending confirmation. Kickoff falls on Sunday; scheduled engineering work starts Monday 11 January. Holidays and weekly availability remain unconfirmed.
+[release.json](../planning/release.json) is the authoritative task, ownership, capacity and coverage register. The [dated roadmap](ROADMAP.md) is its milestone summary. The project owner supplied **10 January kickoff → 15 March deadline** and confirmed the two-scenario scope and five assignments. **2027 is an explicit year assumption** pending confirmation. Kickoff falls on Sunday; scheduled engineering work starts Monday 11 January. The project owner approved 70% availability for planning; individual leave and holidays remain pending.
 
 ## Coverage and source editions
 
@@ -21,7 +21,7 @@ Full scheduling/ADT/eMAR, pharmacy connectors, diagnostic decoding, county repor
 
 ## Capacity and ownership
 
-The window contains **46 Monday–Friday workdays**, including the final Monday, before holidays. Five distinct engineers at the provisional **70% availability** provide **161 engineer-days**. The 17 tasks allocate **137 days**, leaving **24 days** across the team. Each role has 32.2 days: at most 3.5 per full week and 0.7 on the final Monday. Rebaseline when leave, holidays and availability are supplied. One person covering two roles cannot count as two engineers.
+The window contains **46 Monday–Friday workdays**, including the final Monday, before holidays. Five distinct engineers at the project-owner-approved **70% planning availability** provide **161 engineer-days**. The 17 tasks allocate **137 days**, leaving **24 days** across the team. Each role has 32.2 days: at most 3.5 per full week and 0.7 on the final Monday. Rebaseline when leave and holidays are supplied or availability changes. One person covering two roles cannot count as two engineers.
 
 | Role | Assignment / GitHub | Planned days | Remaining days |
 | --- | --- | --- | --- |
@@ -35,7 +35,7 @@ The window contains **46 Monday–Friday workdays**, including the final Monday,
 
 Known contribution: [frontend PR #1](https://github.com/21407alfredmunga/offline_clinical/pull/1), authored by `Gerri254`, covers R1/R2 foundation work and is open/unmerged as inspected on 5 December. T03 reviews its proposed contracts and integrates accepted work; do not rebuild that contribution without first reviewing it. Its reported frontend tests have not been rerun in this checkout. Authorship does not confirm both role assignments or two-person capacity.
 
-Names and GitHub handles are confirmed from the project owner's message; repository access and reviewer acceptance have not been verified or changed. Clinical/maternity, NCD, pharmacy, diagnostic and institutional privacy/security approvers remain unallocated, as the project owner confirmed. These appointments block clinical deployment; the synthetic engineering plan can proceed. The [network workstation/evaluation register](../planning/deployment.json) records the requested combined text/retrieval, dictation and image research, with no models installed. That evaluation work does not activate optional features in this demonstration.
+Names and GitHub handles are confirmed from the project owner's message; repository access and reviewer acceptance have not been verified or changed. Clinical/maternity, NCD, pharmacy, diagnostic and institutional privacy/security approvers remain unallocated, as the project owner confirmed. These appointments block clinical deployment; the synthetic engineering plan can proceed. The [network workstation/evaluation register](../planning/deployment.json) records a planned workstation cluster with one machine serving as the API/database server, selected and sized for the institution. Workstations remain undecided. Combined text/retrieval, dictation and image research is planned, with no models installed; this evaluation work does not activate optional features in the demonstration.
 
 ## Execution and release gates
 
