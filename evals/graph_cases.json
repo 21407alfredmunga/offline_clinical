@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "cases": [
+    {"id": "maternity-referral", "scope": "fixture.mat.index", "start": "finding", "max_hops": 3, "expected_edges": ["finding-flag", "flag-referral", "referral-flow"]},
+    {"id": "ncd-adjustment", "scope": "fixture.ncd.index", "start": "product", "max_hops": 2, "expected_edges": ["adjust-table", "product-adjust", "product-class", "product-contra"]},
+    {"id": "bounded-one-hop", "scope": "fixture.mat.index", "start": "finding", "max_hops": 1, "expected_edges": ["finding-flag"]},
+    {"id": "no-reverse-traversal", "scope": "fixture.ncd.index", "start": "table-source", "max_hops": 3, "expected_edges": []},
+    {"id": "unknown-scope", "scope": "fixture.unknown.index", "start": "product", "max_hops": 3, "expected_edges": []},
+    {"id": "unknown-node", "scope": "fixture.mat.index", "start": "unknown", "max_hops": 3, "expected_edges": []}
+  ]
+}

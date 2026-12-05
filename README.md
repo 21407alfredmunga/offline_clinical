@@ -2,7 +2,7 @@
 
 Offline-first clinical decision support and closed-loop care for all diseases and clinical presentations in remote clinics, including Kenyan counties such as Turkana, Wajir and Tana River.
 
-**Status: repository scaffold, reference specifications and runnable schema checks.** There is no runnable clinical application, application dependency lockfile, database migration, model bundle or deployment configuration yet. The [reference schemas and synthetic fixtures](docs/schemas/README.md) can be validated locally; no clinical validation or hardware/outcome benchmark has been completed. Do not use this repository for patient care.
+**Status: repository scaffold, reference specifications, automated reference checks and development graph benchmarks.** There is no runnable clinical application, application dependency lockfile, database migration, model bundle or deployment configuration yet. The [reference schemas and synthetic fixtures](docs/schemas/README.md) can be validated locally; no clinical validation, target-device model-fit or care-outcome benchmark has been completed. The [development graph baseline](evals/README.md) is recorded separately. Do not use this repository for patient care.
 
 ## What we are building
 
@@ -26,7 +26,7 @@ Offline-first clinical decision support and closed-loop care for all diseases an
 
 Faster evidence-based decision-making is a measured acceptance objective: [benchmark gates](docs/TESTING.md#outcome-driven-decision-and-charting-benchmarks) compare protocol/dose decisions, reviewed charting and navigation time with current workflows while checking accuracy and source fidelity. No speed improvement has been demonstrated yet.
 
-The platform is disease-agnostic; each release activates only approved domain/presentation/population/facility-tier combinations. Five engineers retain a ten-working-week planning window plus contingency; the initial multi-disease demonstration matrix and feasible clinical coverage must be agreed in week one. The first release uses synthetic data and demonstrates engineering behavior; clinical deployment has additional approval gates.
+The platform is disease-agnostic; each release activates only approved domain/presentation/population/facility-tier combinations. The [first demonstration plan](docs/RELEASE_PLAN.md) runs January 10–March 15 (2027 assumed), with five named engineers, synthetic maternity/NCD scenarios and four deferred domains. Availability and holidays remain unconfirmed. [Networked workstation and OpenMedReason evaluation planning](evals/README.md) records the requested combined modalities; no models are installed. The first release demonstrates engineering behavior; external reviewers remain unallocated for later clinical deployment.
 
 ## Start here
 
@@ -35,7 +35,7 @@ The platform is disease-agnostic; each release activates only approved domain/pr
 3. Review [architecture](docs/ARCHITECTURE.md) and [proposed contracts](docs/CONTRACTS.md) before implementation.
 4. Use [contributing guidance](CONTRIBUTING.md) and [test/release gates](docs/TESTING.md) for each change.
 
-The [documentation index](docs/README.md) links clinical-content, AI, security, decisions and operational guidance.
+The [documentation index](docs/README.md) links clinical-content, AI, security, decisions and operational guidance. Run the [locked reference checks](docs/VERIFICATION.md) with `python scripts/check.py`; the application itself is not implemented in this checkout.
 
 ## Proposed stack
 
@@ -52,7 +52,7 @@ The [documentation index](docs/README.md) links clinical-content, AI, security, 
 | Retrieval | GraphRAG over approved document packs, with SQLite FTS5 and vector similarity; embedded graph store unselected pending [Relate/in-process/relational comparison](docs/AI.md#embedded-graph-storage-evaluation) |
 | Packaging/interoperability | Planned Docker Compose, sync gateway and HL7 FHIR R4 hub adapter for interoperability |
 
-Exact versions, model artifacts and runtime compatibility must be frozen after the week-one benchmark. See [AI design](docs/AI.md).
+Hardware RAM capacity has no fixed cap; deployment-specific clinical, AI, background and headroom budgets must fit measured usable memory. Exact versions, model artifacts and runtime compatibility must be frozen after the week-one benchmark. See [AI design](docs/AI.md).
 
 ## Connectivity contract
 

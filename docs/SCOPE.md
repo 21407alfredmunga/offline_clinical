@@ -4,7 +4,7 @@
 
 The platform covers all diseases and clinical presentations in remote clinics through modular `rule_pack`/`knowledge_manifest` bundles: `emergency`, `maternity`, `infectious`, `ncd`, `pediatric` and `general_primary_care`. This includes acute emergencies, obstetrics, TB/HIV/malaria, chronic conditions and undifferentiated presentations. Activation is bounded by approved syndrome/condition codes, populations, facility tiers and capabilities; unsupported coverage remains explicit.
 
-The initial multi-disease demonstration/approval matrix, facilities and feasible release coverage are week-one decisions. Ten working weeks plus remaining calendar contingency is a planning window, not a promise of clinical validation for every condition. The historical three-pathway/TB-network boundary is superseded in [decisions](DECISIONS.md).
+The [first synthetic demonstration matrix](RELEASE_PLAN.md#coverage-and-source-editions) includes the existing maternity and NCD fixtures and explicitly defers the other four domains. Facilities and approved clinical-release coverage remain external decisions. Ten working weeks plus remaining calendar contingency is a planning window, not a promise of clinical validation for every condition. The historical three-pathway/TB-network boundary is superseded in [decisions](DECISIONS.md).
 
 | User | Required journey |
 | --- | --- |
@@ -23,6 +23,8 @@ The initial multi-disease demonstration/approval matrix, facilities and feasible
 
 ## Included
 
+The list below is the full reference scope across releases. [Synthetic-demo-0](RELEASE_PLAN.md) selects a smaller engineering slice; inclusion here does not schedule or activate every capability in its January–March window.
+
 - Non-linear Clinical Evaluation (SNOMED CT/ICD-10), Investigation (LOINC), Intervention (RxNorm/local formulary) and Resolution / Referral / Reporting (ICD-10/quality indicators). Emergency/maternity stabilization and referral may overlap with investigation; each action retains its safety checks. Structured versioned coding arrays allow optional reviewed ICD-11 mappings without changing the primary ICD-10 default.
 - Persistent shared Patient Profile with identity/aliases, encounter/version lock, safety strip, local commit/hub sync/conflict state and strict patient-context isolation.
 - Patient/encounter identity, structured observations and attributable amendments across specialties.
@@ -36,7 +38,7 @@ The initial multi-disease demonstration/approval matrix, facilities and feasible
 - Point-of-care eMAR (`MedicationAdministration`) with actual drug/dose/route/time/administering clinician, attribution/corrections and deterministic repeat-dose review countdowns; optional local camera/barcode label checks with a manual path and no dedicated hardware requirement.
 - Versioned approved deterministic triage/pathways, bounded adjusted dosing/fluid calculators, indexed source flowcharts/tables, terminology bindings and missing-input/unit validation.
 - GraphRAG relationships and RAG-Anything guideline indexing link findings/red flags, conditions, medication/classes, contraindications/adjustments, labs and referral criteria to exact source passages, table cells, captions, flowcharts and diagrams. Heavy parsing/embedding/graph construction is off-node; clinic lookup uses compact pre-indexed artifacts with bounded traversal and immediate deterministic fallback.
-- Evaluate Relate by Neo4j against in-process/SQLite graph indexing only for read-only approved guideline retrieval. Selection requires shared 16 GB node RAM, latency and UPS/brownout evidence; PostgreSQL clinical records and deterministic safety remain independent. See [D41](DECISIONS.md#embedded-graph-storage-decision--2026-12-03).
+- Evaluate Relate by Neo4j against in-process/SQLite graph indexing only for read-only approved guideline retrieval. Selection requires deployment-specific shared RAM budgets, latency and UPS/brownout evidence; PostgreSQL clinical records and deterministic safety remain independent. See [D41](DECISIONS.md#embedded-graph-storage-decision--2026-12-03).
 - Configurable population registries/care gaps, role-routed action queues and exception-first, offline-aware dashboards fed by structured clinical actions.
 - Deterministic pending/overdue-result, discharge-readiness and referral-delay notifications, visibly separate from clinical alerts; acuity-first queues put red flags, unstable observations and overdue-dose review before bottlenecks/recall. Role-adaptive defaults and one-click solo-shift mode retain the shared profile and existing permissions.
 - Pre-referral stabilization checklists and staff-reviewed structured/printable handoffs from committed records without duplicate entry.

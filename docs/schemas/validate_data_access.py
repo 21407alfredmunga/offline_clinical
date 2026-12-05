@@ -29,6 +29,8 @@ def validate(example, checks):
             volume = item["data_source"] in ("DICOM_CT_VOLUME", "DICOM_MRI_VOLUME")
             require(len(shape) == (4 if volume else 3), "Wrong dimensionality")
             require(shape[-1] in ((1, 3) if item["data_source"] in ("DICOM_CXR_IMAGES", "DICOM_CT_VOLUME", "DICOM_MRI_VOLUME") else (3,)), "Wrong normalized channels")
+            if item["data_source"] == "DICOM_CT_VOLUME":
+                require(shape[-1] == len(policy["ct_windows"]), "CT window/channel mismatch")
             require(math.prod(shape) == item["decoded_bytes"], "uint8 shape/byte mismatch")
             require(shape[-3] * shape[-2] <= policy["max_read_pixels"], "Pixel read cap exceeded")
             require(not volume or shape[0] <= policy["max_frames"], "Frame cap exceeded")
@@ -40,6 +42,21 @@ def validate(example, checks):
             require(item["downsampling"] <= policy["max_downsampling"], "Downsampling cap exceeded")
         if item["transport"] == "DicomDigitalPathologyData":
             require(item["dicom_store"] in policy["approved_dicom_stores"], "Unapproved DICOM store")
+
+
+def validate_fixtures(checks, directory=HERE / "examples"):
+    example = json.loads((directory / "data_accessor.json").read_text())
+    validate(example, checks)
+    policy = json.loads((directory / "data_accessor_policy.json").read_text())
+    stream = json.loads((directory / "data_accessor_stream.json").read_text())
+    require(isinstance(stream, list) and all(isinstance(item, dict) for item in stream), "Invalid accessor stream")
+    standalone = {"schema_version": "1.0.0", "synthetic": True, "policy": policy,
+                  "acquisitions": [item for item in stream if "data_source" in item],
+                  "errors": [item for item in stream if "data_source" not in item]}
+    validate(standalone, checks)
+    require(policy == example["policy"], "Standalone accessor policy drift")
+    require(stream == example["acquisitions"] + example["errors"], "Standalone accessor stream drift")
+    return example
 
 
 def self_test(example, checks):
@@ -57,6 +74,7 @@ def self_test(example, checks):
         ("negative level", lambda x: x["acquisitions"][5].update(level_selector={"level_index":-1})),
         ("zero window width", lambda x: x["policy"]["ct_windows"][0].update(width=0)),
         ("two-channel CT windows", lambda x: x["policy"]["ct_windows"].pop()),
+        ("CT window/channel mismatch", lambda x: x["policy"].update(ct_windows=x["policy"]["ct_windows"][:1])),
         ("unbounded retry", lambda x: x["policy"]["http"].update(max_retries=10)),
         ("unbounded timeout", lambda x: x["policy"]["http"].update(total_deadline_seconds=0)),
         ("wrong ICC hash", lambda x: x["policy"].update(icc_cache_hash="SHA-256")),

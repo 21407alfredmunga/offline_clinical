@@ -16,7 +16,10 @@ These documents translate the baseline design into implementation guidance. They
 | [Security](SECURITY.md) | Applying the RBAC matrix, emergency access, immutable audit, PHI encryption, idle lock and county disclosure controls |
 | [Testing](TESTING.md) | Planning verification, comparative decision/charting/navigation benchmarks and release acceptance |
 | [Specification prompt](SPEC_PROMPT.md) | Fine-tuned all-disease clinic-edge specification prompt grounded in MedGemma `edge_care` and `data_accessors` |
-| [Roadmap](ROADMAP.md) | Planning the ten-week delivery |
+| [Roadmap](ROADMAP.md) | January 10–March 15 synthetic demonstration schedule and dependencies |
+| [First release plan](RELEASE_PLAN.md) | Reviewing scope, capacity, assignments, dependencies and readiness blockers |
+| [Verification](VERIFICATION.md) | Installing locked tooling and running local/CI checks |
+| [Development benchmarks](../evals/README.md) | Reproducing graph measurements and locating hardware/model evidence gaps |
 | [Decisions](DECISIONS.md) | Checking assumptions, changes and unresolved dependencies |
 | [Operations readiness](../runbooks/README.md) | Preparing installation, downtime, restore and handoff |
 | [Contributing](../CONTRIBUTING.md) | Preparing and reviewing changes |

@@ -1,0 +1,37 @@
+{
+  "schema_version": "1.0.0",
+  "updated_on": "2026-12-05",
+  "status": "evaluation_planning_only",
+  "confirmed_by_user": {
+    "topology": "networked_workstations",
+    "models_installed": false,
+    "requested_evaluation_tracks": ["text_and_retrieval", "dictation", "image_and_text"],
+    "demo_domains": ["maternity", "ncd"],
+    "external_reviewers_allocated": false
+  },
+  "infrastructure_owner": "R4",
+  "evaluation_owner": "R5",
+  "clinical_api_database_host": null,
+  "workstation_count": null,
+  "workstations": [],
+  "development_baseline_is_target_hardware": null,
+  "model_artifacts": [],
+  "runtime_results": [],
+  "inventory_fields_required_per_machine": [
+    "anonymous_device_id", "intended_role", "cpu_model_and_cores", "ram_bytes",
+    "usable_ram_bytes", "cgroup_limit_bytes", "gpu_model_and_vram_or_none",
+    "os_and_architecture", "storage_type_and_free_bytes", "network_type_and_link_speed",
+    "ups_and_shutdown_reserve", "clinical_ai_background_and_headroom_budgets"
+  ],
+  "reference_placement": "One designated clinic API/PostgreSQL host serves HTTPS clients on the LAN; optional workstation inference remains node-authorized and serialized under existing contracts.",
+  "inference_placement_selected": false,
+  "evidence_protocol": "evals/OPENMEDREASON.md",
+  "openmedreason_source_register": "evals/openmedreason.json",
+  "runtime_blockers": [
+    "Identify machines and designate API/database host; do not infer five machines from five engineers",
+    "Measure resource budgets and WAN-off/LAN-failure behavior on the actual machines",
+    "Select and pin licensed model, tokenizer, preprocessing and runtime artifacts before installation",
+    "Validate each modality separately; OpenMedReason does not supply speech or clinic retrieval labels",
+    "Allocate independent reviewers and predeclare acceptance thresholds before activation"
+  ]
+}

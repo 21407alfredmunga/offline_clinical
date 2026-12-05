@@ -34,8 +34,8 @@ Keep route enums, table names, terminology systems, accessor contracts and role 
 - One clinic node: FastAPI + PostgreSQL + deterministic rules + sync + isolated AI workers. Referral hub owns FHIR R4, SMART, lab, C-CDA and county aggregates.
 - Packs bundle: triage/red flags/syndromic pathways; weight/age/renal/hepatic/pregnancy calculators with hard min/max; cited flowcharts/tables; pre-referral checklists/handoffs; order sets; allergy/cross-reactivity rules.
 - UPS/brownout: `fsync=on`, `full_page_writes=on`, `synchronous_commit=on`; bounded fsync+atomic-rename caches; **no unjoined daemon writer threads**; drain WAL then shut down before battery exhaustion.
-- 16 GB RAM planning: 4 GiB clinical / ≤6 GiB AI / 1 GiB background / ≥3 GiB headroom.
-- **One generative/ASR/vision worker.** Memory-mapped EmbeddingGemma 2 270M (165 MB) **may co-reside** with MedGemma 2 E4B when measured RSS fits 6 GiB. **Serialize MedASR (`transformers`/`torch`) against LiteRT-LM.**
+- Hardware-specific RAM budgets: protected clinical reservation, serialized AI budget, shared background budget and safety headroom; their sum must fit measured usable RAM. No fixed RAM capacity cap.
+- **One generative/ASR/vision worker.** Memory-mapped EmbeddingGemma 2 270M (165 MB) **may co-reside** with MedGemma 2 E4B when measured combined peaks fit the deployment AI budget. **Serialize MedASR (`transformers`/`torch`) against LiteRT-LM.**
 - Clinic tokens: 4,096 context, **2,048 output including thinking**. `thinking_budget` **512** for tool-calling `assisted_cdss`, **0** for extract/mdt/JSON. Job deadline **180 s** planning ceiling. Passage clip **1,300 / ±300 / 4,800** chars.
 - Immediate deterministic fallback on missing/conflicting/out-of-pack evidence, timeout or abstention: protocol card + red-flag checklist + indexed flowchart/dosing table.
 - GraphRAG + RAG-Anything are **off-node pack-build extensions**. edge_care is **flat SQLite dense RAG**. D41 (Relate vs in-process vs SQLite) stays open. PostgreSQL remains the clinical system of record.
@@ -65,7 +65,7 @@ Non-linear four-stage workflow; SOAP/plans/handoffs/discharge; offline CPOE/orde
 
 ## Roles
 
-R1 Patient Profile / evaluation UI; R2 closed-loop, labs, referrals, monitoring; R3 rules, terminology, FHIR, accessor contracts; R4 sync, UPS/WAL, 16 GB, hub; R5 packs/indexes, MedGemma/MedASR, eval harness. External clinical/lab/pharmacy/privacy approvers are not a sixth engineer.
+R1 Patient Profile / evaluation UI; R2 closed-loop, labs, referrals, monitoring; R3 rules, terminology, FHIR, accessor contracts; R4 sync, UPS/WAL, resource budgets, hub; R5 packs/indexes, MedGemma/MedASR, eval harness. External clinical/lab/pharmacy/privacy approvers are not a sixth engineer.
 
 ## Files to keep consistent
 
@@ -73,7 +73,7 @@ Update `docs/ARCHITECTURE.md`, `docs/AI.md`, `docs/TEAM.md`, `docs/CLINICAL_CONT
 
 ## Open questions (leave in the decision register)
 
-1. Measured E4B LiteRT-LM RSS/KV with PostgreSQL + FastAPI on the real 16 GB node.
+1. Measured E4B LiteRT-LM RSS/KV with PostgreSQL + FastAPI on the actual deployment node.
 2. E4B + EmbeddingGemma mmap co-residency versus per-query unload on that node.
 3. D41 graph store: Relate by Neo4j vs in-process vs SQLite, with brownout recovery.
 4. Per-pack abstain threshold and six-domain eval sets.

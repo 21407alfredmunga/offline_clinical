@@ -1,0 +1,52 @@
+{
+  "schema_version": "1.0.0",
+  "reviewed_on": "2026-12-05",
+  "status": "source_review_complete_execution_pending",
+  "owner": "R5",
+  "infrastructure_reviewer": "R4",
+  "paper": {
+    "url": "https://arxiv.org/abs/2606.12169",
+    "version": "2606.12169v2",
+    "version_url": "https://arxiv.org/abs/2606.12169v2"
+  },
+  "project_page": {
+    "url": "https://negiiiin.github.io/openmedreason-page/",
+    "inspected_source": "https://github.com/Negiiiin/openmedreason-page/blob/03289351e76fb7e1710c7d3a5f4be343db8512a4/index.html",
+    "revision": "03289351e76fb7e1710c7d3a5f4be343db8512a4"
+  },
+  "upstream_code": {
+    "url": "https://github.com/Negiiiin/OpenMedReason",
+    "revision": "3f16a3abee8ca1db638f1698cadb0066cc4b1987",
+    "installed_or_executed": false
+  },
+  "dataset": {
+    "id": "neginb/OpenMedReason",
+    "url": "https://huggingface.co/datasets/neginb/OpenMedReason",
+    "revision": "07c7d74f9268803fbef5e901a0edb6413de73f5f",
+    "declared_license": "CC-BY-4.0",
+    "declared_language": "en",
+    "declared_rows": {"train": 150246, "test": 1150},
+    "evaluation_split": "test",
+    "test_file": "data/test-00000-of-00001.parquet",
+    "test_sha256_reported_by_file_page": "cceb828935bb32f986d0ee5ac8d7fef240b3fb6822cb3ced5819d32559530363",
+    "checksum_source": "https://huggingface.co/datasets/neginb/OpenMedReason/blob/main/data/test-00000-of-00001.parquet",
+    "downloaded": false,
+    "local_checksum_verified": false,
+    "actual_rows_verified": null,
+    "actual_missing_images_verified": null,
+    "training_requested": false
+  },
+  "model_input_fields": ["image", "question"],
+  "scoring_only_fields": ["answer", "reasoning", "perception", "knowledge", "rationale"],
+  "primary_metric": "exact_final_option_accuracy_with_missing_predictions_counted_as_failures",
+  "secondary_metrics": ["per_axis_presence", "per_axis_correctness", "abstention_and_parse_failure_rates"],
+  "aggregate_pkr_score": "withheld_pending_upstream_formula_reconciliation",
+  "clinical_acceptance_threshold": null,
+  "model_evaluation_results": [],
+  "known_source_differences": [
+    "Paper corpus scope is approximately 450K; the published dataset card lists 150246 train and 1150 test rows",
+    "Project-page prose describes a mean over three PKR axes, but its displayed formula/example uses one-half of their sum",
+    "Dataset column is reasoning; project-page loading example uses reasoning_trace",
+    "Upstream code README describes plain test reasoning and two missing test images; verify the pinned data before scoring"
+  ]
+}

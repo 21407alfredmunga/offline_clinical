@@ -30,7 +30,7 @@
 
 ## Deployment acceptance checklist
 
-- [ ] Actual 16 GB device benchmarked with realistic client load; serialized model loading/unloading and memory reclamation verified against [protected budgets](../docs/ARCHITECTURE.md#resource-assumptions--not-benchmark-results).
+- [ ] Actual deployment device benchmarked with realistic client load; serialized model loading/unloading and memory reclamation verified against [protected budgets](../docs/ARCHITECTURE.md#resource-assumptions--not-benchmark-results).
 - [ ] Clinic LAN HTTPS and enrolled-client trust work without internet.
 - [ ] Dependencies and model/content artifacts are pre-provisioned and verified.
 - [ ] Patient API responses and credentials are absent from browser caches.

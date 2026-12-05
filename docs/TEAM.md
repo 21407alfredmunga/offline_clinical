@@ -1,14 +1,26 @@
 # Five-role ownership
 
+Assignments supplied by the project owner:
+
+| Role | Engineer | GitHub |
+| --- | --- | --- |
+| R1 | Biggie | [Gerri254](https://github.com/Gerri254) |
+| R2 | Cynthia | [cheptoo-codes](https://github.com/cheptoo-codes) |
+| R3 | Mark | [Jay-long2](https://github.com/Jay-long2) |
+| R4 | Kemmy | [mac-phy](https://github.com/mac-phy) |
+| R5 | Alfred | [21407alfredmunga](https://github.com/21407alfredmunga) |
+
+Assignments do not verify repository access or weekly availability. The [release register](../planning/release.json) records the January 10–March 15 window (2027 assumed), task dates and reviewer roles. External reviewers remain unallocated.
+
 | ID | Role | Deliverables | Dependencies/reviewers |
 | --- | --- | --- | --- |
 | R1 | Frontend engineer — shared Patient Profile and encounters across all domains | Persistent header/context drawer, role-adaptive shell/solo-shift toggle, safety/allergy panels, pathways/calculators/sources, typed/dictated draft review, context reset and decision/charting timing | R3 profile/rule contracts; R5 ASR/NLP/assistant contracts; R2 shared UI review |
 | R2 | Frontend engineer — closed-loop care, referrals, laboratory and monitoring across all domains | Shared profile integration, registries/care gaps, acuity-first role/solo-shift queues, operational alerts, exception dashboards, handoffs/results/follow-up, admin/county views and navigation/alert-burden evidence | R3 priority/state/task contracts; R4 hub/sync/reporting APIs; R1 shared UI |
 | R3 | Backend engineer — clinical APIs, deterministic rules, terminology and FHIR | `resource_current`/`resource_history`/`clinical_event` contracts, `rule_pack` logic/cohorts/calculators, profile/task transactions, terminology bindings/mappers and authorization policy | External clinical/lab approval; R5 compatible content bundle; R4 persistence/exchange review |
-| R4 | Backend engineer — sync, infrastructure, security and hub | `outbox`/`inbox`, conflicts, hub/lab APIs, SMART boundary, local identity runtime, UPS/WAL/disk resilience, 16 GB resource enforcement, backups, deployments, aggregates and release coordination | R3 event/profile contracts; R5 load/unload evidence; partners; all release evidence |
+| R4 | Backend engineer — sync, infrastructure, security and hub | `outbox`/`inbox`, conflicts, hub/lab APIs, SMART boundary, local identity runtime, UPS/WAL/disk resilience, deployment resource-budget enforcement, backups, deployments, aggregates and release coordination | R3 event/profile contracts; R5 load/unload evidence; partners; all release evidence |
 | R5 | AI engineer — source ingestion, retrieval, models and evaluation | `knowledge_manifest`, source/visual extraction verification, graph/index bundles, five advisory modalities and `model_manifest`, grounded text routes, deterministic fallback, fidelity/calibration/subgroup-bias evaluations and serialized model lifecycle | External source/task/population approval; R3 rule/feature/terminology and review contracts; R4 resource isolation |
 
-Exactly five engineering roles are planned. Clinical, laboratory, pharmacy/medication, radiology/obstetric-ultrasound and institutional approvers are external stakeholders, not additional developer roles. Their names and availability remain to be confirmed. Each engineer owns tests for their module; another engineer verifies integration.
+Exactly five engineering roles are assigned. Clinical, laboratory, pharmacy/medication, radiology/obstetric-ultrasound and institutional approvers are external stakeholders, not additional developer roles. Their names remain unallocated in the [release register](../planning/release.json); the [capacity plan](RELEASE_PLAN.md#capacity-and-ownership) separates confirmed assignments from provisional availability. Each engineer owns tests for their module; another engineer verifies integration.
 
 ## Clinical bundle ownership
 
@@ -41,7 +53,7 @@ R5 produces off-node `.CARD.md` rebuild/provenance cards, SHA-256 source/artifac
 
 ## AI modality and governance ownership
 
-R5 owns the MedGemma 2 E4B/LiteRT-LM conversion and text/2D-image/native-audio validation matrix plus the optional MedASR transcription path, including thinking/output token policy (512/2048 for tool-calling, 0 thinking for extract/mdt), EmbeddingGemma prefix/dimension parity, `eval_guideline_rag.py` page-recall/false-refusal metrics and the application tool allowlist (never copy LiteRT-LM auto-approve). R4 owns local/workstation lease enforcement, measured 16 GB load/unload peaks, E4B+270M mmap co-residency versus MedASR serialization, 180 s CPU job deadlines and separately budgeted GPU-only MedGemma 2 26B MoE at the Referral Hub / server or VPC. R3 owns [model deployment schema](schemas/model_manifest.schema.json) and scope/hash/authority checks; R1/R2 own uniform transcript/image/source review and fallback. External local clinical/privacy reviewers approve each task/population/device independently. Text approval does not approve image/audio use, and no engineer can infer model fit from effective/active parameter counts. edge_care is a reference blueprint, not GraphRAG and not permission to skip local RAM/latency gates.
+R5 owns the MedGemma 2 E4B/LiteRT-LM conversion and text/2D-image/native-audio validation matrix plus the optional MedASR transcription path, including thinking/output token policy (512/2048 for tool-calling, 0 thinking for extract/mdt), EmbeddingGemma prefix/dimension parity, `eval_guideline_rag.py` page-recall/false-refusal metrics and the application tool allowlist (never copy LiteRT-LM auto-approve). R4 owns local/workstation lease enforcement, measured deployment load/unload peaks, E4B+270M mmap co-residency versus MedASR serialization, 180 s CPU job deadlines and separately budgeted GPU-only MedGemma 2 26B MoE at the Referral Hub / server or VPC. R3 owns [model deployment schema](schemas/model_manifest.schema.json) and scope/hash/authority checks; R1/R2 own uniform transcript/image/source review and fallback. External local clinical/privacy reviewers approve each task/population/device independently. Text approval does not approve image/audio use, and no engineer can infer model fit from effective/active parameter counts. edge_care is a reference blueprint, not GraphRAG and not permission to skip local RAM/latency gates.
 
 The [five modalities](AI.md#five-advisory-modalities) share the existing five engineering roles. R5 owns model selection, `model_manifest` assembly, NLP/OCR and image candidate pipelines, predictor calibration/feature explanations, risk-tier candidates and per-task local/subgroup bias evidence. R3 owns typed input/feature provenance, missingness/units validation, clinician-review transactions, reviewed `RiskAssessment` mapping and deterministic queue priorities; AI never owns clinical mutations or safety rules. R4 owns capped node/hub execution, encryption, scoped service identities, immutable output/override audit, artifact activation/revocation and rollback. R1 owns candidate/source comparison and clinician accept/amend/reject/override UX; R2 owns report image-aid review and reviewed-tier/care-gap queue displays using the same patient context.
 
@@ -85,9 +97,11 @@ R5 may draft grounded note/plan-summary/discharge/handoff narrative under existi
 
 ## Decision and charting outcome ownership
 
-R1/R2 collect time-to-protocol-selection, time-to-verified-dose, complete charting time and navigation/alert-burden spans; R3 supplies deterministic correctness, allergy/dose/source fidelity and priority traces; R4 validates timestamps, actual 16 GB load, airplane-mode and ASR serialization; R5 measures citation/entity fidelity, ASR quality and correction burden. External clinical/pharmacy/local-user reviewers approve the comparator, task endpoints, critical cases, subgroup sample sizes and acceptance margins before testing, then independently adjudicate results. R4 links the evidence to release/claim decisions; no engineer can infer faster evidence-based care from model throughput alone. See [benchmark protocol](TESTING.md#outcome-driven-decision-and-charting-benchmarks).
+R1/R2 collect time-to-protocol-selection, time-to-verified-dose, complete charting time and navigation/alert-burden spans; R3 supplies deterministic correctness, allergy/dose/source fidelity and priority traces; R4 validates timestamps, actual deployment load, airplane-mode and ASR serialization; R5 measures citation/entity fidelity, ASR quality and correction burden. External clinical/pharmacy/local-user reviewers approve the comparator, task endpoints, critical cases, subgroup sample sizes and acceptance margins before testing, then independently adjudicate results. R4 links the evidence to release/claim decisions; no engineer can infer faster evidence-based care from model throughput alone. See [benchmark protocol](TESTING.md#outcome-driven-decision-and-charting-benchmarks).
 
 ## Weekly vertical-slice verification
+
+These are full-platform verification requirements. For `synthetic-demo-0`, execute the two included scenario journeys and their applicable gates from the [release plan](RELEASE_PLAN.md); the four deferred domains and withheld modalities remain explicit coverage gaps, not passing drills.
 
 Each weekly slice uses synthetic cases across multiple domains, rotating through all six in the release matrix, including acute/obstetric, pediatric, TB/HIV/malaria, NCD and undifferentiated presentations. Record missing/unapproved coverage as a blocker, not a passed drill. [Testing](TESTING.md#weekly-multi-disease-drills) specifies evidence and full release coverage.
 

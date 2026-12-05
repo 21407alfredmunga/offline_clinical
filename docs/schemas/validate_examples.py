@@ -500,7 +500,7 @@ def self_test(bundle, checks):
         ("patient memory graph", lambda r: r["storage_contract"].update(patient_data_allowed=True)),
         ("graph safety authority", lambda r: r["storage_contract"].update(clinical_authority=True)),
         ("generated query", lambda r: r["storage_contract"].update(model_generated_queries_allowed=True)),
-        ("extra graph RAM", lambda r: r["storage_contract"].update(shared_background_budget_bytes=2147483648)),
+        ("zero background budget", lambda r: r["storage_contract"].update(shared_background_budget_bytes=0)),
         ("blocking store recovery", lambda r: r["storage_contract"].update(failure_behavior="wait_for_rebuild")),
         ("missing exact lookup", lambda r: r.update(exact_asset_lookup=False)),
     ]
@@ -586,10 +586,15 @@ def model_self_test(bundle, checks):
         (variants[1], "no transcript review", lambda m: m["authority"].update(reviewable_transcript_required=False)),
         (variants[3], "no image pixel bound", lambda m: m["deployment"].pop("max_image_pixels")),
         (variants[3], "images through text assistant", lambda m: m.update(ai_modality="assisted_cdss")),
-        (example, "excess local memory", lambda m: m["deployment"].update(peak_memory_bytes=6442450945)),
+        (example, "zero local memory budget", lambda m: m["deployment"].update(peak_memory_bytes=0)),
         (example, "parallel local models", lambda m: m["deployment"].update(max_resident_models=2)),
         (example, "extra waiting jobs", lambda m: m["deployment"].update(max_queued_jobs=4)),
         (example, "unbounded context", lambda m: m["deployment"].update(max_context_tokens=128000)),
+        (example, "short CPU deadline", lambda m: m["deployment"].update(max_job_ms=30000)),
+        (example, "excess CPU deadline", lambda m: m["deployment"].update(max_job_ms=86400000)),
+        (example, "undersized output budget", lambda m: m["deployment"].update(max_output_tokens=384)),
+        (example, "missing thinking budget", lambda m: m["deployment"].pop("thinking_budget")),
+        (example, "thinking in extraction", lambda m: m["deployment"].update(thinking_budget=512)),
         (example, "excess output tokens", lambda m: m["deployment"].update(max_output_tokens=2049)),
         (example, "thinking exceeds clinic cap", lambda m: m["deployment"].update(thinking_budget=513)),
         (example, "thinking exceeds output", lambda m: m["deployment"].update(max_output_tokens=256, thinking_budget=512)),
@@ -652,13 +657,13 @@ def main():
     validate(bundle, checks)
     model = json.loads((EXAMPLES / "model_manifest.json").read_text())
     validate(model_bundle(bundle, model), checks)
+    from validate_data_access import self_test as data_access_self_test, validate_fixtures
+    accessor = validate_fixtures(checks, EXAMPLES)
     print(f"PASS: {len(checks)} Draft 2020-12 schemas; shared documentation vocabulary; 2 synthetic pack/manifest/index sets and linked model fixture; hashes, citations, assets, bounds, dependencies and graph references.")
+    print("PASS: combined accessor, standalone policy and full stream fixtures; schema, CT windows/channels and fixture parity.")
     if args.self_test:
         self_test(bundle, checks)
         model_self_test(bundle, checks)
-        from validate_data_access import self_test as data_access_self_test, validate as validate_data_access
-        accessor = json.loads((EXAMPLES / "data_accessor.json").read_text())
-        validate_data_access(accessor, checks)
         data_access_self_test(accessor, checks)
     print("Reference verification only: no clinical approval, executable clinical engine or outcome benchmark is established.")
 

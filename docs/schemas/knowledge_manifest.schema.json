@@ -41,10 +41,10 @@
         "patient_data_allowed": {"const": false},
         "clinical_authority": {"const": false},
         "model_generated_queries_allowed": {"const": false},
-        "shared_background_budget_bytes": {"const": 1073741824},
+        "shared_background_budget_bytes": {"type": "integer", "minimum": 1},
         "failure_behavior": {"const": "deterministic_fallback"}
       },
-      "description": "Backend-neutral constraints, not a selected or benchmarked engine. The 1 GiB limit is shared node-wide by sync, all retrieval indexes/caches and background work, never allocated per pack. PostgreSQL remains authoritative for clinical records; graph storage cannot execute safety rules."
+      "description": "Backend-neutral constraints, not a selected or benchmarked engine. The deployment-specific positive byte budget is shared node-wide by sync, all retrieval indexes/caches and background work, never allocated per pack; activation must reconcile it with measured node capacity. PostgreSQL remains authoritative for clinical records; graph storage cannot execute safety rules."
     }
   },
   "allOf": [

@@ -1,6 +1,6 @@
 # Contributing
 
-This repository contains planning/reference documents, synthetic schema fixtures and a local validator. These conventions guide implementation; CI and branch protection are not configured yet.
+This repository contains planning/reference documents, synthetic schema fixtures and a local validator. These conventions guide implementation; The [reference CI workflow](.github/workflows/reference-checks.yml) is configured in the repository and will run after push; remote branch protection has not been changed.
 
 ## Before starting
 
@@ -18,7 +18,7 @@ This repository contains planning/reference documents, synthetic schema fixtures
 5. Obtain review from another engineer; use a consuming module's owner for cross-module changes. R3 and R4 jointly review persistence, sync and FHIR contract changes.
 6. Record breaking changes, compatibility strategy and migration/rollback implications before merge.
 
-Do not claim a check passed unless it ran. Documentation changes need link and consistency checks. Changes to clinical artifact schemas/fixtures also run the [reference validator and negative cases](docs/schemas/README.md#validate-locally); these do not replace independent clinical or application tests.
+Run `python scripts/check.py` in the [locked validation environment](docs/VERIFICATION.md). Do not claim a check passed unless it ran. Documentation changes need link and consistency checks. Changes to clinical artifact schemas/fixtures also run the [reference validator and negative cases](docs/schemas/README.md#validate-locally); these do not replace independent clinical or application tests.
 
 ## Definition of done
 

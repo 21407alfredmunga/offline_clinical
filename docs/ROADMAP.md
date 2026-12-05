@@ -1,34 +1,31 @@
-# Ten-week delivery roadmap
+# January–March synthetic demonstration roadmap
 
-Application delivery items below are planned, not completed; [reference schemas and synthetic fixture checks](schemas/README.md) already exist as engineering scaffolding. Calendar dates and individual names must be assigned at kickoff. Remaining time in the 2½-month window is contingency for defects and reviewer availability. The all-condition architecture is independent of approved release coverage; agree a feasible multi-disease matrix in week one and withhold unapproved packs.
+The project owner confirmed a **10 January kickoff and 15 March deadline**, the five [named engineers](TEAM.md) and synthetic maternity/NCD scope. **2027 is inferred and awaits confirmation.** January 10 is a Sunday; work begins January 11. The [task register](../planning/release.json) contains exact dates, weekly effort, dependencies and acceptance evidence for [synthetic-demo-0](RELEASE_PLAN.md). All application tasks remain planned.
 
-| Week | Deliverable | Acceptance checkpoint |
+| Week | Working dates (2027) | Deliverable/checkpoint |
 | --- | --- | --- |
-| 1 | Domain/population/tier matrix and reviewers, pack/profile/task contracts, hardware/runtime spike | All six domains represented in planned drills; coverage gaps explicit; model compatibility/serialization measured or blocker; API/event fixtures agreed |
-| 2 | Encrypted storage/local HTTPS/accounts, RBAC/idle lock, shared Patient Profile and persistence slice | Offline access obeys six-role matrix; durable read/edit/login audit; restart preserves record/outbox; patient switch/lock purges context; unknown coverage does not block care |
-| 3 | Observations, CPOE/draft/sign and structured-note/plan contracts, scheduling/ADT/eMAR and sync skeleton | Atomic save/audit/outbox; no partial document/plan updates; versioned bookings/occupancy; explicit signed orders distinct from drafts/actual doses |
-| 4 | Approved order sets/safety/interactions, calculators/repeat policies, eMAR/timers and source assets | Synchronous hard bounds and cross-item safety reviewed; one-click drafts require explicit atomic signing; actual-dose anchors/label checks verified with AI stopped |
-| 5 | Dispensing/execution/recall queues, overnight unit/bed workflow, dispatch/receipt/recollection and retrieval | On-site supply works offline; hub/external pharmacy has separate destination receipts/partial fills; reschedule/late arrival reconciles recall; per-pack fidelity evidence |
-| 6 | Rapid/panel/imaging reports, critical ingestion, compressed attachments, notes/plans and discharge/handoff exchange | Critical review precedes blob download; provenance/corrections/partial files truthful; atomic documentation and signed exports retain actual care, receipt and follow-up distinctions |
-| 7 | Bounded AI and typed modality-review fixtures, returned referral summaries, exception dashboards and de-identified surveillance/quality views | No AI authority escalation; candidate/risk review and audit with deterministic queue floors; returned summary reviewed before local adoption; county isolation/suppression/coverage verified; duplicate/corrected events do not double-count |
-| 8 | Emergency access/audit integrity, encryption, 16 GB performance, UPS/WAL/disk and recovery hardening | Solo-clinician offline grant/expiry/independent review; immutable audit/locked-media restore; 72-hour isolation, 10,000-event sync, model pressure, brownout and FHIR/SMART evidence |
-| 9 | Domain usability and release assessment | Critical defects closed or features withheld; clinical/governance approval gaps recorded |
-| 10 | Installer, runbooks, evidence and demonstration | Another engineer reproduces installation and full offline-to-hub journey |
+| Kickoff | 10 Jan (Sunday) | Scope, ownership and delivery review; no Sunday engineering capacity assumed |
+| 1 | 11–15 Jan | Begin API contracts, persistence, PR #1 review, workflow queues and synthetic expected cases |
+| 2 | 18–22 Jan | Finish contracts/PR review/queue foundations by 20 Jan; begin rules and both UI flows |
+| 3 | 25–29 Jan | Expected cases by 25 Jan; persistence by 27 Jan; begin target-device evaluation and directed sync |
+| 4 | 1–5 Feb | Continue synthetic rules, UI journeys, sync and workstation/source evidence |
+| 5 | 8–12 Feb | Rule implementation by 9 Feb; begin atomic transaction slice on 10 Feb |
+| 6 | 15–19 Feb | UI flows and evaluation findings/blockers by 15 Feb; sync by 17 Feb; begin acceptance, handoff and recovery |
+| 7 | 22–26 Feb | Evaluation/artifact handoff by 24 Feb; continue UI acceptance, transactions and recovery |
+| 8 | 1–5 Mar | UI/closed-loop acceptance by 1 Mar; transaction slice by 4 Mar |
+| 9 | 8–12 Mar | Recovery by 9 Mar; contract regression by 10 Mar; packaging starts 11 Mar after all handoffs |
+| Final day | 15 Mar (Monday) | Finish installation reproduction, packaging and synthetic-release gate |
 
-Before collecting benefit evidence, freeze the [decision/charting benchmark](TESTING.md#outcome-driven-decision-and-charting-benchmarks) comparator, task definitions, quality gates, proposed targets and sample design in week one. Extend weeks 3–4 with synchronous ingredient/class/cross-reactivity allergy checks and late-update concurrency contracts; weeks 5–7 with acuity/operational alert policies, role/solo-shift layouts and optional typed/dictated review fixtures; weeks 8–9 with actual-node ASR serialization and comparative navigation/charting/decision trials. These are sequencing dependencies, not evidence of completed work; re-estimate capacity with the five owners and external reviewers before claiming this scope fits ten weeks.
+Before holidays, 46 weekdays × five engineers × provisional 70% availability = **161 engineer-days**. Planned effort is **137 days**, with **24 days** remaining across the team. Capacity is 3.5 days per full week per person, only 0.7 on the final Monday. Kemmy/R4 has just **0.2 day** spare across the window; Mark/R3 has 1.2. Spare capacity on another role is not automatic cover for that critical path. Confirm availability and holidays before treating dates as commitments.
 
 ## Critical dependencies
 
-- Extend the reference schemas into runtime contracts and complete semantic/signature validation. R3/R5 and external reviewers must approve ICD-10/SNOMED CT/RxNorm/local-formulary/LOINC editions and mappings, real protocol sources and independent expected cases. R1/R2 must demonstrate concurrent four-stage acute care without dropping action-level safety gates; a passing synthetic schema fixture is not clinical acceptance.
-- R3/R4 contract agreement enables R1/R2 integration.
-- Clinical/lab review enables compatible `rule_pack`/`knowledge_manifest` activation, including required fallback content, independently of AI work.
-- R5 hardware gate enables generative assistance; failure must not block deterministic workflows.
-- R4/R5 include the Relate/in-process/SQLite comparison in the week-one hardware spike and week-eight UPS/recovery tests; R3 verifies unchanged safety/source semantics. Record D41 selection only after [embedded store gates](TESTING.md#embedded-graph-store-selection-gate) pass at the proposed full pack volume; retain exact-source fallback if none fits.
-- Pharmacy/local clinical reviewers approve allergy mappings/alternatives/overrides and workload/readiness thresholds; local users/privacy reviewers approve optional ASR language/device/capture/retention and solo-shift grants. Failure of dictation or any AI benchmark preserves manual typed charting and deterministic care; no faster-care claim follows without passing prespecified quality and end-to-end timing gates.
-- R3/R5 implement the reference `model_manifest` and feature/candidate/review contracts and a feasible five-modality demonstration matrix in week one. Separate task/model/data permissions, local/subgroup validation, calibration/bias thresholds and clinician-review approval gate each activation; no new image/predictor is approved by a text-model benchmark. R4/R5 must measure E4B LiteRT-LM text/2D-image/native-audio and MedASR load/unload under shared node limits, and GPU-only 26B hub/server/VPC budgets; conversion and task approvals remain separate. Re-estimate modality/governance work with all five owners and external reviewers; the ten-week plan is not a promise to clinically activate all five modalities.
-- Partner endpoint and profile agreement enable interoperability claims.
-- Institutional approvals enable patient-data use and clinical deployment.
-- Institutional privacy/security/public-health owners approve role privileges, emergency scope/review, key/audit retention, return-summary sharing and surveillance disclosure policy; no HIPAA certification or statutory notification coverage is implied by the engineering demo.
-- R1–R4 must re-estimate scheduling/ADT/eMAR, CPOE/dispensing, diagnostic attachments and notes/plans against the ten-week plan; external nursing/pharmacy/diagnostic review, partner connectors and offline/fault evidence are release dependencies, not tasks to waive to fit the schedule.
+- The calendar year, 70% availability and holiday dates remain explicit assumptions. External reviewers remain unassigned, so clinical deployment stays blocked.
+- Review [frontend PR #1](https://github.com/21407alfredmunga/offline_clinical/pull/1) before duplicating its R1/R2 foundation. Biggie owns integration with Cynthia's review; Mark/Kemmy review contract changes.
+- The two fixture packs stay disabled and synthetic. Four other clinical domains remain deferred; engineering expected cases do not establish approved treatment.
+- Networked workstations and no installed models are confirmed. Hardware inventory, API/database host and exact model/runtime artifacts remain [evaluation blockers](../evals/README.md#remaining-evidence-and-responsible-roles). Alfred owns the [OpenMedReason protocol](../evals/OPENMEDREASON.md), with Kemmy reviewing placement and resource evidence.
+- Combined text/retrieval, dictation and image work is an evaluation track. AI/ASR/image activation remains outside this deterministic demonstration. OpenMedReason addresses image/text research only.
+- Full scheduling/ADT/eMAR, pharmacy connectors, diagnostic decoding, county reports and partner integrations remain later scope with their existing gates.
+- `python scripts/release_status.py --require-ready` must pass before a synthetic release. A plan or passing reference CI cannot mark application tasks done.
 
-If dependencies slip, reduce activated packs/features or deliver a simulation-only release. Do not use contingency as a substitute for clinical approval. Run [weekly multi-disease offline and handoff drills](TESTING.md#weekly-multi-disease-drills); report unsupported coverage rather than silently narrowing the platform contract.
+If the constrained roles slip, reassign suitable work or reduce scope and revise the register. Preserve independent review and recovery testing. The full [scope](SCOPE.md), [contracts](CONTRACTS.md) and [test requirements](TESTING.md) remain the roadmap for later approved releases.
