@@ -1,0 +1,497 @@
+{
+  "schema_version": "1.1.0",
+  "release_id": "synthetic-demo-0",
+  "mode": "synthetic_only",
+  "patient_use_enabled": false,
+  "kickoff_date": "2027-01-10",
+  "kickoff_confirmed": true,
+  "capacity": {
+    "workdays_per_week": 5,
+    "availability_fraction": 0.7,
+    "holiday_calendar_confirmed": false,
+    "availability_confirmed": false,
+    "review_effort_confirmed": false,
+    "holiday_dates": []
+  },
+  "owners": {
+    "R1": {
+      "name": "Biggie",
+      "confirmed": true,
+      "github_user": "Gerri254"
+    },
+    "R2": {
+      "name": "Cynthia",
+      "confirmed": true,
+      "github_user": "cheptoo-codes"
+    },
+    "R3": {
+      "name": "Mark",
+      "confirmed": true,
+      "github_user": "Jay-long2"
+    },
+    "R4": {
+      "name": "Kemmy",
+      "confirmed": true,
+      "github_user": "mac-phy"
+    },
+    "R5": {
+      "name": "Alfred",
+      "confirmed": true,
+      "github_user": "21407alfredmunga"
+    }
+  },
+  "known_contributions": [
+    {
+      "github_user": "Gerri254",
+      "roles_touched": [
+        "R1",
+        "R2"
+      ],
+      "url": "https://github.com/21407alfredmunga/offline_clinical/pull/1",
+      "status": "open_unmerged",
+      "assigned_role": "R1"
+    }
+  ],
+  "coverage": [
+    {
+      "domain": "emergency",
+      "included": false,
+      "artifact_id": null,
+      "source_edition": null,
+      "population": null,
+      "facility_tier": null,
+      "reason": "Deferred from demo; contract reuse is not scenario coverage"
+    },
+    {
+      "domain": "maternity",
+      "included": true,
+      "artifact_id": "fixture.mat",
+      "source_edition": "fixture-2.0.0",
+      "population": "Synthetic software cases only",
+      "facility_tier": "fixture.remote-clinic",
+      "reason": "Existing disabled fixture; engineering demonstration only"
+    },
+    {
+      "domain": "infectious",
+      "included": false,
+      "artifact_id": null,
+      "source_edition": null,
+      "population": null,
+      "facility_tier": null,
+      "reason": "Deferred from demo; contract reuse is not scenario coverage"
+    },
+    {
+      "domain": "ncd",
+      "included": true,
+      "artifact_id": "fixture.ncd",
+      "source_edition": "fixture-2.0.0",
+      "population": "Synthetic software cases only",
+      "facility_tier": "fixture.remote-clinic",
+      "reason": "Existing disabled fixture; engineering demonstration only"
+    },
+    {
+      "domain": "pediatric",
+      "included": false,
+      "artifact_id": null,
+      "source_edition": null,
+      "population": null,
+      "facility_tier": null,
+      "reason": "Deferred from demo; contract reuse is not scenario coverage"
+    },
+    {
+      "domain": "general_primary_care",
+      "included": false,
+      "artifact_id": null,
+      "source_edition": null,
+      "population": null,
+      "facility_tier": null,
+      "reason": "Deferred from demo; contract reuse is not scenario coverage"
+    }
+  ],
+  "external_approvals": [
+    {
+      "discipline": "clinical/maternity",
+      "name": null,
+      "status": "unassigned",
+      "required_for": "clinical_deployment"
+    },
+    {
+      "discipline": "clinical/NCD",
+      "name": null,
+      "status": "unassigned",
+      "required_for": "clinical_deployment"
+    },
+    {
+      "discipline": "pharmacy",
+      "name": null,
+      "status": "unassigned",
+      "required_for": "clinical_deployment"
+    },
+    {
+      "discipline": "laboratory/diagnostic",
+      "name": null,
+      "status": "unassigned",
+      "required_for": "clinical_deployment"
+    },
+    {
+      "discipline": "institutional privacy/security",
+      "name": null,
+      "status": "unassigned",
+      "required_for": "clinical_deployment"
+    }
+  ],
+  "optional_capabilities": {
+    "generative_ai": "withheld",
+    "dictation": "withheld",
+    "image_aids": "withheld",
+    "predictive_risk": "withheld",
+    "production_graph_store": "unselected"
+  },
+  "tasks": [
+    {
+      "id": "T01",
+      "owner": "R3",
+      "reviewer": "R4",
+      "effort_days": 6,
+      "depends_on": [],
+      "title": "Freeze demo API/event contracts",
+      "acceptance": "Versioned profile/save/audit/outbox fixtures reviewed by producers and consumers.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-20",
+      "weekly_effort_days": {
+        "2027-01-11": 3.5,
+        "2027-01-18": 2.5
+      }
+    },
+    {
+      "id": "T02",
+      "owner": "R4",
+      "reviewer": "R3",
+      "effort_days": 10,
+      "depends_on": [],
+      "title": "Local persistence, accounts and audit",
+      "acceptance": "Synthetic profile survives restart; role denies and atomic record/audit/outbox rollback pass.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-27",
+      "weekly_effort_days": {
+        "2027-01-11": 3.5,
+        "2027-01-18": 3.5,
+        "2027-01-25": 3
+      }
+    },
+    {
+      "id": "T03",
+      "owner": "R1",
+      "reviewer": "R2",
+      "effort_days": 6,
+      "depends_on": [],
+      "title": "Review and integrate frontend PR 1",
+      "acceptance": "Contract differences reconciled; context isolation, idle lock and build checks rerun on integrated code.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-20",
+      "weekly_effort_days": {
+        "2027-01-11": 3.5,
+        "2027-01-18": 2.5
+      }
+    },
+    {
+      "id": "T04",
+      "owner": "R2",
+      "reviewer": "R1",
+      "effort_days": 6,
+      "depends_on": [],
+      "title": "Demo queues and workflow states",
+      "acceptance": "Local-save, hub-receipt, clinical acknowledgement and completed follow-up remain distinct.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-20",
+      "weekly_effort_days": {
+        "2027-01-11": 3.5,
+        "2027-01-18": 2.5
+      }
+    },
+    {
+      "id": "T05",
+      "owner": "R3",
+      "reviewer": "R5",
+      "effort_days": 10,
+      "depends_on": [
+        "T01"
+      ],
+      "title": "Synthetic deterministic rules",
+      "acceptance": "Both disabled fixtures run through bounded rules; missing inputs and unavailable AI retain deterministic fallback.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-21",
+      "end_date": "2027-02-09",
+      "weekly_effort_days": {
+        "2027-01-18": 1,
+        "2027-01-25": 3.5,
+        "2027-02-01": 3.5,
+        "2027-02-08": 2
+      }
+    },
+    {
+      "id": "T06",
+      "owner": "R5",
+      "reviewer": "R3",
+      "effort_days": 8,
+      "depends_on": [],
+      "title": "Independent synthetic expected cases",
+      "acceptance": "Maternity/NCD branches, references, unknowns and negative cases have reviewed expected results.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-11",
+      "end_date": "2027-01-25",
+      "weekly_effort_days": {
+        "2027-01-11": 3.5,
+        "2027-01-18": 3.5,
+        "2027-01-25": 1
+      }
+    },
+    {
+      "id": "T07",
+      "owner": "R3",
+      "reviewer": "R4",
+      "effort_days": 12,
+      "depends_on": [
+        "T02",
+        "T05"
+      ],
+      "title": "Clinical transaction slice",
+      "acceptance": "Synthetic observation/note/handoff edits use versions, audited atomic saves and no implicit model writes.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-02-10",
+      "end_date": "2027-03-04",
+      "weekly_effort_days": {
+        "2027-02-08": 1.5,
+        "2027-02-15": 3.5,
+        "2027-02-22": 3.5,
+        "2027-03-01": 3.5
+      }
+    },
+    {
+      "id": "T08",
+      "owner": "R4",
+      "reviewer": "R3",
+      "effort_days": 10,
+      "depends_on": [
+        "T01",
+        "T02"
+      ],
+      "title": "Directed sync and replay",
+      "acceptance": "WAN-off queue, duplicate/corrected events and restart do not lose or duplicate committed changes.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-28",
+      "end_date": "2027-02-17",
+      "weekly_effort_days": {
+        "2027-01-25": 0.5,
+        "2027-02-01": 3.5,
+        "2027-02-08": 3.5,
+        "2027-02-15": 2.5
+      }
+    },
+    {
+      "id": "T09",
+      "owner": "R1",
+      "reviewer": "R2",
+      "effort_days": 12,
+      "depends_on": [
+        "T01",
+        "T03"
+      ],
+      "title": "Profile, source and review UI",
+      "acceptance": "Two scenarios display exact sources, missing/stale state and explicit reviewed save.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-21",
+      "end_date": "2027-02-15",
+      "weekly_effort_days": {
+        "2027-01-18": 1,
+        "2027-01-25": 3.5,
+        "2027-02-01": 3.5,
+        "2027-02-08": 3.5,
+        "2027-02-15": 0.5
+      }
+    },
+    {
+      "id": "T10",
+      "owner": "R2",
+      "reviewer": "R1",
+      "effort_days": 12,
+      "depends_on": [
+        "T01",
+        "T04"
+      ],
+      "title": "Referral/result/follow-up demonstration",
+      "acceptance": "Synthetic critical-result metadata precedes missing blobs; handoff receipts never imply completed care.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-21",
+      "end_date": "2027-02-15",
+      "weekly_effort_days": {
+        "2027-01-18": 1,
+        "2027-01-25": 3.5,
+        "2027-02-01": 3.5,
+        "2027-02-08": 3.5,
+        "2027-02-15": 0.5
+      }
+    },
+    {
+      "id": "T11",
+      "owner": "R5",
+      "reviewer": "R4",
+      "effort_days": 10,
+      "depends_on": [
+        "T06"
+      ],
+      "title": "Target-device and retrieval evidence",
+      "acceptance": "Record network-workstation inventory, device/source hashes, graph parity/latency, OpenMedReason evaluation protocol and optional runtime blockers; no unsupported activation.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-01-26",
+      "end_date": "2027-02-15",
+      "weekly_effort_days": {
+        "2027-01-25": 2.5,
+        "2027-02-01": 3.5,
+        "2027-02-08": 3.5,
+        "2027-02-15": 0.5
+      }
+    },
+    {
+      "id": "T12",
+      "owner": "R4",
+      "reviewer": "R3",
+      "effort_days": 10,
+      "depends_on": [
+        "T08"
+      ],
+      "title": "Offline recovery and integration",
+      "acceptance": "Restore/replay and fault drills preserve acknowledged synthetic records and truthful status.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-02-18",
+      "end_date": "2027-03-09",
+      "weekly_effort_days": {
+        "2027-02-15": 1,
+        "2027-02-22": 3.5,
+        "2027-03-01": 3.5,
+        "2027-03-08": 2
+      }
+    },
+    {
+      "id": "T13",
+      "owner": "R1",
+      "reviewer": "R2",
+      "effort_days": 7,
+      "depends_on": [
+        "T09"
+      ],
+      "title": "UI acceptance and context tests",
+      "acceptance": "Patient-switch/late-response/downtime/accessibility checks pass in the integrated demonstration.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-02-16",
+      "end_date": "2027-03-01",
+      "weekly_effort_days": {
+        "2027-02-15": 3,
+        "2027-02-22": 3.5,
+        "2027-03-01": 0.5
+      }
+    },
+    {
+      "id": "T14",
+      "owner": "R2",
+      "reviewer": "R1",
+      "effort_days": 7,
+      "depends_on": [
+        "T10"
+      ],
+      "title": "Closed-loop acceptance",
+      "acceptance": "Both demonstration journeys finish with attributable review/follow-up and no duplicate entry.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-02-16",
+      "end_date": "2027-03-01",
+      "weekly_effort_days": {
+        "2027-02-15": 3,
+        "2027-02-22": 3.5,
+        "2027-03-01": 0.5
+      }
+    },
+    {
+      "id": "T15",
+      "owner": "R3",
+      "reviewer": "R4",
+      "effort_days": 3,
+      "depends_on": [
+        "T07"
+      ],
+      "title": "Contract and safety regression review",
+      "acceptance": "API/event/rule evidence is current and independently reviewed; unsupported paths stay disabled.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-03-08",
+      "end_date": "2027-03-10",
+      "weekly_effort_days": {
+        "2027-03-08": 3
+      }
+    },
+    {
+      "id": "T16",
+      "owner": "R5",
+      "reviewer": "R3",
+      "effort_days": 6,
+      "depends_on": [
+        "T11"
+      ],
+      "title": "Artifact and evaluation handoff",
+      "acceptance": "Exact artifacts, evaluation limits, citations and withheld modalities recorded in release evidence.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-02-16",
+      "end_date": "2027-02-24",
+      "weekly_effort_days": {
+        "2027-02-15": 3,
+        "2027-02-22": 3
+      }
+    },
+    {
+      "id": "T17",
+      "owner": "R4",
+      "reviewer": "R1",
+      "effort_days": 2,
+      "depends_on": [
+        "T12",
+        "T13",
+        "T14",
+        "T15",
+        "T16"
+      ],
+      "title": "Reproducible demo packaging",
+      "acceptance": "Another engineer installs and reproduces both synthetic journeys from documented commands.",
+      "status": "planned",
+      "evidence": [],
+      "start_date": "2027-03-11",
+      "end_date": "2027-03-15",
+      "weekly_effort_days": {
+        "2027-03-08": 1.5,
+        "2027-03-15": 0.5
+      }
+    }
+  ],
+  "deadline_date": "2027-03-15",
+  "deadline_confirmed": true,
+  "schedule_year_confirmed": false,
+  "schedule_note": "User confirmed January 10 kickoff and March 15 deadline; 2027 inferred from current date. First weekday is January 11. Availability and holidays remain provisional.",
+  "scope_confirmed": true
+}

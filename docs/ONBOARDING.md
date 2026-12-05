@@ -2,7 +2,7 @@
 
 ## Current state
 
-The folder structure, documentation and [reference schema/fixture validator](schemas/README.md#validate-locally) exist. Clinical application code, application package manifests/lockfiles/test runners, environment templates and container definitions have not been created. Only the documented schema validation command is currently supported; there is no application install, start, migration or test command. Do not assume that `npm install`, `pytest` or `docker compose up` can run this project yet.
+The folder structure, documentation and [reference schema/fixture validator](schemas/README.md#validate-locally) exist. Clinical application code, application package manifests/lockfiles/test runners, environment templates and container definitions have not been created. The [locked reference check suite](VERIFICATION.md), [development graph benchmark](../evals/README.md) and [release-plan checker](RELEASE_PLAN.md#execution-and-release-gates) are supported; there is no application install, start, migration or test command. Do not assume that `npm install`, `pytest` or `docker compose up` can run this project yet.
 
 ## First session
 
@@ -15,9 +15,9 @@ The folder structure, documentation and [reference schema/fixture validator](sch
 
 ## Workstation preparation
 
-Git and an editor are sufficient to review the current scaffold. During week one, R1/R2 select and pin Node.js and the frontend package manager; R3/R4 select Python, PostgreSQL and backend tooling; R4 selects the target OS/container setup; R5 pins model runtimes and artifacts. Avoid independently selecting incompatible versions.
+Git and an editor are sufficient to review the current scaffold. Reference checks pin CPython 3.15.2/Linux x86_64 and a complete hashed dependency lock; follow [verification setup](VERIFICATION.md). This does not choose the application runtime. During week one, R1/R2 select and pin Node.js and the frontend package manager; R3/R4 select Python, PostgreSQL and backend tooling; R4 selects the target OS/container setup; R5 pins model runtimes and artifacts. Avoid independently selecting incompatible versions.
 
-Development may run on a larger machine, but acceptance benchmarks must run on the actual 16 GB clinic device. Models and dependencies must be provisioned before disconnected operation; no cloud fallback is assumed.
+Development hardware may differ, but acceptance benchmarks must run on the actual target clinic device with its recorded resource budgets. Models and dependencies must be provisioned before disconnected operation; no cloud fallback is assumed.
 
 ## Required setup documentation once implementation starts
 

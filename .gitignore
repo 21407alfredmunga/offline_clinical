@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.venv/
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+coverage/
+evals/results/
+evals/data/
+*.litertlm
+*.safetensors
+*.gguf

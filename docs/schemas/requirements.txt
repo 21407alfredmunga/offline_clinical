@@ -1,1 +1,2 @@
-jsonschema==4.25.1
+# Compatibility entry point; exact versions and hashes live in the lock.
+-r requirements.lock

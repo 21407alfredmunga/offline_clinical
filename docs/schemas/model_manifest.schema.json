@@ -54,7 +54,7 @@
         "accelerator": {"enum": ["cpu", "gpu"]},
         "network_required": {"type": "boolean", "description": "WAN dependency, not clinic LAN connectivity."},
         "automatic_remote_fallback": {"const": false},
-        "peak_memory_bytes": {"type": "integer", "minimum": 1, "description": "Admission ceiling including load peaks, encoders, caches and buffers; evidence must measure actual use. All node workers share the cap."},
+        "peak_memory_bytes": {"type": "integer", "minimum": 1, "description": "Deployment-specific admission ceiling including load peaks, encoders, caches and buffers; measured node capacity and protected clinical/background/headroom allocations must admit it. No universal RAM cap."},
         "peak_vram_bytes": {"type": "integer", "minimum": 0},
         "max_resident_models": {"type": "integer", "minimum": 1},
         "max_queued_jobs": {"type": "integer", "minimum": 0},
@@ -100,7 +100,15 @@
     {"if": {"properties": {"synthetic": {"const": true}}}, "then": {"properties": {"deployment_enabled": {"const": false}, "approval_status": {"const": "draft"}, "approvals": {"maxItems": 0}, "signature": {"type": "null"}}}},
     {"if": {"properties": {"deployment_enabled": {"const": true}}}, "then": {"properties": {"synthetic": {"const": false}, "approval_status": {"const": "approved"}}}},
     {"if": {"properties": {"approval_status": {"const": "approved"}}}, "then": {"properties": {"approvals": {"minItems": 1}, "signature": {"type": "string", "minLength": 1}}}},
-    {"if": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["clinic_node", "clinic_workstation"]}}}}}, "then": {"properties": {"deployment": {"properties": {"network_required": {"const": false}, "peak_memory_bytes": {"maximum": 6442450944}, "max_resident_models": {"const": 1}, "max_queued_jobs": {"maximum": 3}, "max_context_tokens": {"maximum": 4096}, "max_output_tokens": {"maximum": 2048}, "thinking_budget": {"maximum": 512}}}}}},
+    {"if": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["clinic_node", "clinic_workstation"]}}}}}, "then": {"properties": {"deployment": {"properties": {"network_required": {"const": false}, "max_resident_models": {"const": 1}, "max_queued_jobs": {"maximum": 3}, "max_context_tokens": {"maximum": 4096}, "max_output_tokens": {"maximum": 2048}, "thinking_budget": {"maximum": 512}}}}, "allOf": [
+      {"if": {"properties": {"deployment": {"properties": {"accelerator": {"const": "cpu"}}}}}, "then": {"properties": {"deployment": {"properties": {"max_job_ms": {"const": 180000}}}}}},
+      {"if": {"properties": {"model": {"properties": {"family": {"const": "medgemma_2_e4b"}, "runtime": {"const": "litert_lm"}}}}}, "then": {
+        "properties": {"deployment": {"required": ["thinking_budget"], "properties": {"max_output_tokens": {"const": 2048}}}},
+        "if": {"properties": {"ai_modality": {"const": "assisted_cdss"}, "authority": {"properties": {"tool_access": {"const": "approved_read_only"}}}}},
+        "then": {"properties": {"deployment": {"properties": {"thinking_budget": {"const": 512}}}}},
+        "else": {"properties": {"deployment": {"properties": {"thinking_budget": {"const": 0}}}}}
+      }}
+    ]}},
     {"if": {"properties": {"model": {"properties": {"family": {"const": "medgemma_2_26b_moe"}}}}}, "then": {"properties": {"deployment": {"properties": {"execution_tier": {"enum": ["referral_hub", "server_vpc"]}, "accelerator": {"const": "gpu"}, "peak_vram_bytes": {"minimum": 1}}}, "model": {"properties": {"input_formats": {"items": {"enum": ["text", "image_2d"]}}}}}}},
     {"if": {"properties": {"model": {"properties": {"family": {"const": "medasr"}}}}}, "then": {"properties": {"ai_modality": {"const": "nlp_structuring"}, "model": {"properties": {"input_formats": {"const": ["audio"]}}}, "authority": {"properties": {"tool_access": {"const": "none"}}}}}},
     {"if": {"properties": {"model": {"properties": {"input_formats": {"contains": {"const": "audio"}}}}}}, "then": {"properties": {"ai_modality": {"const": "nlp_structuring"}, "deployment": {"required": ["max_audio_seconds"]}, "authority": {"properties": {"reviewable_transcript_required": {"const": true}}}}}},

@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "recorded_at": "2026-12-05T09:01:30.544542+00:00",
+  "evidence_class": "development_synthetic_graph_only",
+  "hardware": {
+    "os": "Linux",
+    "kernel": "7.3.6-300.fc45.x86_64",
+    "architecture": "x86_64",
+    "python": "3.15.2",
+    "sqlite": "3.54.1",
+    "logical_cpus": 10,
+    "affinity_cpus": 10,
+    "physical_ram_bytes": 33196670976,
+    "available_ram_snapshot_bytes": 24917430272,
+    "cgroup_memory_limit_bytes": null,
+    "capacity_ceiling_bytes": 33196670976
+  },
+  "base_commit": "d702a595128d7e71c9bf336d993cc2892c5f0285",
+  "working_tree_dirty": true,
+  "input_sha256": {
+    "bundle": "b298a2b623a8ff0114220fee7467e3eee769005f00a62fdbab4c9daa41ce975e",
+    "cases": "0b69bc1ffc1dd75a4c111c6687940913ab727f56b6ea7769268257d579df2688",
+    "harness": "cc06973db20e2f97337d1c4a02282ce41150b3fcbaff0450ed1d8f18bbbd357a"
+  },
+  "iterations_per_case": 100,
+  "results": [
+    {
+      "backend": "in_process",
+      "index_count": 2,
+      "edge_count": 18,
+      "query_count": 600,
+      "build_ms": 0.64804,
+      "open_ms": 0.001028,
+      "latency_ms": {
+        "p50": 0.001978,
+        "p95": 0.003834,
+        "p99": 0.004803
+      },
+      "process_peak_rss_bytes": 21225472,
+      "sqlite_write_denied": false,
+      "failed_case_ids": [],
+      "fidelity_passed": true
+    },
+    {
+      "backend": "sqlite",
+      "index_count": 2,
+      "edge_count": 18,
+      "query_count": 600,
+      "build_ms": 0.959424,
+      "open_ms": 29.444284,
+      "latency_ms": {
+        "p50": 0.007643,
+        "p95": 0.025757,
+        "p99": 0.029787
+      },
+      "process_peak_rss_bytes": 25432064,
+      "sqlite_write_denied": true,
+      "failed_case_ids": [],
+      "fidelity_passed": true
+    }
+  ],
+  "production_graph_selection": null,
+  "not_exercised": [
+    "Relate",
+    "model/ASR/embedding inference",
+    "full deployment corpus",
+    "clinical API load",
+    "UPS/brownout recovery",
+    "steady/copy/load memory peaks",
+    "clinical/source approval"
+  ]
+}

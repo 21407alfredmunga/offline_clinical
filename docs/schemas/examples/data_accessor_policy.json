@@ -1,44 +1,40 @@
 {
-  "kind": "accessor_policy",
-  "schema_version": "1.0.0",
-  "policy_id": "fixture.local-media-v1",
-  "execution_tier": "clinic_node",
-  "transport": "local",
-  "local_handlers": [
-    "GenericDicomHandler",
-    "WsiDicomHandler",
-    "OpenSlideHandler",
-    "TraditionalImageHandler"
-  ],
+  "profile_id": "fixture.normalization",
+  "profile_version": "1.0.0",
+  "clinic_network_access": false,
+  "remote_execution_tier": "referral_hub",
   "lifecycle": "ExitStack",
-  "single_pass": true,
-  "network_allowed": false,
+  "stream_semantics": "single_pass",
+  "cache_commit": "synchronous_fsync_atomic_rename",
   "max_read_pixels": 100000000,
   "max_decoded_bytes": 67108864,
+  "max_input_bytes": 16777216,
+  "max_frames": 16,
   "max_downsampling": 8.0,
   "require_patches_fully_in_source_image": true,
-  "wsi_multiframe_tiling": "TILED_FULL",
-  "reject_concatenated_wsi": true,
-  "icc_cache": {
-    "backend": "local_filesystem",
-    "digest": "SHA3-512",
-    "verify_on_read": true
-  },
-  "cache_commit": "synchronous_bounded_fsync_rename",
-  "credential_redaction": "PRESENT",
-  "ct_default_windows": [
-    [
-      0,
-      2048
-    ],
-    [
-      175,
-      80
-    ],
-    [
-      40,
-      80
-    ]
+  "approved_dicom_stores": [
+    "https://dicom.example.invalid/approved"
   ],
-  "approved_dicom_stores": []
+  "http": {
+    "connect_timeout_seconds": 5,
+    "read_timeout_seconds": 30,
+    "total_deadline_seconds": 60,
+    "max_retries": 2
+  },
+  "ct_windows": [
+    {
+      "center": 0,
+      "width": 2048
+    },
+    {
+      "center": 175,
+      "width": 80
+    },
+    {
+      "center": 40,
+      "width": 80
+    }
+  ],
+  "icc_cache_hash": "SHA3-512",
+  "credential_redaction": "PRESENT"
 }
