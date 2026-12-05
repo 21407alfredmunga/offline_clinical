@@ -179,6 +179,12 @@ Kickoff is **10 January**, deadline **15 March**; **2027 is inferred pending con
 
 The [deployment register](../planning/deployment.json) records networked workstations, no installed models and combined text/retrieval, dictation and image evaluation. Machine count/specifications, clinical host and artifact placement remain unknown. R5 owns the [OpenMedReason protocol](../evals/OPENMEDREASON.md) using the supplied paper, project page and dataset; [source revisions](../evals/openmedreason.json), reported test hash, label isolation, exclusions and separate accuracy/axis metrics are recorded. Dataset bytes, model runs and local hardware fit have not been verified. Paper/release sizes and project-page schema/formula differences remain explicit; withhold aggregate PKR claims pending reconciliation. This research resource does not become a clinical guideline, speech benchmark or approval for model activation.
 
+## Availability assumption and institution-sized server — 2026-12-05
+
+**D47 — approve the planning basis and defer hardware selection.** The project owner instructed planning at 70% availability for all five engineers. This supersedes D46's open availability assumption, while individual leave, holidays and reviewer effort remain pending. Capacity stays at 161 engineer-days before holidays, with 137 allocated; R4 still has only 0.2 day spare.
+
+Plan a workstation cluster with one machine acting as the API/PostgreSQL server, selected and sized for the institution. The [deployment register](../planning/deployment.json) retains unknown institution workload, workstation specifications/count and exact server identity. Collect institution size and simultaneous-user demand before sizing hardware. This defines the deployment arrangement; no machines, installed models, pooled memory or automatic failover are claimed. Existing node authorization, separate resource budgets and recovery contracts continue to apply.
+
 ## Clarifications since the baseline
 
 - As of 2026-12-03, medical text drafts target MedGemma 2 4B (E4B), `google/medgemma-2-E4B-it`; exact revision, quantization, runtime compatibility and memory fit remain subject to the [week-one gate](AI.md#week-one-compatibility-gate).

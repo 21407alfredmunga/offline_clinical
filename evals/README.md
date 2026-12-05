@@ -1,6 +1,6 @@
 # Development benchmark evidence
 
-The project owner confirmed **networked workstations**, **no installed models**, and combined **text/retrieval, dictation and image evaluation**. [deployment.json](../planning/deployment.json) captures this setup; workstation specifications and the API/database host are still unknown. The supplied paper, project page and dataset are incorporated in the [OpenMedReason evaluation protocol](OPENMEDREASON.md) and [pinned source register](openmedreason.json). Alfred/R5 owns evaluation and Kemmy/R4 owns infrastructure. This is preparation, not a model evaluation result.
+The project owner plans a **workstation cluster with one designated API/database server**, sized for the institution, with **no installed models** and combined **text/retrieval, dictation and image evaluation**. [deployment.json](../planning/deployment.json) captures this setup; workstation selection, institution workload and the exact server machine remain undecided. The supplied paper, project page and dataset are incorporated in the [OpenMedReason evaluation protocol](OPENMEDREASON.md) and [pinned source register](openmedreason.json). Alfred/R5 owns evaluation and Kemmy/R4 owns infrastructure. This is preparation, not a model evaluation result.
 
 `benchmark.py` runs two isolated worker processes against the existing synthetic guideline graphs: an in-process adjacency map and a read-only SQLite database. Six independently listed cases test directed paths, hop limits, unknown nodes and scope isolation. Every result retains the full edge record, including source/content references. SQLite must reject a write. The harness records input/code hashes, hardware inventory, graph build/open time, query p50/p95/p99 and per-worker process peak RSS.
 
@@ -16,7 +16,7 @@ The [5 December baseline](baselines/development-2026-12-05.json) records an actu
 
 | Gate | Current state | Required input/evidence | Owner |
 | --- | --- | --- | --- |
-| Target clinic hardware and memory budget | Networked workstations confirmed; specs/host assignment pending | Identify each device and API/database host, usable/cgroup RAM, CPU/GPU/storage/UPS and per-host budgets; reproduce under actual API/client load and LAN failure | R4 / Kemmy |
+| Target clinic hardware and memory budget | Workstation cluster with one server planned; hardware undecided | Record institution size/concurrent users; select devices and server, usable/cgroup RAM, CPU/GPU/storage/UPS and per-host budgets; reproduce under actual API/client load and LAN failure | R4 / Kemmy |
 | E4B/LiteRT-LM fit | Not run; user confirms no models installed | Exact licensed weights/runtime/tokenizer hashes; cold/warm/load/copy/KV peaks, deadline/output fidelity and concurrent clinical latency | R4/R5 |
 | E4B + embedder coexistence | Not run | Compare together versus unload on the target node under the same budget, including mapped pages and load peaks | R4/R5 |
 | Native audio / MedASR | Withheld | Provisioned runtime/weights, language/device validation, reviewed transcript cases and verified serialized unloading | R5 |

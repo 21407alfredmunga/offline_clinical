@@ -9,7 +9,8 @@
     "workdays_per_week": 5,
     "availability_fraction": 0.7,
     "holiday_calendar_confirmed": false,
-    "availability_confirmed": false,
+    "availability_confirmed": true,
+    "availability_basis": "Project owner approved 70% as the planning assumption for all five engineers; individual leave and holidays remain pending.",
     "review_effort_confirmed": false,
     "holiday_dates": []
   },
@@ -492,6 +493,6 @@
   "deadline_date": "2027-03-15",
   "deadline_confirmed": true,
   "schedule_year_confirmed": false,
-  "schedule_note": "User confirmed January 10 kickoff and March 15 deadline; 2027 inferred from current date. First weekday is January 11. Availability and holidays remain provisional.",
+  "schedule_note": "User confirmed January 10 kickoff and March 15 deadline; 2027 inferred from current date. First weekday is January 11. User approved the 70% availability assumption; individual leave and holidays remain pending.",
   "scope_confirmed": true
 }

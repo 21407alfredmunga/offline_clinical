@@ -10,7 +10,7 @@ Assignments supplied by the project owner:
 | R4 | Kemmy | [mac-phy](https://github.com/mac-phy) |
 | R5 | Alfred | [21407alfredmunga](https://github.com/21407alfredmunga) |
 
-Assignments do not verify repository access or weekly availability. The [release register](../planning/release.json) records the January 10–March 15 window (2027 assumed), task dates and reviewer roles. External reviewers remain unallocated.
+The project owner approved 70% availability as the planning assumption for all five engineers; individual leave remains pending. Assignments do not verify repository access. The [release register](../planning/release.json) records the January 10–March 15 window (2027 assumed), task dates and reviewer roles. External reviewers remain unallocated.
 
 | ID | Role | Deliverables | Dependencies/reviewers |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@ Assignments do not verify repository access or weekly availability. The [release
 | R4 | Backend engineer — sync, infrastructure, security and hub | `outbox`/`inbox`, conflicts, hub/lab APIs, SMART boundary, local identity runtime, UPS/WAL/disk resilience, deployment resource-budget enforcement, backups, deployments, aggregates and release coordination | R3 event/profile contracts; R5 load/unload evidence; partners; all release evidence |
 | R5 | AI engineer — source ingestion, retrieval, models and evaluation | `knowledge_manifest`, source/visual extraction verification, graph/index bundles, five advisory modalities and `model_manifest`, grounded text routes, deterministic fallback, fidelity/calibration/subgroup-bias evaluations and serialized model lifecycle | External source/task/population approval; R3 rule/feature/terminology and review contracts; R4 resource isolation |
 
-Exactly five engineering roles are assigned. Clinical, laboratory, pharmacy/medication, radiology/obstetric-ultrasound and institutional approvers are external stakeholders, not additional developer roles. Their names remain unallocated in the [release register](../planning/release.json); the [capacity plan](RELEASE_PLAN.md#capacity-and-ownership) separates confirmed assignments from provisional availability. Each engineer owns tests for their module; another engineer verifies integration.
+Exactly five engineering roles are assigned. Clinical, laboratory, pharmacy/medication, radiology/obstetric-ultrasound and institutional approvers are external stakeholders, not additional developer roles. Their names remain unallocated in the [release register](../planning/release.json); the [capacity plan](RELEASE_PLAN.md#capacity-and-ownership) records assignments and the approved availability assumption. Each engineer owns tests for their module; another engineer verifies integration.
 
 ## Clinical bundle ownership
 
