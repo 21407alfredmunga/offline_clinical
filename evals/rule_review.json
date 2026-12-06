@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T05",
+  "synthetic": true,
+  "deployment_enabled": false,
+  "patient_use": false,
+  "clinical_approval": false,
+  "owner": "R3",
+  "reviewer": "R5",
+  "status": "matched",
+  "reviewer_name": null,
+  "reviewed_on": null,
+  "blocked_by": ["T01"],
+  "expected_cases": "evals/expected_cases.json",
+  "ai_states": ["stopped", "timeout", "abstained"],
+  "discarded_model_output": "999",
+  "fallback_assets": [
+    {"asset_id": "card", "kind": "protocol_card"},
+    {"asset_id": "flags", "kind": "red_flag_checklist"},
+    {"asset_id": "flow", "kind": "flowchart"},
+    {"asset_id": "dose-table", "kind": "dosing_table"}
+  ],
+  "bounds_action": "block",
+  "missing_action": "withhold_and_show_fallback",
+  "unit": "{fixture_unit}",
+  "safety_fields_source": "deterministic_rules",
+  "note": "R5 check that R3's disabled maternity and NCD rules match the expected-case catalog. Stopped, timed-out and abstaining models leave the rule result unchanged. This file contains no replacement formula and does not finish T05 while T01 is open."
+}

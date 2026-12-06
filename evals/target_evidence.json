@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0.0",
+  "task_id": "T11",
+  "owner": "R5",
+  "reviewer": "R4",
+  "status": "recorded",
+  "reviewer_name": null,
+  "reviewed_on": null,
+  "clinical_approval": false,
+  "patient_use": false,
+  "activation": "withheld",
+  "blocked_by": ["T06"],
+  "deployment_register": "planning/deployment.json",
+  "openmedreason_register": "evals/openmedreason.json",
+  "development_baseline": "evals/baselines/development-2026-12-05.json",
+  "release_plan": "planning/release.json",
+  "source_files": [
+    "docs/schemas/examples/multi_disease_bundle.json",
+    "docs/schemas/examples/synthetic-guideline.md",
+    "docs/schemas/examples/synthetic-flowchart.svg",
+    "docs/schemas/examples/synthetic-relationships.svg",
+    "evals/graph_cases.json"
+  ],
+  "graph_backends": ["in_process", "sqlite"],
+  "graph_iterations": 1,
+  "production_graph_selection": null,
+  "inventory_fields": [
+    "anonymous_device_id",
+    "intended_role",
+    "cpu_model_and_cores",
+    "ram_bytes",
+    "usable_ram_bytes",
+    "cgroup_limit_bytes",
+    "gpu_model_and_vram_or_none",
+    "os_and_architecture",
+    "storage_type_and_free_bytes",
+    "network_type_and_link_speed",
+    "ups_and_shutdown_reserve",
+    "clinical_ai_background_and_headroom_budgets"
+  ],
+  "forbidden_clinical_markers": [
+    "OpenMedReason",
+    "neginb/OpenMedReason",
+    "reasoning_trace",
+    "cceb828935bb32f986d0ee5ac8d7fef240b3fb6822cb3ced5819d32559530363"
+  ],
+  "blockers": [
+    {"id": "target_hardware", "status": "open", "owner": "R4", "detail": "Institution size, workstation count and the API/database server are unselected."},
+    {"id": "e4b_litert_fit", "status": "open", "owner": "R4/R5", "detail": "No licensed MedGemma or LiteRT-LM weights are installed, and fit is unmeasured."},
+    {"id": "embedder_coexistence", "status": "open", "owner": "R4/R5", "detail": "E4B plus EmbeddingGemma coexistence is unmeasured."},
+    {"id": "medasr", "status": "open", "owner": "R5", "detail": "Dictation stays withheld. OpenMedReason supplies no speech labels."},
+    {"id": "graph_engine", "status": "open", "owner": "R4/R5", "detail": "Relate is unselected. In-process and SQLite parity is development evidence only."},
+    {"id": "retrieval_thresholds", "status": "open", "owner": "R5", "detail": "Per-pack retrieval thresholds are not calibrated."},
+    {"id": "openmedreason_run", "status": "open", "owner": "R5/R4", "detail": "Dataset bytes are unverified, no model has run, and the aggregate score stays withheld."},
+    {"id": "clinical_subgroup", "status": "open", "owner": "external+R3/R5", "detail": "Named approvers and local subgroup acceptance are unassigned."}
+  ],
+  "note": "R5 evidence record for the planned workstation cluster and retrieval checks. The development graph run is not a target-device measurement or an engine selection. OpenMedReason stays out of the clinical index. T06 is still open, so T11 is not complete, and R4 has not signed this record."
+}
