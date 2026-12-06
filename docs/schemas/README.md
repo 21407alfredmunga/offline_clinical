@@ -65,7 +65,7 @@ Concepts use `coding: [{system, code, display, version}]`, `primary_system`, map
 
 ## Reference format and limits
 
-Expressions are declarative decimal ASTs with whitelisted operators, not executable code. A clinical interpreter still needs dimensional analysis, zero-divisor handling, complexity/resource limits, input freshness, rounding and hard-bound validation before and after rounding. Neither this checker nor its negative cases execute dosing, allergy matching, clinical workflows or outcome benchmarks.
+Expressions are declarative decimal ASTs with whitelisted operators, not executable code. A clinical interpreter still needs dimensional analysis, zero-divisor handling, complexity/resource limits, input freshness, rounding and hard-bound validation before and after rounding. Neither this checker nor its negative cases execute dosing, allergy matching, clinical workflows or outcome benchmarks. The separate [synthetic expected-case harness](../../evals/expected_cases.py) evaluates the disabled maternity and NCD fixtures, including withhold on missing inputs. That harness is not clinical execution or approval.
 
 Reference artifact hashes are SHA-256 of UTF-8 JSON with sorted keys, compact separators and unescaped Unicode, excluding only the root `artifact_hash`. The index hashes its content; the pack references manifest/index IDs and versions; the manifest pins the pack hash and includes the hashed index, avoiding circular hashes. This is not a finalized interoperable signing envelope. Signatures, independent reviewer authority, current expiry/revocation, dependency applicability and full runtime payload integrity require a release verifier.
 

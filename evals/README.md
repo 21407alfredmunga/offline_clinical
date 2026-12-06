@@ -12,6 +12,30 @@ The output is always labelled **development synthetic graph evidence**. The samp
 
 The [5 December baseline](baselines/development-2026-12-05.json) records an actual run on this development workstation. Neither engine is selected for production. Exact-source fallback remains the first demo's dependency-free baseline; full D41 selection still requires the [graph-store gates](../docs/TESTING.md#embedded-graph-store-selection-gate).
 
+## Synthetic expected cases
+
+[expected_cases.json](expected_cases.json) records independent results for the disabled `fixture.mat` and `fixture.ncd` packs at source edition `fixture-2.0.0`. `expected_cases.py` evaluates those fixtures and compares every branch, citation, unknown, bound and negative case with the literal result. Missing, stale, invalid and out-of-range inputs withhold and name the deterministic fallback assets. Numbers use `{fixture_unit}` and are not doses. Emergency, infectious, pediatric and general primary care stay withheld. The harness calls no model. R3 review is pending, so a passing run does not approve clinical content or finish T06.
+
+```bash
+python evals/expected_cases.py
+```
+
+## Synthetic rule review
+
+[rule_review.json](rule_review.json) is the R5 check of the R3 rules in the same two disabled fixtures. `rule_review.py` reruns every expected case with a model stopped, timed out, or abstaining, and discards a sentinel model output. The rule result stays the expected result. Out-of-bounds calculations stay blocked and missing inputs still name the protocol card, red-flag checklist, flowchart and dosing table. The check leaves the formulas unchanged. T01 is still open, so T05 is not complete, and the check is not a named sign-off or a clinical approval.
+
+```bash
+python evals/rule_review.py
+```
+
+## Target-device and retrieval evidence
+
+[target_evidence.json](target_evidence.json) records the T11 inventory limits, source files, development graph comparison and open blockers. `target_evidence.py` hashes the maternity/NCD sources, checks in-process and SQLite parity on the six synthetic graph cases, and keeps the OpenMedReason protocol outside the clinical index. Workstation count, the API/database server and installed models stay empty. The 5 December graph baseline remains development evidence. A passing run does not select an engine, publish a combined score, or finish T11 while T06 is open. R4 review is still unsigned.
+
+```bash
+python evals/target_evidence.py
+```
+
 ## Remaining evidence and responsible roles
 
 | Gate | Current state | Required input/evidence | Owner |

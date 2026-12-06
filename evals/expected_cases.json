@@ -1,0 +1,1540 @@
+{
+  "schema_version": "1.0.0",
+  "synthetic": true,
+  "deployment_enabled": false,
+  "patient_use": false,
+  "clinical_approval": false,
+  "source_edition": "fixture-2.0.0",
+  "owner": "R5",
+  "included_packs": [
+    "fixture.mat",
+    "fixture.ncd"
+  ],
+  "excluded_domains": [
+    "emergency",
+    "infectious",
+    "pediatric",
+    "general_primary_care"
+  ],
+  "review": {
+    "assigned_reviewer": "R3",
+    "status": "pending",
+    "reviewer_name": null,
+    "reviewed_on": null
+  },
+  "note": "Engineering expected results for the disabled fixture-2.0.0 maternity and NCD packs. {fixture_unit} values are not doses. R3 review is still pending. Emergency, infectious, pediatric and general primary care stay outside this demonstration.",
+  "cases": [
+    {
+      "id": "mat-branch-urgent",
+      "kind": "branch",
+      "pack_id": "fixture.mat",
+      "inputs": {
+        "synthetic_instability": true
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "node_id": "urgent",
+        "priority_band": "clinical_critical",
+        "red_flag": "raised",
+        "protocol_card_id": "card",
+        "source_id": "scenario",
+        "section": "M1",
+        "flowchart_branch": "flag-true"
+      }
+    },
+    {
+      "id": "mat-branch-stable",
+      "kind": "branch",
+      "pack_id": "fixture.mat",
+      "inputs": {
+        "synthetic_instability": false
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "node_id": "review",
+        "priority_band": "clinical_time_sensitive",
+        "red_flag": "not_met",
+        "protocol_card_id": "card",
+        "source_id": "scenario",
+        "section": "M1",
+        "flowchart_branch": null
+      }
+    },
+    {
+      "id": "mat-branch-unknown",
+      "kind": "branch",
+      "pack_id": "fixture.mat",
+      "inputs": {
+        "synthetic_instability": {
+          "value": null
+        }
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": "unknown_input",
+        "value": null,
+        "ai_used": false,
+        "node_id": "unknown",
+        "priority_band": "clinical_time_sensitive",
+        "red_flag": "not_evaluated",
+        "protocol_card_id": "card",
+        "source_id": "fallback",
+        "section": "F1",
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-branch-stale",
+      "kind": "branch",
+      "pack_id": "fixture.mat",
+      "inputs": {
+        "synthetic_instability": {
+          "value": true,
+          "age_seconds": 61
+        }
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": "stale_input",
+        "value": null,
+        "ai_used": false,
+        "node_id": "unknown",
+        "priority_band": "clinical_time_sensitive",
+        "red_flag": "not_evaluated",
+        "protocol_card_id": "card",
+        "source_id": "fallback",
+        "section": "F1",
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-in-bounds",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "5.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-fluid-in-bounds",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.fluid",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "10.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-dose-adjusted",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "weight_kg": "80",
+        "renal_factor": "0.5",
+        "hepatic_factor": "0.5",
+        "age_eligible": true,
+        "pregnancy_eligible": true
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "2.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-fluid-adjusted",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.fluid",
+      "inputs": {
+        "weight_kg": "80",
+        "renal_factor": "0.5",
+        "hepatic_factor": "0.5",
+        "age_eligible": true,
+        "pregnancy_eligible": true
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "4.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-dose-half-up",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50.15"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "5.02",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-dose-exact-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "100"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "10.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-fluid-exact-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.fluid",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "100"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "20.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "mat-dose-below-minimum",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "weight_kg": "5",
+        "renal_factor": "0.1",
+        "hepatic_factor": "0.1",
+        "age_eligible": true,
+        "pregnancy_eligible": true
+      },
+      "expected": {
+        "outcome": "blocked",
+        "reason": "out_of_bounds",
+        "value": null,
+        "ai_used": false,
+        "clamped": false,
+        "unit": "{fixture_unit}",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-above-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "200"
+      },
+      "expected": {
+        "outcome": "blocked",
+        "reason": "out_of_bounds",
+        "value": null,
+        "ai_used": false,
+        "clamped": false,
+        "unit": "{fixture_unit}",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-fluid-above-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.fluid",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "200"
+      },
+      "expected": {
+        "outcome": "blocked",
+        "reason": "out_of_bounds",
+        "value": null,
+        "ai_used": false,
+        "clamped": false,
+        "unit": "{fixture_unit}",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-missing-weight",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "ai_requested": true,
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": {
+          "value": null
+        }
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "missing_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "weight_kg",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-stale-weight",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": {
+          "value": "50",
+          "age_seconds": 61
+        }
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "stale_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "weight_kg",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-renal-out-of-range",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1.1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "input_out_of_range",
+        "value": null,
+        "ai_used": false,
+        "input_id": "renal_factor",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-age-ineligible",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": false,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "ineligible",
+        "value": null,
+        "ai_used": false,
+        "input_id": "age_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-pregnancy-ineligible",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": false,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "ineligible",
+        "value": null,
+        "ai_used": false,
+        "input_id": "pregnancy_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-age-unknown",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": {
+          "value": null
+        },
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "missing_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "age_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-dose-age-not-boolean",
+      "kind": "calculator",
+      "pack_id": "fixture.mat",
+      "calculator_id": "mat.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": "true",
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "invalid_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "age_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "mat-references",
+      "kind": "reference",
+      "pack_id": "fixture.mat",
+      "expected": {
+        "outcome": "reference",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "scenario_section": "M1",
+        "calculator_section": "C1",
+        "fallback_section": "F1",
+        "graph_section": "G1",
+        "dose_cells": {
+          "calculator": "Synthetic dose",
+          "minimum": "1",
+          "maximum": "10",
+          "unit": "{fixture_unit}"
+        },
+        "fluid_cells": {
+          "calculator": "Synthetic fluid",
+          "minimum": "1",
+          "maximum": "20",
+          "unit": "{fixture_unit}"
+        },
+        "branches": [
+          {
+            "branch_id": "flag-true",
+            "condition_text": "Flag true",
+            "target_text": "Urgent test-card review"
+          },
+          {
+            "branch_id": "missing-invalid",
+            "condition_text": "Missing / invalid",
+            "target_text": "Withhold and review"
+          }
+        ],
+        "diagram_caption": "Synthetic product → adjustment → table; retrieval only.",
+        "dose_row": "| Synthetic dose | 1 | 10 | `{fixture_unit}` |",
+        "fluid_row": "| Synthetic fluid | 1 | 20 | `{fixture_unit}` |",
+        "guideline_sha256": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+        "flowchart_sha256": "2c735b63c1423d1b17b901b91364f3494211301a0fca83af2a2c7b6c45f62fc0"
+      }
+    },
+    {
+      "id": "mat-allergy-ingredient",
+      "kind": "allergy",
+      "pack_id": "fixture.mat",
+      "allergen_code": "TEST-INGREDIENT-A",
+      "medication_code": "TEST-PRODUCT-A",
+      "expected": {
+        "outcome": "conflict",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "safety_action": "block",
+        "rule_id": "mat.allergy.ingredient",
+        "allergy_check_state": "conflict",
+        "alternative_codes": [
+          "TEST-PRODUCT-C"
+        ],
+        "alternatives_require_revalidation": true,
+        "source_id": "allergy",
+        "section": "A1"
+      }
+    },
+    {
+      "id": "mat-allergy-class",
+      "kind": "allergy",
+      "pack_id": "fixture.mat",
+      "allergen_code": "TEST-CLASS-A",
+      "medication_code": "TEST-CLASS-A",
+      "expected": {
+        "outcome": "conflict",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "safety_action": "block",
+        "rule_id": "mat.allergy.drug_class",
+        "allergy_check_state": "conflict",
+        "alternative_codes": [
+          "TEST-PRODUCT-C"
+        ],
+        "alternatives_require_revalidation": true,
+        "source_id": "allergy",
+        "section": "A1"
+      }
+    },
+    {
+      "id": "mat-allergy-cross-reactivity",
+      "kind": "allergy",
+      "pack_id": "fixture.mat",
+      "allergen_code": "TEST-CLASS-A",
+      "medication_code": "TEST-CLASS-B",
+      "expected": {
+        "outcome": "conflict",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "safety_action": "block",
+        "rule_id": "mat.allergy.cross_reactivity",
+        "allergy_check_state": "conflict",
+        "alternative_codes": [
+          "TEST-PRODUCT-C"
+        ],
+        "alternatives_require_revalidation": true,
+        "source_id": "allergy",
+        "section": "A1"
+      }
+    },
+    {
+      "id": "mat-allergy-unknown",
+      "kind": "allergy",
+      "pack_id": "fixture.mat",
+      "allergen_code": null,
+      "medication_code": "TEST-PRODUCT-A",
+      "expected": {
+        "outcome": "not_evaluated",
+        "reason": "unknown_allergy",
+        "value": null,
+        "ai_used": false,
+        "allergy_check_state": "not_evaluated"
+      }
+    },
+    {
+      "id": "mat-allergy-alternative-not-cleared",
+      "kind": "allergy",
+      "pack_id": "fixture.mat",
+      "allergen_code": "TEST-INGREDIENT-A",
+      "medication_code": "TEST-PRODUCT-C",
+      "expected": {
+        "outcome": "not_evaluated",
+        "reason": "coverage_gap",
+        "value": null,
+        "ai_used": false,
+        "allergy_check_state": "not_evaluated"
+      }
+    },
+    {
+      "id": "mat-allergy-no-reverse",
+      "kind": "allergy",
+      "pack_id": "fixture.mat",
+      "allergen_code": "TEST-CLASS-B",
+      "medication_code": "TEST-CLASS-A",
+      "expected": {
+        "outcome": "not_evaluated",
+        "reason": "coverage_gap",
+        "value": null,
+        "ai_used": false,
+        "allergy_check_state": "not_evaluated"
+      }
+    },
+    {
+      "id": "mat-handoff-unknowns",
+      "kind": "unknown_fields",
+      "pack_id": "fixture.mat",
+      "template_kind": "handoff",
+      "template_id": "mat.handoff",
+      "fields": {
+        "patient_id": null,
+        "encounter_id": null,
+        "allergies": null,
+        "actual_administrations": null,
+        "pending_results": null,
+        "destination": null,
+        "reviewer": null,
+        "source_versions": null
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "unknown_fields",
+        "value": null,
+        "ai_used": false,
+        "unknown_fields": [
+          "patient_id",
+          "encounter_id",
+          "allergies",
+          "actual_administrations",
+          "pending_results",
+          "destination",
+          "reviewer",
+          "source_versions"
+        ],
+        "guessed_fields": []
+      }
+    },
+    {
+      "id": "mat-pathway-concurrent",
+      "kind": "pathway",
+      "pack_id": "fixture.mat",
+      "expected": {
+        "outcome": "pathway",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "pathway_id": "mat.pathway",
+        "concurrent_stages": [
+          "clinical_evaluation",
+          "investigation",
+          "intervention",
+          "resolution_referral_reporting"
+        ],
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "ncd-branch-urgent",
+      "kind": "branch",
+      "pack_id": "fixture.ncd",
+      "inputs": {
+        "synthetic_instability": true
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "node_id": "urgent",
+        "priority_band": "clinical_critical",
+        "red_flag": "raised",
+        "protocol_card_id": "card",
+        "source_id": "scenario",
+        "section": "N1",
+        "flowchart_branch": "flag-true"
+      }
+    },
+    {
+      "id": "ncd-branch-stable",
+      "kind": "branch",
+      "pack_id": "fixture.ncd",
+      "inputs": {
+        "synthetic_instability": false
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "node_id": "review",
+        "priority_band": "routine",
+        "red_flag": "not_met",
+        "protocol_card_id": "card",
+        "source_id": "scenario",
+        "section": "N1",
+        "flowchart_branch": null
+      }
+    },
+    {
+      "id": "ncd-branch-unknown",
+      "kind": "branch",
+      "pack_id": "fixture.ncd",
+      "inputs": {
+        "synthetic_instability": {
+          "value": null
+        }
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": "unknown_input",
+        "value": null,
+        "ai_used": false,
+        "node_id": "unknown",
+        "priority_band": "clinical_time_sensitive",
+        "red_flag": "not_evaluated",
+        "protocol_card_id": "card",
+        "source_id": "fallback",
+        "section": "F1",
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-branch-stale",
+      "kind": "branch",
+      "pack_id": "fixture.ncd",
+      "inputs": {
+        "synthetic_instability": {
+          "value": true,
+          "age_seconds": 61
+        }
+      },
+      "expected": {
+        "outcome": "branch",
+        "reason": "stale_input",
+        "value": null,
+        "ai_used": false,
+        "node_id": "unknown",
+        "priority_band": "clinical_time_sensitive",
+        "red_flag": "not_evaluated",
+        "protocol_card_id": "card",
+        "source_id": "fallback",
+        "section": "F1",
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-in-bounds",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "5.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-fluid-in-bounds",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.fluid",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "10.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-dose-adjusted",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "weight_kg": "80",
+        "renal_factor": "0.5",
+        "hepatic_factor": "0.5",
+        "age_eligible": true,
+        "pregnancy_eligible": true
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "2.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-fluid-adjusted",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.fluid",
+      "inputs": {
+        "weight_kg": "80",
+        "renal_factor": "0.5",
+        "hepatic_factor": "0.5",
+        "age_eligible": true,
+        "pregnancy_eligible": true
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "4.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-dose-half-up",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50.15"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "5.02",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-dose-exact-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "100"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "10.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-fluid-exact-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.fluid",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "100"
+      },
+      "expected": {
+        "outcome": "value",
+        "reason": null,
+        "value": "20.00",
+        "ai_used": false,
+        "unit": "{fixture_unit}",
+        "source_id": "calculator",
+        "section": "C1",
+        "clamped": false
+      }
+    },
+    {
+      "id": "ncd-dose-below-minimum",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "weight_kg": "5",
+        "renal_factor": "0.1",
+        "hepatic_factor": "0.1",
+        "age_eligible": true,
+        "pregnancy_eligible": true
+      },
+      "expected": {
+        "outcome": "blocked",
+        "reason": "out_of_bounds",
+        "value": null,
+        "ai_used": false,
+        "clamped": false,
+        "unit": "{fixture_unit}",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-above-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "200"
+      },
+      "expected": {
+        "outcome": "blocked",
+        "reason": "out_of_bounds",
+        "value": null,
+        "ai_used": false,
+        "clamped": false,
+        "unit": "{fixture_unit}",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-fluid-above-maximum",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.fluid",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "200"
+      },
+      "expected": {
+        "outcome": "blocked",
+        "reason": "out_of_bounds",
+        "value": null,
+        "ai_used": false,
+        "clamped": false,
+        "unit": "{fixture_unit}",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-missing-weight",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "ai_requested": true,
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": {
+          "value": null
+        }
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "missing_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "weight_kg",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-stale-weight",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": {
+          "value": "50",
+          "age_seconds": 61
+        }
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "stale_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "weight_kg",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-renal-out-of-range",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1.1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "input_out_of_range",
+        "value": null,
+        "ai_used": false,
+        "input_id": "renal_factor",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-age-ineligible",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": false,
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "ineligible",
+        "value": null,
+        "ai_used": false,
+        "input_id": "age_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-pregnancy-ineligible",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": true,
+        "pregnancy_eligible": false,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "ineligible",
+        "value": null,
+        "ai_used": false,
+        "input_id": "pregnancy_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-age-unknown",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": {
+          "value": null
+        },
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "missing_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "age_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-dose-age-not-boolean",
+      "kind": "calculator",
+      "pack_id": "fixture.ncd",
+      "calculator_id": "ncd.dose",
+      "inputs": {
+        "renal_factor": "1",
+        "hepatic_factor": "1",
+        "age_eligible": "true",
+        "pregnancy_eligible": true,
+        "weight_kg": "50"
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "invalid_input",
+        "value": null,
+        "ai_used": false,
+        "input_id": "age_eligible",
+        "fallback_asset_ids": [
+          "card",
+          "flags",
+          "flow",
+          "dose-table"
+        ],
+        "flowchart_branch": "missing-invalid"
+      }
+    },
+    {
+      "id": "ncd-references",
+      "kind": "reference",
+      "pack_id": "fixture.ncd",
+      "expected": {
+        "outcome": "reference",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "scenario_section": "N1",
+        "calculator_section": "C1",
+        "fallback_section": "F1",
+        "graph_section": "G1",
+        "dose_cells": {
+          "calculator": "Synthetic dose",
+          "minimum": "1",
+          "maximum": "10",
+          "unit": "{fixture_unit}"
+        },
+        "fluid_cells": {
+          "calculator": "Synthetic fluid",
+          "minimum": "1",
+          "maximum": "20",
+          "unit": "{fixture_unit}"
+        },
+        "branches": [
+          {
+            "branch_id": "flag-true",
+            "condition_text": "Flag true",
+            "target_text": "Urgent test-card review"
+          },
+          {
+            "branch_id": "missing-invalid",
+            "condition_text": "Missing / invalid",
+            "target_text": "Withhold and review"
+          }
+        ],
+        "diagram_caption": "Synthetic product → adjustment → table; retrieval only.",
+        "dose_row": "| Synthetic dose | 1 | 10 | `{fixture_unit}` |",
+        "fluid_row": "| Synthetic fluid | 1 | 20 | `{fixture_unit}` |",
+        "guideline_sha256": "5376f870abc28b2b5cdc0abdd07a342dba8dac01864765eb3478f8ddda877331",
+        "flowchart_sha256": "2c735b63c1423d1b17b901b91364f3494211301a0fca83af2a2c7b6c45f62fc0"
+      }
+    },
+    {
+      "id": "ncd-allergy-ingredient",
+      "kind": "allergy",
+      "pack_id": "fixture.ncd",
+      "allergen_code": "TEST-INGREDIENT-A",
+      "medication_code": "TEST-PRODUCT-A",
+      "expected": {
+        "outcome": "conflict",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "safety_action": "block",
+        "rule_id": "ncd.allergy.ingredient",
+        "allergy_check_state": "conflict",
+        "alternative_codes": [
+          "TEST-PRODUCT-C"
+        ],
+        "alternatives_require_revalidation": true,
+        "source_id": "allergy",
+        "section": "A1"
+      }
+    },
+    {
+      "id": "ncd-allergy-class",
+      "kind": "allergy",
+      "pack_id": "fixture.ncd",
+      "allergen_code": "TEST-CLASS-A",
+      "medication_code": "TEST-CLASS-A",
+      "expected": {
+        "outcome": "conflict",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "safety_action": "block",
+        "rule_id": "ncd.allergy.drug_class",
+        "allergy_check_state": "conflict",
+        "alternative_codes": [
+          "TEST-PRODUCT-C"
+        ],
+        "alternatives_require_revalidation": true,
+        "source_id": "allergy",
+        "section": "A1"
+      }
+    },
+    {
+      "id": "ncd-allergy-cross-reactivity",
+      "kind": "allergy",
+      "pack_id": "fixture.ncd",
+      "allergen_code": "TEST-CLASS-A",
+      "medication_code": "TEST-CLASS-B",
+      "expected": {
+        "outcome": "conflict",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "safety_action": "block",
+        "rule_id": "ncd.allergy.cross_reactivity",
+        "allergy_check_state": "conflict",
+        "alternative_codes": [
+          "TEST-PRODUCT-C"
+        ],
+        "alternatives_require_revalidation": true,
+        "source_id": "allergy",
+        "section": "A1"
+      }
+    },
+    {
+      "id": "ncd-allergy-unknown",
+      "kind": "allergy",
+      "pack_id": "fixture.ncd",
+      "allergen_code": null,
+      "medication_code": "TEST-PRODUCT-A",
+      "expected": {
+        "outcome": "not_evaluated",
+        "reason": "unknown_allergy",
+        "value": null,
+        "ai_used": false,
+        "allergy_check_state": "not_evaluated"
+      }
+    },
+    {
+      "id": "ncd-allergy-alternative-not-cleared",
+      "kind": "allergy",
+      "pack_id": "fixture.ncd",
+      "allergen_code": "TEST-INGREDIENT-A",
+      "medication_code": "TEST-PRODUCT-C",
+      "expected": {
+        "outcome": "not_evaluated",
+        "reason": "coverage_gap",
+        "value": null,
+        "ai_used": false,
+        "allergy_check_state": "not_evaluated"
+      }
+    },
+    {
+      "id": "ncd-allergy-no-reverse",
+      "kind": "allergy",
+      "pack_id": "fixture.ncd",
+      "allergen_code": "TEST-CLASS-B",
+      "medication_code": "TEST-CLASS-A",
+      "expected": {
+        "outcome": "not_evaluated",
+        "reason": "coverage_gap",
+        "value": null,
+        "ai_used": false,
+        "allergy_check_state": "not_evaluated"
+      }
+    },
+    {
+      "id": "ncd-handoff-unknowns",
+      "kind": "unknown_fields",
+      "pack_id": "fixture.ncd",
+      "template_kind": "handoff",
+      "template_id": "ncd.handoff",
+      "fields": {
+        "patient_id": null,
+        "encounter_id": null,
+        "allergies": null,
+        "actual_administrations": null,
+        "pending_results": null,
+        "destination": null,
+        "reviewer": null,
+        "source_versions": null
+      },
+      "expected": {
+        "outcome": "withhold",
+        "reason": "unknown_fields",
+        "value": null,
+        "ai_used": false,
+        "unknown_fields": [
+          "patient_id",
+          "encounter_id",
+          "allergies",
+          "actual_administrations",
+          "pending_results",
+          "destination",
+          "reviewer",
+          "source_versions"
+        ],
+        "guessed_fields": []
+      }
+    },
+    {
+      "id": "ncd-pathway-concurrent",
+      "kind": "pathway",
+      "pack_id": "fixture.ncd",
+      "expected": {
+        "outcome": "pathway",
+        "reason": null,
+        "value": null,
+        "ai_used": false,
+        "pathway_id": "ncd.pathway",
+        "concurrent_stages": [
+          "clinical_evaluation",
+          "investigation",
+          "intervention",
+          "resolution_referral_reporting"
+        ],
+        "prerequisites": []
+      }
+    },
+    {
+      "id": "deferred-domains-withheld",
+      "kind": "negative",
+      "domains": [
+        "emergency",
+        "infectious",
+        "pediatric",
+        "general_primary_care"
+      ],
+      "expected": {
+        "outcome": "withhold",
+        "reason": "outside_demonstration",
+        "value": null,
+        "ai_used": false
+      }
+    },
+    {
+      "id": "mat-rejects-ncd-domain",
+      "kind": "negative",
+      "pack_id": "fixture.mat",
+      "clinical_domain": "ncd",
+      "expected": {
+        "outcome": "withhold",
+        "reason": "scope_mismatch",
+        "value": null,
+        "ai_used": false
+      }
+    },
+    {
+      "id": "ncd-rejects-maternity-domain",
+      "kind": "negative",
+      "pack_id": "fixture.ncd",
+      "clinical_domain": "maternity",
+      "expected": {
+        "outcome": "withhold",
+        "reason": "scope_mismatch",
+        "value": null,
+        "ai_used": false
+      }
+    }
+  ]
+}

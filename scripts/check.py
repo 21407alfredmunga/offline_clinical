@@ -22,6 +22,9 @@ def main():
         ["scripts/check_links.py"],
         ["scripts/release_status.py"],
         ["evals/benchmark.py", "--iterations", "2"],
+        ["evals/expected_cases.py"],
+        ["evals/rule_review.py"],
+        ["evals/target_evidence.py"],
     ]
     for command in commands:
         subprocess.run([sys.executable, *command], cwd=ROOT, env=env, check=True)

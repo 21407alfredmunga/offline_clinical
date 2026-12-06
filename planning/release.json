@@ -228,8 +228,12 @@
       ],
       "title": "Synthetic deterministic rules",
       "acceptance": "Both disabled fixtures run through bounded rules; missing inputs and unavailable AI retain deterministic fallback.",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "evals/rule_review.json",
+        "evals/rule_review.py",
+        "tests/test_rule_review.py"
+      ],
       "start_date": "2027-01-21",
       "end_date": "2027-02-09",
       "weekly_effort_days": {
@@ -247,8 +251,12 @@
       "depends_on": [],
       "title": "Independent synthetic expected cases",
       "acceptance": "Maternity/NCD branches, references, unknowns and negative cases have reviewed expected results.",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "evals/expected_cases.json",
+        "evals/expected_cases.py",
+        "tests/test_expected_cases.py"
+      ],
       "start_date": "2027-01-11",
       "end_date": "2027-01-25",
       "weekly_effort_days": {
@@ -357,8 +365,12 @@
       ],
       "title": "Target-device and retrieval evidence",
       "acceptance": "Record network-workstation inventory, device/source hashes, graph parity/latency, OpenMedReason evaluation protocol and optional runtime blockers; no unsupported activation.",
-      "status": "planned",
-      "evidence": [],
+      "status": "in_progress",
+      "evidence": [
+        "evals/target_evidence.json",
+        "evals/target_evidence.py",
+        "tests/test_target_evidence.py"
+      ],
       "start_date": "2027-01-26",
       "end_date": "2027-02-15",
       "weekly_effort_days": {
