@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://offline-clinical.invalid/schemas/sync-envelope.schema.json",
+  "title": "Clinic Edge sync envelope and exchange messages",
+  "description": "Week-one frozen event envelope for node-to-hub exchange. Field names follow docs/CONTRACTS.md#sync-envelope-and-delivery. payload_hash_algorithm is a PROPOSED addition pending the open R3/R4 canonicalization decision; everything else is the documented contract. Delivery is at-least-once with idempotent application, not exactly-once transport.",
+  "$defs": {
+    "nodeId": { "type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,63}$" },
+    "uuid": { "type": "string", "format": "uuid" },
+    "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+
+    "envelope": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "event_id", "origin_node_id", "origin_sequence", "aggregate_id", "aggregate_type",
+        "aggregate_version", "expected_remote_version", "dependencies", "schema_version",
+        "event_type", "occurred_at", "local_committed_at", "payload_hash",
+        "payload_hash_algorithm", "payload"
+      ],
+      "properties": {
+        "event_id": {
+          "$ref": "#/$defs/uuid",
+          "description": "Stable UUID generated offline. Inbox identity is (origin_node_id, event_id)."
+        },
+        "origin_node_id": { "$ref": "#/$defs/nodeId" },
+        "origin_sequence": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "Per-node monotonic. Ordering uses this plus dependencies, never timestamps."
+        },
+        "aggregate_id": { "type": "string", "minLength": 1 },
+        "aggregate_type": {
+          "type": "string",
+          "enum": ["Patient", "Encounter", "Observation", "Procedure", "Task", "Appointment", "Condition"],
+          "description": "Week-one subset. Later weeks extend this enum; they do not rename it."
+        },
+        "aggregate_version": { "type": "integer", "minimum": 1 },
+        "expected_remote_version": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "null means first-write expectation. A mismatch is a conflict, never a last-write-wins overwrite."
+        },
+        "dependencies": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/uuid" },
+          "description": "event_ids that must already be applied. The hub holds the event until they are."
+        },
+        "schema_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "event_type": {
+          "type": "string",
+          "enum": [
+            "observation.recorded",
+            "procedure.performed",
+            "task.event_appended",
+            "appointment.event_appended",
+            "patient.updated",
+            "condition.recorded"
+          ],
+          "description": "Week-one subset, matching the writes reachable from the week-one API surface."
+        },
+        "clinical_stage": {
+          "type": ["string", "null"],
+          "enum": ["clinical_evaluation", "investigation", "intervention", "resolution_referral_reporting", null],
+          "description": "Descriptive provenance only."
+        },
+        "occurred_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Actual clinical occurrence time, distinct from recording and commit times."
+        },
+        "recorded_at": { "type": ["string", "null"], "format": "date-time" },
+        "local_committed_at": { "type": "string", "format": "date-time" },
+        "clock_uncertainty_seconds": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "Non-null means the origin node could not establish time confidently. Flagged, never silently resolved."
+        },
+        "actor": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["user_id", "role"],
+          "description": "Authenticated origin actor. Carries no credentials and no free clinical text.",
+          "properties": {
+            "user_id": { "type": "string" },
+            "role": {
+              "type": "string",
+              "enum": ["nurse", "clinical_officer", "pharmacist", "lab_tech", "care_manager", "coordinator"]
+            },
+            "on_behalf_of": { "type": ["string", "null"] }
+          }
+        },
+        "payload_hash": { "$ref": "#/$defs/hash" },
+        "payload_hash_algorithm": {
+          "type": "string",
+          "const": "PROVISIONAL-sha256-sorted-keys-compact",
+          "description": "PROPOSED, NOT AGREED. Mirrors the docs/schemas fixture convention (SHA-256 of UTF-8 JSON, sorted keys, compact separators, unescaped Unicode). The interoperable canonicalization and signature envelope is an open R3/R4 decision; do not treat this value as frozen."
+        },
+        "payload": {
+          "type": "object",
+          "description": "Typed resource change preserving FHIR R4 meaning, units, codings, status and references. Full FHIR serialization is not required on the wire at this boundary."
+        }
+      }
+    },
+
+    "pushRequest": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["origin_node_id", "events"],
+      "description": "POST /sync/v1/push. Events are read from the committed outbox in dependency order. Start at 100 events or 256 KiB compressed per batch, then benchmark.",
+      "properties": {
+        "origin_node_id": { "$ref": "#/$defs/nodeId" },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 100,
+          "items": { "$ref": "#/$defs/envelope" }
+        }
+      }
+    },
+
+    "pushResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["receipts"],
+      "description": "The hub supplies received_at. Sender marks delivery only after a durable receipt.",
+      "properties": {
+        "receipts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["event_id", "outcome", "received_at"],
+            "properties": {
+              "event_id": { "$ref": "#/$defs/uuid" },
+              "outcome": {
+                "type": "string",
+                "enum": ["accepted", "duplicate_same_hash", "held_on_dependency", "conflict", "quarantined"],
+                "description": "duplicate_same_hash returns the prior durable receipt. A differing hash under one event_id is a conflict, never a silent replacement."
+              },
+              "received_at": { "type": "string", "format": "date-time" },
+              "aggregate_version_applied": { "type": ["integer", "null"] },
+              "conflict": { "$ref": "#/$defs/conflict" },
+              "retry_after_seconds": {
+                "type": ["integer", "null"],
+                "description": "Transient failures retry with jittered exponential backoff, capped initially at 300s."
+              }
+            }
+          }
+        }
+      }
+    },
+
+    "pullResponse": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["events", "cursor", "has_more"],
+      "description": "GET /sync/v1/pull. The node commits downloaded changes and the cursor together.",
+      "properties": {
+        "events": { "type": "array", "items": { "$ref": "#/$defs/envelope" } },
+        "cursor": { "type": "string", "description": "Opaque monotonic hub cursor. Not a timestamp and not orderable by the client." },
+        "has_more": { "type": "boolean" }
+      }
+    },
+
+    "conflict": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "authority", "behavior"],
+      "description": "Mirrors the conflict authority table in docs/CONTRACTS.md. Both sides are always preserved.",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "patient_identity",
+            "concurrent_encounter_edit",
+            "appointment_or_bed_edit",
+            "conflicting_payload_under_one_event_id",
+            "reordered_transport_event",
+            "illegal_version_regression"
+          ]
+        },
+        "authority": {
+          "type": "string",
+          "enum": ["origin_clinic", "owning_clinic", "issuing_service", "signing_clinician", "receiving_facility", "reconciliation_reviewer"]
+        },
+        "behavior": { "type": "string", "enum": ["quarantine_for_review", "reject_stale_version", "hold_dependencies"] },
+        "observed_payload_hash": { "$ref": "#/$defs/hash" },
+        "stored_payload_hash": { "$ref": "#/$defs/hash" },
+        "stored_aggregate_version": { "type": ["integer", "null"] },
+        "detail": { "type": "string", "description": "Must contain no patient identifiers." }
+      }
+    }
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "origin_node_id": "clinic-synth-turkana-01",
+  "events": [
+    {
+      "event_id": "11111111-1111-4111-8111-111111111111",
+      "origin_node_id": "clinic-synth-turkana-01",
+      "origin_sequence": 4817,
+      "aggregate_id": "obs-SYNTH-0031",
+      "aggregate_type": "Observation",
+      "aggregate_version": 1,
+      "expected_remote_version": null,
+      "dependencies": [],
+      "schema_version": "0.1.0",
+      "event_type": "observation.recorded",
+      "clinical_stage": "investigation",
+      "occurred_at": "2026-12-01T07:02:10Z",
+      "local_committed_at": "2026-12-01T07:02:12Z",
+      "actor": {
+        "user_id": "usr-SYNTH-nurse-02",
+        "role": "nurse",
+        "on_behalf_of": null
+      },
+      "payload_hash": "365a7b799cf44319b757829ee68480eb71be950c27d31d7f25ccfef0b8062fac",
+      "payload_hash_algorithm": "PROVISIONAL-sha256-sorted-keys-compact",
+      "payload": {
+        "resource_type": "Observation",
+        "status": "final",
+        "code": {
+          "coding": [
+            {
+              "system": "http://loinc.org",
+              "code": "85354-9",
+              "display": "Blood pressure panel",
+              "version": "2.80"
+            }
+          ],
+          "primary_system": "http://loinc.org",
+          "mapping_status": "mapped"
+        },
+        "subject": {
+          "patient_id": "pat-SYNTH-0001"
+        },
+        "encounter": {
+          "encounter_id": "enc-SYNTH-0007",
+          "version": 4
+        },
+        "components": [
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8480-6",
+                  "display": "Systolic blood pressure",
+                  "version": "2.80"
+                }
+              ],
+              "primary_system": "http://loinc.org"
+            },
+            "value": "158",
+            "unit": "mm[Hg]",
+            "unit_system": "http://unitsofmeasure.org"
+          },
+          {
+            "code": {
+              "coding": [
+                {
+                  "system": "http://loinc.org",
+                  "code": "8462-4",
+                  "display": "Diastolic blood pressure",
+                  "version": "2.80"
+                }
+              ],
+              "primary_system": "http://loinc.org"
+            },
+            "value": "104",
+            "unit": "mm[Hg]",
+            "unit_system": "http://unitsofmeasure.org"
+          }
+        ],
+        "effective_at": "2026-12-01T07:02:10Z"
+      }
+    },
+    {
+      "event_id": "22222222-2222-4222-8222-222222222222",
+      "origin_node_id": "clinic-synth-turkana-01",
+      "origin_sequence": 4818,
+      "aggregate_id": "task-SYNTH-0042",
+      "aggregate_type": "Task",
+      "aggregate_version": 5,
+      "expected_remote_version": 4,
+      "dependencies": [
+        "11111111-1111-4111-8111-111111111111"
+      ],
+      "schema_version": "0.1.0",
+      "event_type": "task.event_appended",
+      "clinical_stage": "resolution_referral_reporting",
+      "occurred_at": "2026-12-01T07:02:11Z",
+      "local_committed_at": "2026-12-01T07:02:12Z",
+      "actor": {
+        "user_id": "usr-SYNTH-nurse-02",
+        "role": "nurse",
+        "on_behalf_of": null
+      },
+      "payload_hash": "0606394c97e91c9669b5c7a475a5ad2c9fb18e241e7fb7bdb8ffa1c8e3377c4c",
+      "payload_hash_algorithm": "PROVISIONAL-sha256-sorted-keys-compact",
+      "payload": {
+        "resource_type": "Task",
+        "event_type": "completed",
+        "task_id": "task-SYNTH-0042",
+        "subject": {
+          "patient_id": "pat-SYNTH-0001"
+        },
+        "encounter": {
+          "encounter_id": "enc-SYNTH-0007",
+          "version": 4
+        },
+        "dedup_key": {
+          "patient_id": "pat-SYNTH-0001",
+          "cohort_rule_id": "cohort-synth-ncd-htn-review",
+          "rule_version": "0.1.0",
+          "gap_code": "gap-synth-bp-not-recorded",
+          "episode_id": "epi-SYNTH-0003"
+        },
+        "evidence_refs": [
+          "obs-SYNTH-0031"
+        ],
+        "evaluation": {
+          "evaluation_time": "2026-12-01T07:02:12Z",
+          "clock_uncertainty_seconds": 0,
+          "rule_version": "0.1.0",
+          "source_versions": {
+            "pat-SYNTH-0001": 2,
+            "enc-SYNTH-0007": 4
+          }
+        },
+        "gap_recomputation": "pending"
+      }
+    },
+    {
+      "event_id": "33333333-3333-4333-8333-333333333333",
+      "origin_node_id": "clinic-synth-turkana-01",
+      "origin_sequence": 4819,
+      "aggregate_id": "apt-SYNTH-0019",
+      "aggregate_type": "Appointment",
+      "aggregate_version": 1,
+      "expected_remote_version": null,
+      "dependencies": [
+        "22222222-2222-4222-8222-222222222222"
+      ],
+      "schema_version": "0.1.0",
+      "event_type": "appointment.event_appended",
+      "clinical_stage": "resolution_referral_reporting",
+      "occurred_at": "2026-12-01T07:02:40Z",
+      "recorded_at": "2026-12-01T07:02:41Z",
+      "local_committed_at": "2026-12-01T07:02:41Z",
+      "clock_uncertainty_seconds": 90,
+      "actor": {
+        "user_id": "usr-SYNTH-co-01",
+        "role": "clinical_officer",
+        "on_behalf_of": null
+      },
+      "payload_hash": "17d3a9fbf8708323786dc2884867eadc0586c61eb55df9947f27379448f8a835",
+      "payload_hash_algorithm": "PROVISIONAL-sha256-sorted-keys-compact",
+      "payload": {
+        "resource_type": "Appointment",
+        "event_type": "booked",
+        "appointment_id": "apt-SYNTH-0019",
+        "occurrence_id": "apt-SYNTH-0019-occ-1",
+        "subject": {
+          "patient_id": "pat-SYNTH-0001"
+        },
+        "originating_task_id": "task-SYNTH-0042",
+        "reason_cohort": "cohort-synth-ncd-htn-review",
+        "requested_window": {
+          "start_date": "2026-12-22",
+          "end_date": "2026-12-29",
+          "precision": "date_only"
+        },
+        "booked_start": null,
+        "booked_end": null,
+        "timezone": "Africa/Nairobi",
+        "status": "requested",
+        "note": "Date-only follow-up stays a requested window until a timed booking is confirmed."
+      }
+    }
+  ]
+}

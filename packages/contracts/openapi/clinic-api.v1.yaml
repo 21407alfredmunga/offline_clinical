@@ -1,0 +1,809 @@
+openapi: 3.1.0
+info:
+  title: Clinic Edge clinical API
+  version: 0.1.0-week1
+  summary: Week-one frozen subset — Patient Profile, approved pack content and role-routed tasks.
+  description: |
+    Status: hand-authored week-one contract freeze. No endpoint is implemented. R1/R2 may mock
+    against this; R3/R4 must jointly review any change to event identity, transaction boundaries
+    or versioning before it is merged (see CONTRIBUTING.md).
+
+    Scope is deliberately limited to the ROADMAP week-1 acceptance item "pack/profile/task
+    contracts... API/event fixtures agreed". Encounters, CPOE, eMAR, dispensing, diagnostic
+    reports, documentation, referrals, AI jobs and county reporting are weeks 2-7 and are
+    intentionally absent rather than sketched.
+
+    Authoritative prose: docs/CONTRACTS.md. Where this file and that document disagree, the
+    document wins and this file is the defect.
+  x-frozen-at: '2026-12-01'
+  x-review-required: [R3, R4]
+servers:
+  - url: https://clinic-node.invalid/api/v1
+    description: Clinic node over local LAN HTTPS. There is no internet-reachable deployment.
+security:
+  - localSession: []
+tags:
+  - name: session
+  - name: profile
+  - name: content
+  - name: tasks
+
+paths:
+  /sessions/current/lock:
+    post:
+      tags: [session]
+      operationId: lockCurrentSession
+      summary: Lock the authenticated session and purge transient patient context.
+      description: |
+        Invalidates context_epoch, cancels/expires interactive patient-bound jobs and revokes any
+        emergency grant. Committed clinical records and node dose timers are unaffected: a lock is
+        not a clinical cancellation. If the node is unreachable the client clears its own state
+        immediately and must not claim server-side cancellation.
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [reason]
+              properties:
+                reason: { type: string, enum: [idle, manual, patient_switch, sign_out] }
+      responses:
+        '200':
+          description: Session locked.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [locked_at, context_epoch_invalidated, reauthentication_required]
+                properties:
+                  locked_at: { type: string, format: date-time }
+                  context_epoch_invalidated: { type: string }
+                  reauthentication_required: { type: boolean, const: true }
+                  emergency_access_revoked: { type: boolean }
+        '403': { $ref: '#/components/responses/Denied' }
+        '422': { $ref: '#/components/responses/Invalid' }
+        '503': { $ref: '#/components/responses/DependencyUnavailable' }
+
+  /patients/{patient_id}/profile:
+    get:
+      tags: [profile]
+      operationId: getPatientProfile
+      summary: Versioned Patient Profile, safety facts and freshness.
+      description: |
+        The single shared profile contract behind D10. Counts and flags reflect only the caller's
+        authorized visible context. Pregnancy status is never inferred from sex or age. Every fact
+        carries its own state and as-of time, so one recent field cannot make the profile look fresh.
+      parameters:
+        - $ref: '#/components/parameters/PatientId'
+        - name: encounter_id
+          in: query
+          required: false
+          schema: { type: string }
+      responses:
+        '200':
+          description: Profile projection.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PatientProfile' }
+              examples:
+                synthetic:
+                  summary: Synthetic maternity patient, one active red flag, allergy list unassessed
+                  value:
+                    patient_id: pat-SYNTH-0001
+                    name: { family: Fixture, given: [Amina], state: known }
+                    birth_date: { value: '1996-04-02', precision: day, as_of: '2026-12-01', state: known }
+                    sex: { value: female, state: known }
+                    local_clinic_identifier: TRK-SYN-0001
+                    identity_aliases:
+                      - { system: 'urn:clinic-edge:fixture:hub', value: HUB-SYN-77, reconciliation_status: verified }
+                    external_referral_ids: []
+                    encounter:
+                      encounter_id: enc-SYNTH-0007
+                      version: 4
+                      editable: true
+                      source_versions: { 'enc-SYNTH-0007': 4, 'pat-SYNTH-0001': 2 }
+                    weight:
+                      value: '61.5'
+                      unit: kg
+                      measured_at: '2026-12-01T06:40:00Z'
+                      state: known
+                    pregnancy:
+                      status: pregnant
+                      gestational_age_weeks: '34'
+                      as_of: '2026-12-01T06:42:00Z'
+                      state: known
+                    allergies:
+                      allergy_revision: 3
+                      list_assessment: not_assessed
+                      active_flag_count: 0
+                      alert_count: 0
+                    conditions: []
+                    red_flags:
+                      - rule_id: rf-synth-pph-001
+                        rule_version: '1.0.0'
+                        label: Fixture red flag — no clinical meaning
+                        status: active
+                        evidence_refs: [obs-SYNTH-0012]
+                        source_refs: [src-synth-local-001]
+                    freshness:
+                      local_committed_at: '2026-12-01T06:42:11Z'
+                      last_hub_sync_at: null
+                      last_hub_sync_state: never
+                      outbox_pending_count: 5
+                      sync_conflict_count: 0
+        '403': { $ref: '#/components/responses/Denied' }
+        '503': { $ref: '#/components/responses/DependencyUnavailable' }
+
+  /protocols:
+    get:
+      tags: [content]
+      operationId: listProtocols
+      summary: Active protocol cards, red-flag checklists and indexed source assets for a scope.
+      description: |
+        Resolution uses structured presentation/population/tier facts and approved precedence only —
+        never generated text or similarity rank. If no specific pack applies, the separately approved
+        general emergency/undifferentiated fallback is returned with its coverage limitation stated.
+        No eligible fallback is a content/deployment defect, reported as 503 with downtime guidance.
+        Available without a patient: emergency guidance must not require registration first.
+      parameters:
+        - { name: clinical_domain, in: query, required: true, schema: { $ref: '#/components/schemas/ClinicalDomain' } }
+        - { name: presentation_code, in: query, required: false, schema: { type: string }, description: Primary system code from the scope key. }
+        - { name: facility_tier, in: query, required: true, schema: { type: string } }
+        - { name: population, in: query, required: false, schema: { type: string } }
+        - { name: facility_capabilities, in: query, required: false, schema: { type: array, items: { type: string } } }
+      responses:
+        '200':
+          description: Protocol content, or approved general fallback with the gap disclosed.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [scope_key, match, artifacts, protocol_cards, red_flag_checklists, source_assets]
+                properties:
+                  scope_key: { $ref: '#/components/schemas/ScopeKey' }
+                  match: { type: string, enum: [specific_pack, general_fallback] }
+                  coverage_limitation:
+                    type: [string, 'null']
+                    description: Required non-null when match is general_fallback.
+                  artifacts: { $ref: '#/components/schemas/ArtifactPair' }
+                  protocol_cards: { type: array, items: { $ref: '#/components/schemas/ContentRef' } }
+                  red_flag_checklists: { type: array, items: { $ref: '#/components/schemas/ContentRef' } }
+                  source_assets: { type: array, items: { $ref: '#/components/schemas/SourceAsset' } }
+        '403': { $ref: '#/components/responses/Denied' }
+        '503':
+          description: No eligible approved fallback — content/deployment gate failure.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Error' }
+              example:
+                code: no_eligible_fallback
+                message: No approved fallback bundle is provisioned for this population and tier.
+                remediation: Use the provisioned downtime reference and escalation route.
+
+  /rules/evaluate:
+    post:
+      tags: [content]
+      operationId: evaluateRules
+      summary: Deterministic rule and calculator evaluation against pinned artifacts.
+      description: |
+        Given identical inputs, pinned artifacts and an explicit evaluation_time, this must return an
+        identical trace and output with no WAN, model or live terminology lookup. Missing, stale or
+        unsupported inputs block output; hard-bound violations block output and require clinical
+        review. Replay never substitutes the current clock.
+      parameters: [{ $ref: '#/components/parameters/IdempotencyKey' }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/RuleEvaluationRequest' }
+      responses:
+        '200':
+          description: Deterministic evaluation outcome. A blocked evaluation is a successful response, not an error.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/RuleEvaluationResult' }
+              examples:
+                blocked_missing_input:
+                  summary: Required weight is stale, so no dose is produced
+                  value:
+                    status: blocked
+                    block_reason: required_input_stale
+                    evaluation_time: '2026-12-01T07:00:00Z'
+                    clock_uncertainty_seconds: 0
+                    artifacts:
+                      rule_pack: { id: rp-synth-maternity-pph, version: '0.1.0', artifact_hash: 0000000000000000000000000000000000000000000000000000000000000000 }
+                      knowledge_manifest: { id: km-synth-maternity-pph, version: '0.1.0', artifact_hash: 0000000000000000000000000000000000000000000000000000000000000000 }
+                    source_versions: { 'enc-SYNTH-0007': 4, 'pat-SYNTH-0001': 2 }
+                    rule_trace:
+                      - { rule_id: calc-synth-fixture-dose, rule_version: '1.0.0', outcome: not_evaluated, note: weight measured_at older than approved freshness window }
+                    outputs: []
+                    fallback_refs:
+                      protocol_card_id: asset-synth-protocol-card-001
+                      red_flag_checklist_id: asset-synth-red-flag-001
+                      source_asset_ids: [asset-synth-flowchart-001, asset-synth-dosing-table-001]
+        '403': { $ref: '#/components/responses/Denied' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Invalid' }
+        '503': { $ref: '#/components/responses/DependencyUnavailable' }
+
+  /tasks:
+    get:
+      tags: [tasks]
+      operationId: listTasks
+      summary: Role-routed action queue with evidence, due time and sync state.
+      parameters:
+        - { name: assignee_role, in: query, required: false, schema: { $ref: '#/components/schemas/RoleCode' } }
+        - { name: patient_id, in: query, required: false, schema: { type: string } }
+        - { name: cohort_rule_id, in: query, required: false, schema: { type: string } }
+        - { name: status, in: query, required: false, schema: { type: array, items: { $ref: '#/components/schemas/TaskStatus' } } }
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Authorized tasks only. Restricted reasons and counts are filtered server-side before display.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items, evaluation, pending_recomputation]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/Task' } }
+                  evaluation: { $ref: '#/components/schemas/EvaluationStamp' }
+                  pending_recomputation:
+                    type: boolean
+                    description: True means the projection is known stale. Never present a stale queue as current.
+                  next_cursor: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Denied' }
+        '503': { $ref: '#/components/responses/DependencyUnavailable' }
+
+  /tasks/{task_id}/events:
+    post:
+      tags: [tasks]
+      operationId: appendTaskEvent
+      summary: Append a task event, atomically committing its structured clinical evidence.
+      description: |
+        Completing an action atomically writes the associated observation, performed Procedure,
+        follow-up or authorized resource update, longitudinal resource versions, the task event,
+        audit and outbox. This endpoint cannot bypass dedicated order-signing or dispensing
+        authorization. Declined, unavailable or contraindicated actions record a reason and
+        escalation — never a falsely closed gap.
+      parameters:
+        - { name: task_id, in: path, required: true, schema: { type: string } }
+        - $ref: '#/components/parameters/IdempotencyKey'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [event_type, expected_version]
+              properties:
+                event_type: { type: string, enum: [started, completed, declined, unavailable, contraindicated, contact_attempted, reopened] }
+                expected_version: { type: integer, minimum: 0 }
+                reason: { type: [string, 'null'] }
+                escalation_role: { type: [string, 'null'] }
+                evidence:
+                  type: object
+                  description: Structured clinical evidence committed in the same transaction. Required for completed.
+                  additionalProperties: true
+      responses:
+        '200':
+          description: Committed. Returned only after durable local commit.
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SaveReceipt' }
+              example:
+                resource_id: task-SYNTH-0042
+                version: 5
+                local_committed_at: '2026-12-01T07:03:48Z'
+                sync_state: pending
+                clinical_event_ids: [evt-SYNTH-00000000-0000-4000-8000-000000000003]
+        '403': { $ref: '#/components/responses/Denied' }
+        '409': { $ref: '#/components/responses/Conflict' }
+        '422': { $ref: '#/components/responses/Invalid' }
+        '503': { $ref: '#/components/responses/DependencyUnavailable' }
+
+  /workload:
+    get:
+      tags: [tasks]
+      operationId: getWorkload
+      summary: Acuity-first authorized patient/task projection with priority trace.
+      description: |
+        One deterministic projection consumed by both role and solo_shift views. workspace_mode
+        changes presentation only and grants nothing. Node evaluation requires neither AI nor WAN.
+        A patient row takes its highest visible clinical priority while retaining all visible tasks.
+      parameters:
+        - { name: workspace_mode, in: query, required: true, schema: { type: string, enum: [role, solo_shift] } }
+        - { name: role, in: query, required: false, schema: { $ref: '#/components/schemas/RoleCode' } }
+        - { name: facility_id, in: query, required: false, schema: { type: string } }
+        - $ref: '#/components/parameters/Cursor'
+      responses:
+        '200':
+          description: Priority-ordered projection.
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [items, evaluation, pending_recomputation]
+                properties:
+                  items: { type: array, items: { $ref: '#/components/schemas/WorkloadItem' } }
+                  evaluation: { $ref: '#/components/schemas/EvaluationStamp' }
+                  pending_recomputation: { type: boolean }
+                  next_cursor: { type: [string, 'null'] }
+        '403': { $ref: '#/components/responses/Denied' }
+        '503': { $ref: '#/components/responses/DependencyUnavailable' }
+
+components:
+  securitySchemes:
+    localSession:
+      type: apiKey
+      in: cookie
+      name: clinic_session
+      description: |
+        Locally provisioned offline-capable account session. The authenticated actor is always
+        derived server-side; a submitted clinician or issuer ID is never authorization.
+
+  parameters:
+    PatientId:
+      name: patient_id
+      in: path
+      required: true
+      schema: { type: string }
+    IdempotencyKey:
+      name: Idempotency-Key
+      in: header
+      required: true
+      schema: { type: string, minLength: 8, maxLength: 128 }
+      description: |
+        Same key and payload returns the existing result; a changed payload is rejected with 409.
+        Keys are scoped to the authorized caller and operation.
+    Cursor:
+      name: cursor
+      in: query
+      required: false
+      schema: { type: string }
+
+  responses:
+    Denied:
+      description: Authorization denied. Role, facility, care relationship, sensitivity, purpose and credential must all permit the action.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Conflict:
+      description: Stale expected_version, idempotency-key payload mismatch, or a concurrency conflict.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    Invalid:
+      description: Validation failure. Missing required data is never defaulted to a normal value.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+    DependencyUnavailable:
+      description: A required dependency (database, audit capture, approved content) is unavailable. No unaudited PHI is released.
+      content:
+        application/json:
+          schema: { $ref: '#/components/schemas/Error' }
+
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [code, message]
+      properties:
+        code: { type: string }
+        message: { type: string, description: Must not contain patient identifiers. }
+        remediation: { type: string }
+        expected_version: { type: integer, description: Present on version conflicts. }
+        trace_id: { type: string, description: Must not contain patient identifiers. }
+
+    FactState:
+      type: string
+      enum: [known, unknown, not_assessed, confirmed_absent]
+      description: |
+        These four meanings stay distinct and are never collapsed. Staleness is separate: it is
+        derived from the fact's own as-of time against the approved freshness window, not a fifth state.
+
+    ClinicalDomain:
+      type: string
+      enum: [emergency, maternity, infectious, ncd, pediatric, general_primary_care]
+
+    ClinicalStage:
+      type: string
+      enum: [clinical_evaluation, investigation, intervention, resolution_referral_reporting]
+      description: Descriptive provenance only — not a status, a role, or a sequential workflow lock.
+
+    RoleCode:
+      type: string
+      enum: [nurse, clinical_officer, pharmacist, lab_tech, clinic_admin, county_viewer, care_manager, coordinator]
+      description: |
+        The first six are canonical. care_manager and coordinator are restricted task extensions
+        limited to approved follow-up/contact/logistics fields and task events.
+
+    PriorityBand:
+      type: string
+      enum: [clinical_critical, clinical_time_sensitive, operational, routine]
+      description: Ordered. Operational and routine work can never overtake the first two bands.
+
+    WorkflowAlertKind:
+      type: string
+      enum: [lab_result_delay, discharge_readiness, referral_delay]
+
+    TaskStatus:
+      type: string
+      enum: [open, in_progress, completed, declined, escalated, reopened, cancelled]
+
+    Coding:
+      type: object
+      additionalProperties: false
+      required: [system, code, version]
+      properties:
+        system: { type: string, format: uri }
+        code: { type: string }
+        display: { type: string }
+        version: { type: string }
+
+    Concept:
+      type: object
+      additionalProperties: false
+      required: [coding, primary_system]
+      properties:
+        coding:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/Coding' }
+          description: Array order carries no clinical precedence.
+        primary_system:
+          type: string
+          description: Must match exactly one coding entry. Adding a secondary coding never changes identity.
+        mapping_status: { type: string, enum: [mapped, unmapped, under_review] }
+        mapping_provenance: { type: string }
+
+    ScopeKey:
+      type: object
+      additionalProperties: false
+      required: [clinical_domain, presentation_code, facility_tier]
+      properties:
+        clinical_domain: { $ref: '#/components/schemas/ClinicalDomain' }
+        presentation_code: { $ref: '#/components/schemas/Concept' }
+        facility_tier: { type: string }
+
+    ArtifactRef:
+      type: object
+      additionalProperties: false
+      required: [id, version, artifact_hash]
+      properties:
+        id: { type: string }
+        version: { type: string }
+        artifact_hash: { type: string, pattern: '^[0-9a-f]{64}$' }
+
+    ArtifactPair:
+      type: object
+      additionalProperties: false
+      required: [rule_pack, knowledge_manifest]
+      properties:
+        rule_pack: { $ref: '#/components/schemas/ArtifactRef' }
+        knowledge_manifest: { $ref: '#/components/schemas/ArtifactRef' }
+
+    ContentRef:
+      type: object
+      additionalProperties: false
+      required: [id, title, source_refs]
+      properties:
+        id: { type: string }
+        title: { type: string }
+        source_refs: { type: array, items: { type: string } }
+
+    SourceAsset:
+      type: object
+      additionalProperties: false
+      required: [asset_id, kind, guideline_version, effective_date, checksum]
+      properties:
+        asset_id: { type: string }
+        kind: { type: string, enum: [protocol_card, red_flag_checklist, flowchart, dosing_table, reference_table] }
+        guideline_version: { type: string }
+        effective_date: { type: string, format: date }
+        page: { type: string }
+        section: { type: string }
+        checksum: { type: string, pattern: '^[0-9a-f]{64}$' }
+
+    FallbackRefs:
+      type: object
+      additionalProperties: false
+      required: [protocol_card_id, red_flag_checklist_id, source_asset_ids]
+      properties:
+        protocol_card_id: { type: string }
+        red_flag_checklist_id: { type: string }
+        source_asset_ids:
+          type: array
+          description: Must resolve at least one flowchart and one dosing_table asset.
+          items: { type: string }
+
+    Freshness:
+      type: object
+      additionalProperties: false
+      required: [local_committed_at, last_hub_sync_state, outbox_pending_count, sync_conflict_count]
+      properties:
+        local_committed_at: { type: string, format: date-time }
+        last_hub_sync_at:
+          type: [string, 'null']
+          format: date-time
+          description: Last durable hub exchange receipt — not browser connectivity or downstream FHIR publication.
+        last_hub_sync_state: { type: string, enum: [received, never, unknown] }
+        outbox_pending_count: { type: integer, minimum: 0 }
+        sync_conflict_count: { type: integer, minimum: 0 }
+
+    EvaluationStamp:
+      type: object
+      additionalProperties: false
+      required: [evaluation_time, rule_version, source_versions]
+      properties:
+        evaluation_time: { type: string, format: date-time }
+        clock_uncertainty_seconds: { type: [integer, 'null'] }
+        rule_version: { type: string }
+        source_versions: { type: object, additionalProperties: { type: integer } }
+
+    SaveReceipt:
+      type: object
+      additionalProperties: false
+      required: [resource_id, version, local_committed_at, sync_state]
+      properties:
+        resource_id: { type: string }
+        version: { type: integer }
+        local_committed_at: { type: string, format: date-time }
+        sync_state: { type: string, enum: [pending, delivered, conflict] }
+        clinical_event_ids: { type: array, items: { type: string } }
+
+    PatientProfile:
+      type: object
+      additionalProperties: false
+      required: [patient_id, name, birth_date, sex, encounter, allergies, red_flags, freshness]
+      properties:
+        patient_id: { type: string }
+        name:
+          type: object
+          additionalProperties: false
+          required: [state]
+          properties:
+            family: { type: string }
+            given: { type: array, items: { type: string } }
+            state: { $ref: '#/components/schemas/FactState' }
+        birth_date:
+          type: object
+          additionalProperties: false
+          required: [precision, as_of, state]
+          properties:
+            value: { type: [string, 'null'] }
+            precision: { type: string, enum: [day, month, year, estimated] }
+            as_of: { type: string, format: date }
+            state: { $ref: '#/components/schemas/FactState' }
+        sex:
+          type: object
+          additionalProperties: false
+          required: [state]
+          properties:
+            value: { type: [string, 'null'] }
+            state: { $ref: '#/components/schemas/FactState' }
+        local_clinic_identifier: { type: string }
+        identity_aliases:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [system, value, reconciliation_status]
+            properties:
+              system: { type: string }
+              value: { type: string }
+              reconciliation_status: { type: string, enum: [verified, pending, quarantined, merged] }
+        external_referral_ids: { type: array, items: { type: string } }
+        encounter:
+          type: object
+          additionalProperties: false
+          required: [encounter_id, version, editable, source_versions]
+          properties:
+            encounter_id: { type: string }
+            version: { type: integer }
+            editable:
+              type: boolean
+              description: Optimistic concurrency guard, not a guarantee of exclusive editing.
+            source_versions: { type: object, additionalProperties: { type: integer } }
+        weight:
+          type: object
+          additionalProperties: false
+          required: [unit, state]
+          properties:
+            value: { type: [string, 'null'], description: Decimal as string to avoid float drift. }
+            unit: { type: string, const: kg }
+            measured_at: { type: [string, 'null'], format: date-time }
+            state: { $ref: '#/components/schemas/FactState' }
+        pregnancy:
+          type: object
+          additionalProperties: false
+          required: [status, as_of, state]
+          description: Never inferred from sex or age.
+          properties:
+            status: { type: string, enum: [pregnant, not_pregnant, unknown, not_assessed] }
+            gestational_age_weeks: { type: [string, 'null'] }
+            as_of: { type: [string, 'null'], format: date-time }
+            state: { $ref: '#/components/schemas/FactState' }
+        allergies:
+          type: object
+          additionalProperties: false
+          required: [allergy_revision, list_assessment, active_flag_count, alert_count]
+          properties:
+            allergy_revision:
+              type: integer
+              description: Advanced atomically on any allergy or list-review change. Guards signing, dispensing and planned administration.
+            list_assessment:
+              type: string
+              enum: [reviewed_no_known_allergy, has_entries, empty_list, not_assessed]
+              description: A reviewed no-known-allergy assessment, an empty list and an unassessed list are distinct.
+            active_flag_count: { type: integer, minimum: 0 }
+            alert_count: { type: integer, minimum: 0 }
+        conditions:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [condition_id, code, certainty, state]
+            properties:
+              condition_id: { type: string }
+              code: { $ref: '#/components/schemas/Concept' }
+              certainty: { type: string, enum: [suspected, provisional, confirmed, refuted, entered_in_error] }
+              state: { $ref: '#/components/schemas/FactState' }
+        red_flags:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [rule_id, rule_version, label, status]
+            properties:
+              rule_id: { type: string }
+              rule_version: { type: string }
+              label: { type: string }
+              status: { type: string, enum: [active, resolved, unknown] }
+              evidence_refs: { type: array, items: { type: string } }
+              source_refs: { type: array, items: { type: string } }
+        freshness: { $ref: '#/components/schemas/Freshness' }
+
+    RuleEvaluationRequest:
+      type: object
+      additionalProperties: false
+      required: [encounter_id, expected_version, artifacts, evaluation_time, inputs, source_versions]
+      properties:
+        patient_id: { type: string }
+        encounter_id: { type: string }
+        expected_version: { type: integer }
+        artifacts: { $ref: '#/components/schemas/ArtifactPair' }
+        evaluation_time:
+          type: string
+          format: date-time
+          description: Explicit. Age, freshness, effective-date and due-window checks use this, never the current clock.
+        clock_uncertainty_seconds: { type: [integer, 'null'] }
+        rule_ids: { type: array, items: { type: string } }
+        inputs:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [input_id, state]
+            properties:
+              input_id: { type: string }
+              value: { type: [string, 'boolean', 'null'], description: Decimals as strings. }
+              unit: { type: [string, 'null'], description: UCUM. }
+              measured_at: { type: [string, 'null'], format: date-time }
+              state: { $ref: '#/components/schemas/FactState' }
+        source_versions: { type: object, additionalProperties: { type: integer } }
+
+    RuleEvaluationResult:
+      type: object
+      additionalProperties: false
+      required: [status, evaluation_time, artifacts, source_versions, rule_trace, outputs, fallback_refs]
+      properties:
+        status: { type: string, enum: [evaluated, blocked, not_evaluated] }
+        block_reason:
+          type: [string, 'null']
+          enum: [required_input_missing, required_input_stale, incompatible_unit, unsupported_adjustment, unsupported_population, hard_bound_violation, conflicting_rules, artifact_expired, artifact_revoked, 'null']
+          description: Required non-null when status is blocked. None of these is ever an all-clear.
+        evaluation_time: { type: string, format: date-time }
+        clock_uncertainty_seconds: { type: [integer, 'null'] }
+        artifacts: { $ref: '#/components/schemas/ArtifactPair' }
+        source_versions: { type: object, additionalProperties: { type: integer } }
+        rule_trace:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [rule_id, rule_version, outcome]
+            properties:
+              rule_id: { type: string }
+              rule_version: { type: string }
+              outcome: { type: string, enum: [matched, not_matched, not_evaluated, blocked] }
+              note: { type: string }
+        outputs:
+          type: array
+          items:
+            type: object
+            additionalProperties: false
+            required: [output_id, kind, source_refs]
+            properties:
+              output_id: { type: string }
+              kind: { type: string, enum: [dose, fluid_volume, triage_category, pathway_step, red_flag] }
+              value: { type: [string, 'null'] }
+              unit: { type: [string, 'null'] }
+              bounds:
+                type: object
+                additionalProperties: false
+                properties:
+                  minimum: { type: string }
+                  maximum: { type: string }
+              rounding: { type: string }
+              formula_trace: { type: string }
+              source_refs: { type: array, minItems: 1, items: { type: string } }
+        fallback_refs: { $ref: '#/components/schemas/FallbackRefs' }
+
+    Task:
+      type: object
+      additionalProperties: false
+      required: [task_id, version, status, assignee_role, dedup_key, evidence_refs, freshness]
+      properties:
+        task_id: { type: string }
+        version: { type: integer }
+        status: { $ref: '#/components/schemas/TaskStatus' }
+        patient_id: { type: [string, 'null'] }
+        encounter_id: { type: [string, 'null'] }
+        assignee_role: { $ref: '#/components/schemas/RoleCode' }
+        clinical_stage: { $ref: '#/components/schemas/ClinicalStage' }
+        gap_code: { type: [string, 'null'] }
+        dedup_key:
+          type: object
+          additionalProperties: false
+          required: [patient_id, cohort_rule_id, rule_version, gap_code, episode_id]
+          description: Deduplication identity. Rule upgrades reconcile the existing task rather than opening a second one.
+          properties:
+            patient_id: { type: [string, 'null'] }
+            cohort_rule_id: { type: string }
+            rule_version: { type: string }
+            gap_code: { type: string }
+            episode_id: { type: [string, 'null'] }
+        due_at: { type: [string, 'null'], format: date-time }
+        due_uncertain: { type: boolean }
+        evidence_refs: { type: array, items: { type: string } }
+        freshness: { $ref: '#/components/schemas/Freshness' }
+
+    WorkloadItem:
+      type: object
+      additionalProperties: false
+      required: [priority_band, priority_reason, priority_trace, evaluation, eligible_actions, freshness]
+      properties:
+        patient_id: { type: [string, 'null'] }
+        task_id: { type: [string, 'null'] }
+        priority_band: { $ref: '#/components/schemas/PriorityBand' }
+        priority_reason: { type: string, description: Restricted reasons are filtered out server-side, never redacted client-side. }
+        priority_trace:
+          type: array
+          description: Deterministic tie-break chain, in applied order.
+          items:
+            type: object
+            additionalProperties: false
+            required: [factor, value]
+            properties:
+              factor: { type: string, enum: [clinical_severity, earliest_deadline, reviewed_risk_adjustment, longest_wait, stable_task_id] }
+              value: { type: string }
+        workflow_alert_kind: { $ref: '#/components/schemas/WorkflowAlertKind' }
+        readiness_state:
+          type: string
+          enum: [ready_for_review, not_ready, unknown]
+          description: ready_for_review requests clinician review. It never authorizes discharge, a dose or a bed release.
+        due_at: { type: [string, 'null'], format: date-time }
+        due_uncertain: { type: boolean }
+        eligible_actions: { type: array, items: { type: string } }
+        evaluation: { $ref: '#/components/schemas/EvaluationStamp' }
+        freshness: { $ref: '#/components/schemas/Freshness' }

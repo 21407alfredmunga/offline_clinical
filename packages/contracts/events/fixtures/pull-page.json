@@ -1,0 +1,49 @@
+{
+  "events": [
+    {
+      "event_id": "44444444-4444-4444-8444-444444444444",
+      "origin_node_id": "clinic-synth-turkana-01",
+      "origin_sequence": 9001,
+      "aggregate_id": "cond-SYNTH-HUB-0004",
+      "aggregate_type": "Condition",
+      "aggregate_version": 2,
+      "expected_remote_version": 1,
+      "dependencies": [],
+      "schema_version": "0.1.0",
+      "event_type": "condition.recorded",
+      "clinical_stage": "clinical_evaluation",
+      "occurred_at": "2026-11-28T09:15:00Z",
+      "local_committed_at": "2026-12-01T11:46:10Z",
+      "actor": {
+        "user_id": "usr-SYNTH-hub-co-07",
+        "role": "clinical_officer",
+        "on_behalf_of": null
+      },
+      "payload_hash": "2e13e99eedbff50e372d5cfed787828ce296ee0820956cf1668e0e7c234968b9",
+      "payload_hash_algorithm": "PROVISIONAL-sha256-sorted-keys-compact",
+      "payload": {
+        "resource_type": "Condition",
+        "code": {
+          "coding": [
+            {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "I10",
+              "display": "Essential (primary) hypertension",
+              "version": "2019"
+            }
+          ],
+          "primary_system": "http://hl7.org/fhir/sid/icd-10",
+          "mapping_status": "mapped"
+        },
+        "certainty": "confirmed",
+        "subject": {
+          "patient_id": "pat-SYNTH-0001"
+        },
+        "asserter_facility": "hub-synth-lodwar",
+        "recorded_at": "2026-11-28T09:15:00Z"
+      }
+    }
+  ],
+  "cursor": "b3BhcXVlLWN1cnNvci1TWU5USC0wMDAxMjM0",
+  "has_more": false
+}
